@@ -9,9 +9,21 @@
 /**
  * 
  */
+
+UENUM()
+enum class EPlayState {
+    Playing, Paused
+};
+
 UCLASS()
 class SUITABLEHOSTS_API ASHGameStateBase : public AGameStateBase
 {
-	GENERATED_BODY()
-	
+    GENERATED_BODY()
+public:
+    unsigned int GameTick;
+    float GameTime;
+    unsigned int GameSpeed;
+    class ASHLevel* ActiveLevel;
+    EPlayState PlayState;
+    //TArray<class Command*> CommandQueue;
 };

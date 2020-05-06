@@ -3,6 +3,10 @@
 
 #include "SHLevel.h"
 
+#include "Region.h"
+
+#include "Engine/World.h" 
+
 // Sets default values
 ASHLevel::ASHLevel()
 {
@@ -15,13 +19,28 @@ ASHLevel::ASHLevel()
 void ASHLevel::BeginPlay()
 {
 	Super::BeginPlay();
-	
+
+	// TODO: Flesh this out.
+	// And come up with some decent randomization.
+	// Thoughts: Pick a tile space somewhere in the center of the grid
+	// Label it "core"
+	// Distance from core determines level of urbanization
+	// For randomness, round distance down or up arbitrarily
+	// make sure certain tiles can only have specific neighbours
+	for (unsigned int i = 0; i < LevelSizeX * LevelSizeY; i++) {
+		ARegion* region = Cast<ARegion>(GetWorld()->SpawnActor(ARegion::StaticClass()));
+		Regions.Add(region);
+	}
+
 }
 
 // Called every frame
 void ASHLevel::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
+	Step();
 }
 
+void ASHLevel::Step()
+{
+}

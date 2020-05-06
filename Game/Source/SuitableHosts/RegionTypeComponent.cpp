@@ -10,7 +10,8 @@ URegionTypeComponent::URegionTypeComponent()
 	// off to improve performance if you don't need them.
 	PrimaryComponentTick.bCanEverTick = true;
 
-	// ...
+	// TODO:
+	// Each region should have a mesh for each season that the RegionType can cycle through.
 }
 
 
