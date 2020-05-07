@@ -15,6 +15,11 @@ ASHLevel::ASHLevel()
 
 }
 
+ESeason ASHLevel::GetSeason()
+{
+	return Season;
+}
+
 // Called when the game starts or when spawned
 void ASHLevel::BeginPlay()
 {
@@ -27,8 +32,13 @@ void ASHLevel::BeginPlay()
 	// Distance from core determines level of urbanization
 	// For randomness, round distance down or up arbitrarily
 	// make sure certain tiles can only have specific neighbours
+	//e.g. Farmland / Countryside cannot border Government or Business.
 	for (unsigned int i = 0; i < LevelSizeX * LevelSizeY; i++) {
 		ARegion* region = Cast<ARegion>(GetWorld()->SpawnActor(ARegion::StaticClass()));
+
+		region->DetermineRegionType();
+		region->SetOwner(this);
+
 		Regions.Add(region);
 	}
 

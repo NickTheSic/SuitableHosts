@@ -9,8 +9,8 @@
 
 #include "RegionTypeComponent.generated.h"
 
-UENUM()
-enum class ERegionType {
+UENUM(BlueprintType)
+enum class ERegionType : uint8 {
 	Suburbs UMETA(DisplayName = "Suburbs"),
 	Farmland UMETA(DisplayName = "Farmland"),
 	Rural UMETA(DisplayName = "Rural"),
@@ -19,7 +19,7 @@ enum class ERegionType {
 };
 
 
-UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
+UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent, IsBlueprintBase="true") )
 class SUITABLEHOSTS_API URegionTypeComponent : public UActorComponent
 {
 	GENERATED_BODY()
@@ -37,17 +37,19 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties")
 		FString TypeName;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties")
-		TEnumAsByte<ERegionType> RegionType;
-	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta =(ClampMin = "0", ClampMax = "99"))
-		unsigned int PopulationMinimum;
+		ERegionType RegionType;
+	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta =(ClampMin = "1", ClampMax = "99"))
+		int32 PopulationMinimum;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta = (ClampMin = "100", ClampMax = "1000"))
-		unsigned int PopulationMaximum;
+		int32 PopulationMaximum;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta=( ClampMin = "0.0", ClampMax = "1.0"))
 		float AirQualityOffset;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta=( ClampMin = "0.0", ClampMax = "1.0"))
 		float WaterQualityOffset;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta = (ClampMin = "0.0", ClampMax = "1.0"))
 		float AirArgonOffset;
+	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta = (ClampMin = "-3.0", ClampMax = "3.0"))
+		float TemperatureOffset;
 
 
 	UStaticMeshComponent* GetSeasonalMesh(ESeason season);

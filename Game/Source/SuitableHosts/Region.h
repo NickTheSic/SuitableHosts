@@ -6,9 +6,14 @@
 #include "GameFramework/Actor.h"
 #include "Region.generated.h"
 
-UENUM()
-enum class EWaterImpurities {
-	Calcium, Iron, Magnesium, Chloride, Sulfur, Silver
+UENUM(BlueprintType)
+enum class EWaterImpurities : uint8 {
+	Calcium UMETA(DisplayName = "Calcium"),
+	Iron UMETA(DisplayName = "Iron"),
+	Magnesium UMETA(DisplayName = "Magnesium"),
+	Chloride UMETA(DisplayName = "Chloride"),
+	Sulfur UMETA(DisplayName = "Sulfur"),
+	Silver UMETA(DisplayName = "Silver"),
 };
 
 UCLASS()
@@ -21,15 +26,30 @@ public:
 	ARegion();
 
 	// this should only be a few degrees
-	float LocalTemperatureOffset;
+	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
+		float LocalTemperatureOffset;
 
 	// one of the major region types
 	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
-	class URegionTypeComponent* RegionTypeComponent;
+		class URegionTypeComponent* RegionTypeComponent;
 
 	// the mesh associated with this region; should be determined at construction
 	// and based on the RegionType and season.
-	class UStaticMesh* RegionMesh;
+	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
+		class UStaticMesh* RegionMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
+		TArray<class UHuman*> Humans;
+
+	UPROPERTY(VisibleAnywhere, Category = "RegionProperties")
+		uint8 WaterImpurities;
+
+	UFUNCTION(BlueprintCallable, Category = "Region Functions")
+		URegionTypeComponent* GetRegionTypeComponent() { return RegionTypeComponent; }
+
+	UFUNCTION(BlueprintCallable, Category = "Region Functions")
+		TArray<UHuman*> GetHumans() { return Humans; }
+
 
 protected:
 	// Called when the game starts or when spawned
@@ -38,5 +58,7 @@ protected:
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
+
+	void DetermineRegionType();
 
 };

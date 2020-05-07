@@ -6,8 +6,8 @@
 #include "GameFramework/Actor.h"
 #include "SHLevel.generated.h"
 
-UENUM()
-enum class ESeason {
+UENUM(BlueprintType)
+enum class ESeason : uint8 {
 	Summer UMETA(DisplayName = "Summer"),
 	Fall UMETA(DisplayName = "Fall"),
 	Winter UMETA(DisplayName = "Winter"),
@@ -28,7 +28,7 @@ public:
 		TArray<class ARegion*> Regions;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Level Properties")
-		TEnumAsByte<ESeason> Season;
+		ESeason Season;
 	
 	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
 		unsigned int Day;
@@ -43,9 +43,15 @@ public:
 		float BaseWaterQuality;
 
 	UPROPERTY(EditAnywhere, Category = "Level Properties|Level Size")
-	unsigned int LevelSizeX;
+		unsigned int LevelSizeX;
 	UPROPERTY(EditAnywhere, Category = "Level Properties|Level Size")
-	unsigned int LevelSizeY;
+		unsigned int LevelSizeY;
+
+	UFUNCTION(BlueprintCallable, Category = "Level Functions")
+		TArray<ARegion*> GetRegions() { return Regions; }
+
+	UFUNCTION(BlueprintCallable, Category = "Level Functions")
+		ESeason GetSeason();
 
 protected:
 	// Called when the game starts or when spawned

@@ -3,6 +3,9 @@
 
 #include "RegionTypeComponent.h"
 
+#include "Region.h"
+#include "SHLevel.h"
+
 // Sets default values for this component's properties
 URegionTypeComponent::URegionTypeComponent()
 {
@@ -14,6 +17,32 @@ URegionTypeComponent::URegionTypeComponent()
 	// Each region should have a mesh for each season that the RegionType can cycle through.
 }
 
+
+UStaticMeshComponent* URegionTypeComponent::GetSeasonalMesh(ESeason season)
+{
+	// Figure out what season it is and return the appropriate mesh.
+	ARegion* region = Cast<ARegion>(GetOwner());
+	if (region != nullptr) {
+		ASHLevel* level = Cast<ASHLevel>(region->GetOwner());
+		if (level != nullptr) {
+			ESeason season = level->GetSeason();
+
+			switch (season) {
+			case ESeason::Winter:
+				return WinterMesh;
+			case ESeason::Summer:
+				return SummerMesh;
+			case ESeason::Fall:
+				return FallMesh;
+			default: // we shouldn't get here, but just in case, it's always summer!
+				return SummerMesh;
+			}
+		}
+	}
+
+	// If we get here somehow, just for safety...
+	return nullptr;
+}
 
 // Called when the game starts
 void URegionTypeComponent::BeginPlay()
