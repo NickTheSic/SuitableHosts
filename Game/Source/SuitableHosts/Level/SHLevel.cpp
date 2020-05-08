@@ -4,6 +4,7 @@
 #include "SHLevel.h"
 
 #include "Region.h"
+#include "../Base/ObjectPool.h"
 #include "../Base/SHPlayerController.h"
 #include "../Base/SHPlayerPawn.h"
 #include "../Level/Human.h"
@@ -33,6 +34,14 @@ void ASHLevel::BeginPlay()
 
 	GameState = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState);
 
+	// Create a pool of a million Symbiotes (yup).
+	SymbiotePool = NewObject<UObjectPool>();
+	for (int i = 0; i < 1000000; i++) {
+		SymbiotePool->ReturnObjectToPool(NewObject<USymbiote>());
+	}
+
+	// This is the pool that all dead symbiotes will enter. To be flushed at the end of Step!
+	SymbioteDeathPool = NewObject<UObjectPool>();
 
 	Randomizer = FRandomStream(RandomSeed);
 
@@ -61,9 +70,8 @@ void ASHLevel::BeginPlay()
 
 	Regions[PlayerControlledRegion]->ControllingSpecies = controller->Species;
 	for (auto human : Regions[PlayerControlledRegion]->GetHumans()) {
-
-		//TODO: Finish
-		//human->AddSymbiote();
+		USymbiote* sym = Cast<USymbiote>(SymbiotePool->GetObjectFromPool());
+		human->AddSymbiote(sym);
 	}
 
 	// Once the player's region has been populated, populate a few more regions for AI species.
@@ -96,6 +104,8 @@ void ASHLevel::Tick(float DeltaTime)
 			// Step through (hopefully) all of our logic
 			GEngine->AddOnScreenDebugMessage(-1, change, FColor::Black, "GameTick count: " + FString::FromInt(GameState->GameTick));
 			Step(change);
+
+			FlushDeadSymbiotes();
 		}
 
 	}
@@ -105,5 +115,12 @@ void ASHLevel::Step(float StepTime)
 {
 	for (auto region : Regions) {
 		region->Step(StepTime);
+	}
+}
+
+void ASHLevel::FlushDeadSymbiotes()
+{
+	while (SymbioteDeathPool->Num() > 0) {
+		SymbiotePool->ReturnObjectToPool(SymbioteDeathPool->GetObjectFromPool());
 	}
 }

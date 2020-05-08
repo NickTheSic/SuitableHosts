@@ -4,7 +4,11 @@
 #include "Symbiote.h"
 
 #include "Species.h"
+
+#include "../Base/ObjectPool.h"
+#include "../Base/SHGameStateBase.h"
 #include "../Level/Human.h"
+#include "../Level/SHLevel.h"
 
 USymbiote::USymbiote()
 {
@@ -54,10 +58,14 @@ USymbiote* USymbiote::Spawn()
     ////TODO: Get a symbiote from the pool
     //return SymbiotePool->GetSymbiote();
 
-    return nullptr;
+    ASHGameStateBase* gs = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState);
+
+    USymbiote* sym = Cast<USymbiote>(gs->GetActiveLevel()->SymbiotePool->GetObjectFromPool());
+
+    return sym;
 }
 
 void USymbiote::Die()
 {
-    //TODO: Return to pool
+    Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState)->GetActiveLevel()->SymbioteDeathPool->ReturnObjectToPool(this);
 }

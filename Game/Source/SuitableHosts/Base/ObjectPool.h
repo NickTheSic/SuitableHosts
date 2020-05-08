@@ -22,6 +22,7 @@ private:
 public:
     UObject* GetObjectFromPool();
     void ReturnObjectToPool(UObject* obj);
-
+    int32 Num();
+    void Reserve(int32 size);
 
 };

@@ -26,6 +26,12 @@ public:
 
 	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
 		TArray<class ARegion*> Regions;
+
+	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
+		class UObjectPool* SymbiotePool;
+
+	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
+		UObjectPool* SymbioteDeathPool;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Level Properties|Environmental")
 		ESeason Season;
@@ -62,7 +68,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Level Functions")
 		void SetRandomSeed(int32 value) { RandomSeed = value; }
 
-	FRandomStream& GetRandomizer() { return Randomizer; } // I wanted this to be const, but maybe that's not a good idea?
+	FRandomStream* GetRandomizer() { return &Randomizer; } // I wanted this to be const, but maybe that's not a good idea?
 
 protected:
 	// Called when the game starts or when spawned
@@ -74,6 +80,8 @@ public:
 	void Step(float StepTime);
 
 private:
+	void FlushDeadSymbiotes();
+
 	FRandomStream Randomizer;
 
 };

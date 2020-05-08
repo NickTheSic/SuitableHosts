@@ -27,7 +27,6 @@ public:
 
     void Die();
 
-
     UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")
         UHuman* GetHumanHost() { return HumanHost; }
 
@@ -47,4 +46,6 @@ public:
     float RemainingTimeUntilSpawn;
     float Health; // percentage normalized from 0 to 1
 
+private:
+    class UObjectPool* SourcePool;
 };

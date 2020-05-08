@@ -8,6 +8,7 @@
 #include "../Species/Species.h"
 
 void ASuitableHostsGameModeBase::PostLogin(APlayerController* NewPlayer) {
+    Super::PostLogin(NewPlayer);
     Cast<ASHPlayerController>(NewPlayer)->Species = NewObject<ASpecies>();
 }
 

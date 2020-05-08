@@ -30,8 +30,8 @@ void ARegion::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	//TODO: wtf...
-	int HumanPopulation = 100.0f; //Cast<ASHLevel>(GetOwner())->GetRandomizer().FRandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
+	//TODO: Figure out why tf this is crashing.
+	int HumanPopulation = 100.0f; //Cast<ASHLevel>(GetOwner())->GetRandomizer()->RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
 
 	for (int i = 0; i < HumanPopulation; i++) {
 		// Create a bunch of new Humans.
