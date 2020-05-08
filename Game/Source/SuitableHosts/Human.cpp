@@ -1,7 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "Human.h"
+#include "StaticNamesList.h"
 
 UHuman::UHuman()
 {
@@ -43,7 +43,12 @@ FString UHuman::GenerateName()
 {
     // Ugh, thanks to George Kriger, this is the first name that came to my head...
 
+	FString name = FIRST_NAMES[FMath::Rand() % FIRSTSIZE];
+	name.Append(" ");
+	name.Append(LAST_NAMES[FMath::Rand() % LASTSIZE]);
+
     //TODO:
     //Random name generator!
-    return "Fred Flintstone";
+	return name;
+    //return "Fred Flintstone";
 }

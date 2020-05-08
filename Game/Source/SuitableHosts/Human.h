@@ -32,7 +32,8 @@ protected:
     // You should never need to directly initialize an AHuman in the editor, so there's no need exposing these variables to it.
     // But for some reason that can't conceive of yet, we may want subclasses of AHuman, so protected is a good choice.
 
-    FString PersonName; // Arguably, this could be of type FName, just to make it a little faster, yeah?
+	UPROPERTY(VisibleAnywhere) //Temporary so I can view the names
+		FString PersonName; // Arguably, this could be of type FName, just to make it a little faster, yeah?
     class UTexture* Portrait;
     class ASpecies* ControllingSpecies;
     EJob Job;
