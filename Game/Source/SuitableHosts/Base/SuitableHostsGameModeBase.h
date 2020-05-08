@@ -13,5 +13,6 @@ UCLASS()
 class SUITABLEHOSTS_API ASuitableHostsGameModeBase : public AGameModeBase
 {
 	GENERATED_BODY()
-	
+public:
+    class ASHGameStateBase* GetSHGameState();
 };

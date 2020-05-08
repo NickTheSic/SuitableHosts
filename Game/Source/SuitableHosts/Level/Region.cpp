@@ -33,7 +33,8 @@ void ARegion::BeginPlay()
 	int HumanPopulation = FMath::RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
 
 	for (int i = 0; i < HumanPopulation; i++) {
-		UHuman* human = NewObject<UHuman>();
+		//UHuman* human = NewObject<UHuman>();
+		UHuman* human = Cast<UHuman>(GetWorld()->SpawnActor(UHuman::StaticClass()));
 		Humans.Add(human);
 	}
 	
@@ -44,6 +45,13 @@ void ARegion::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+}
+
+void ARegion::Step()
+{
+	for (auto human : Humans) {
+		human->Step();
+	}
 }
 
 void ARegion::DetermineRegionType()

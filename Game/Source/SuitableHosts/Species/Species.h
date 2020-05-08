@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "Region.h"
+#include "../Level/Region.h"
 #include "Species.generated.h"
 
 UCLASS()

@@ -40,8 +40,12 @@ public:
 		ERegionType RegionType;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta =(ClampMin = "1", ClampMax = "99"))
 		int32 PopulationMinimum;
-	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta = (ClampMin = "100", ClampMax = "1000"))
+	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta = (ClampMin = "100", ClampMax = "500"))
 		int32 PopulationMaximum;
+	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta = (ClampMin = "1", ClampMax = "1000"))
+		int32 AssessmentCost;
+	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta = (ClampMin = "1", ClampMax = "1000"))
+		int32 ExaminationCost;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta=( ClampMin = "0.0", ClampMax = "1.0"))
 		float AirQualityOffset;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta=( ClampMin = "0.0", ClampMax = "1.0"))

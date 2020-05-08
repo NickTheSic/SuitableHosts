@@ -15,8 +15,8 @@ class SUITABLEHOSTS_API ASHPlayerController : public APlayerController
 	GENERATED_BODY()
 public:
     ASHPlayerController();
+
+    void MouseClick();
     
     class ASpecies* Species;
-
-
 };

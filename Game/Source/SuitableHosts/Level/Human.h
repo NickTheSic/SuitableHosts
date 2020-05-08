@@ -1,0 +1,69 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "UObject/NoExportTypes.h"
+#include "Human.generated.h"
+
+/**
+ * 
+ */
+
+UENUM(BlueprintType)
+enum class EJob : uint8 {
+    Agent UMETA(DisplayName="Government Agent"),
+    Doctor UMETA(DisplayName = "Doctor"),
+    Broadcaster UMETA(DisplayName = "Broadcaster"),
+    Misc UMETA(DisplayName = "Any Old Job")
+};
+
+UCLASS()
+class SUITABLEHOSTS_API UHuman : public UObject
+{
+    GENERATED_BODY()
+public:
+	UHuman();
+	~UHuman();
+
+    void Step();
+
+protected:
+    // You should never need to directly initialize an AHuman in the editor, so there's no need exposing these variables to it.
+    // But for some reason that can't conceive of yet, we may want subclasses of AHuman, so protected is a good choice.
+
+    FString PersonName; // Arguably, this could be of type FName, just to make it a little faster, yeah?
+    class UTexture* Portrait;
+    TArray<class USymbiote*> Symbiotes;
+    EJob Job;
+    float Health;
+    float Suspicion;
+    float Susceptibility;
+    bool bDoNotInfest;
+    bool bPrioritizeInfestation;
+
+    // in "thousands"
+    uint8 SymbioteCapacity; // NB: uint32 is not supported by Blueprint, but uint8 is, so naturally, 0-255 (which is sufficient for this variable's purposes)
+    bool bResister;
+public:
+    UFUNCTION(BlueprintCallable)
+        FString GetPersonName() { return PersonName; }
+    UFUNCTION(BlueprintCallable)
+        UTexture* GetPortrait() { return Portrait; }
+    UFUNCTION(BlueprintCallable)
+        TArray<USymbiote*> GetSymbiotes() { return Symbiotes; }
+    UFUNCTION(BlueprintCallable)
+        TEnumAsByte<EJob> GetJob() { return Job; }
+    UFUNCTION(BlueprintCallable)
+        float GetHealth() { return Health; }
+    UFUNCTION(BlueprintCallable)
+        float GetSuspicion() { return Suspicion; }
+    UFUNCTION(BlueprintCallable)
+        float GetSusceptibility() { return Susceptibility; }
+    UFUNCTION(BlueprintCallable)
+        uint8 GetSymbioteCapacity() { return SymbioteCapacity; }
+    UFUNCTION(BlueprintCallable)
+        bool IsResister() { return bResister; }
+private:
+    FString GenerateName();
+};

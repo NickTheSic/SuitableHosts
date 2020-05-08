@@ -26,7 +26,7 @@ public:
 	ARegion();
 
 	// this should only be a few degrees
-	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
+	UPROPERTY(VisibleAnywhere, Category = "Region Properties|Environmental")
 		float LocalTemperatureOffset;
 
 	// one of the major region types
@@ -41,8 +41,14 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
 		TArray<class UHuman*> Humans;
 
-	UPROPERTY(VisibleAnywhere, Category = "RegionProperties")
+	UPROPERTY(VisibleAnywhere, Category = "Region Properties|Environmental")
 		uint8 WaterImpurities;
+
+	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
+		bool bHasBeenAssessed;
+
+	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
+		bool bHasBeenExamined;
 
 	UFUNCTION(BlueprintCallable, Category = "Region Functions")
 		URegionTypeComponent* GetRegionTypeComponent() { return RegionTypeComponent; }
@@ -58,6 +64,8 @@ protected:
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
+
+	void Step();
 
 	void DetermineRegionType();
 

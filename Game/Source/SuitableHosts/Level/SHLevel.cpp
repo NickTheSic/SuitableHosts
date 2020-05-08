@@ -5,6 +5,9 @@
 
 #include "Region.h"
 
+
+#include "../Base/SuitableHostsGameModeBase.h"
+#include "../Base/SHGameStateBase.h"
 #include "Engine/World.h" 
 
 // Sets default values
@@ -24,6 +27,8 @@ ESeason ASHLevel::GetSeason()
 void ASHLevel::BeginPlay()
 {
 	Super::BeginPlay();
+
+	GameState = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState);
 
 	// TODO: Flesh this out.
 	// And come up with some decent randomization.
@@ -48,9 +53,34 @@ void ASHLevel::BeginPlay()
 void ASHLevel::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-	Step();
+	if (GameState->PlayState == EPlayState::Playing) {
+
+		// Accumulate game time.
+		GameState->GameTime += DeltaTime;
+
+		// Add delta to the delta remaining from our previous tick.
+		GameState->TickOverflow += DeltaTime;
+
+		float change = GameState->BaseStepLength / GameState->GameSpeed;
+
+
+		// While TickOverflow is greater than our step length / game speed
+		while (GameState->TickOverflow >= change) {
+			// Increment Game ticks
+			GameState->GameTick++;
+			// remove step length / game speed from our tick overflow
+			GameState->TickOverflow -= change;
+			// Step through (hopefully) all of our logic
+			GEngine->AddOnScreenDebugMessage(-1, change, FColor::Black, "GameTick count: " + FString::FromInt(GameState->GameTick));
+			Step();
+		}
+
+	}
 }
 
 void ASHLevel::Step()
 {
+	for (auto region : Regions) {
+		region->Step();
+	}
 }
