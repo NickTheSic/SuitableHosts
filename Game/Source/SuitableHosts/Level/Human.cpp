@@ -5,6 +5,7 @@
 
 #include "../Species/Symbiote.h"
 #include "StaticNamesList.h"
+#include "Engine/Engine.h"
 
 UHuman::UHuman()
 {

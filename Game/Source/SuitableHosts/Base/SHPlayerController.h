@@ -19,4 +19,7 @@ public:
     void MouseClick();
     
     class ASpecies* Species;
+
+protected:
+	void SetupInputComponent() override;
 };

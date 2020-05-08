@@ -47,6 +47,7 @@ public:
 	void JumpRotateLeft(); 
 	void MoveForward(float val);
 	void MoveRight(float val); 
+	void Reset();
 
 	void SetTargetActor(AActor* target);
 	AActor* GetTargetActor();

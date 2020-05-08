@@ -58,6 +58,16 @@ void URTSCameraComp::MoveRight(float val)
 	bNeedsChange = true;
 }
 
+void URTSCameraComp::Reset()
+{
+	LookOffset = FVector(0, 0, 0);
+	CurrentAngle = 0.0f;
+	DistanceFromTarget = 720.0f; //Should make a const
+	HeightFromTarget = 300.0f; //Should make Const
+
+	bNeedsChange = true;
+}
+
 void URTSCameraComp::SetTargetActor(AActor * target)
 {	
 	TargetActor = target;
@@ -120,7 +130,7 @@ void URTSCameraComp::SetupPlayerInputComponent(UInputComponent * PlayerInputComp
 {
 	//These are the bindings that I setup
 	PlayerInputComponent->BindAxis("MoveRight", this, &URTSCameraComp::MoveRight);
-	PlayerInputComponent->BindAxis("MoveUp", this, &URTSCameraComp::MoveForward);
+	PlayerInputComponent->BindAxis("MoveForward", this, &URTSCameraComp::MoveForward);
 	PlayerInputComponent->BindAxis("Zoom", this, &URTSCameraComp::Zoom);
 
 	//This will smoothly rotate the camera
@@ -129,4 +139,5 @@ void URTSCameraComp::SetupPlayerInputComponent(UInputComponent * PlayerInputComp
 	//These will jump the camera to the next position
 	PlayerInputComponent->BindAction("RotateRight", IE_Pressed, this, &URTSCameraComp::JumpRotateRight);
 	PlayerInputComponent->BindAction("RotateLeft", IE_Pressed, this, &URTSCameraComp::JumpRotateLeft);
+	PlayerInputComponent->BindAction("Reset", IE_Pressed, this, &URTSCameraComp::Reset);
 }

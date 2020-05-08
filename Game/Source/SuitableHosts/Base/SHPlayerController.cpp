@@ -2,9 +2,12 @@
 
 
 #include "SHPlayerController.h"
+#include "Engine/Engine.h"
 
-ASHPlayerController::ASHPlayerController() {
-
+ASHPlayerController::ASHPlayerController() 
+{
+	bShowMouseCursor = true;
+	bEnableClickEvents = true;
 }
 
 void ASHPlayerController::MouseClick()
@@ -15,4 +18,11 @@ void ASHPlayerController::MouseClick()
     //Do shit with the result
     if (result.GetActor() != nullptr)
         GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Blue, "You clicked - " + result.Actor->GetActorLabel());
+}
+
+void ASHPlayerController::SetupInputComponent()
+{
+	Super::SetupInputComponent();
+
+	InputComponent->BindAction("MouseClick", IE_Pressed, this, &ASHPlayerController::MouseClick);
 }
