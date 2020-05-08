@@ -50,9 +50,13 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
 		bool bHasBeenExamined;
 
+	class ASHLevel* OwningLevel;
+
+	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
+		class ASpecies* ControllingSpecies;
+
 	UFUNCTION(BlueprintCallable, Category = "Region Functions")
 		URegionTypeComponent* GetRegionTypeComponent() { return RegionTypeComponent; }
-
 	UFUNCTION(BlueprintCallable, Category = "Region Functions")
 		TArray<UHuman*> GetHumans() { return Humans; }
 
@@ -65,7 +69,7 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
-	void Step();
+	void Step(float StepTime);
 
 	void DetermineRegionType();
 

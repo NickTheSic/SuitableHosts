@@ -26,25 +26,27 @@ public:
 	UHuman();
 	~UHuman();
 
-    void Step();
+    void Step(float StepTime);
+    void Die();
 
 protected:
     // You should never need to directly initialize an AHuman in the editor, so there's no need exposing these variables to it.
-    // But for some reason that can't conceive of yet, we may want subclasses of AHuman, so protected is a good choice.
+    // But for some reason that I can't conceive of yet, we may want subclasses of AHuman, so protected is a good choice.
 
-    FString PersonName; // Arguably, this could be of type FName, just to make it a little faster, yeah?
+	FString PersonName; // Arguably, this could be of type FName, just to make it a little faster, yeah?
     class UTexture* Portrait;
     TArray<class USymbiote*> Symbiotes;
     EJob Job;
     float Health;
     float Suspicion;
     float Susceptibility;
-    bool bDoNotInfest;
-    bool bPrioritizeInfestation;
+    bool bDoNotInfest = false;
+    bool bPrioritizeInfestation = false;
 
     // in "thousands"
     uint8 SymbioteCapacity; // NB: uint32 is not supported by Blueprint, but uint8 is, so naturally, 0-255 (which is sufficient for this variable's purposes)
     bool bResister;
+
 public:
     UFUNCTION(BlueprintCallable)
         FString GetPersonName() { return PersonName; }
@@ -64,6 +66,12 @@ public:
         uint8 GetSymbioteCapacity() { return SymbioteCapacity; }
     UFUNCTION(BlueprintCallable)
         bool IsResister() { return bResister; }
+
+    void SetHealth(float value);
+
+
+    bool AddSymbiote(USymbiote* symbiote);
+
 private:
     FString GenerateName();
 };

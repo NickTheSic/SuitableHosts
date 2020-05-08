@@ -15,6 +15,7 @@ class SUITABLEHOSTS_API ASpecies : public AActor
 public:	
 	// Sets default values for this actor's properties
 	ASpecies();
+	void Step(float StepTime); // I...don't know if the species itself needs to step at all. I honestly don't think it does.
 
 	FString SpeciesName;
 	TArray<class ASymbiote*> SymbiotePopulation;
@@ -37,12 +38,30 @@ public:
 	TMap<EWaterImpurities, float> WaterImpuritySensitivity;
 	float Aggression;
 	float Detectability;
+	float Toxicity = 0.05f; // the amount of damage we do to a human if we do something wrong, like overspawn
+
+	bool bIsDormant;
+
+
+	UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")
+		void SetIsDormant(bool state) { bIsDormant = state; }
+
+	UFUNCTION(BlueprintCallable, Category = "Species Functions")
+		float GetSymbiotePopulation() { return SymbiotePopulation.Num(); }
+	UFUNCTION(BlueprintCallable, Category = "Species Functions")
+		float GetEfficiency();
+	UFUNCTION(BlueprintCallable, Category = "Species Functions")
+		float GetBirthRate() { return BirthRate; }
+
+	UFUNCTION(BlueprintCallable, Category = "Species Functions")
+		float GetToxicity() { return Toxicity; }
+	UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")
+		bool GetIsDormant() { return bIsDormant; }
 
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-	void Step();
 
 public:	
 	// Called every frame

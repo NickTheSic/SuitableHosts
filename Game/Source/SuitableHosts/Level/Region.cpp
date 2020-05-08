@@ -15,8 +15,7 @@ ARegion::ARegion()
 	PrimaryActorTick.bCanEverTick = true;
 
 	// TODO: Pick the correct region based on some passed in parameters, like its ERegionType.
-	// I think I need ConstructorHelpers to make sure I can find the existing region as a blueprint
-	// Holy fuck how do I pass parameters to a constructor in unreal holy fuck lol
+	// This will, unfortunately, require an init function.
 
 	RegionTypeComponent = CreateDefaultSubobject<URegionTypeComponent>("Region Type");
 	RegionTypeComponent->PopulationMinimum = 10;
@@ -30,14 +29,22 @@ ARegion::ARegion()
 void ARegion::BeginPlay()
 {
 	Super::BeginPlay();
-	int HumanPopulation = FMath::RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
+	
+	//TODO: wtf...
+	int HumanPopulation = 100.0f; //Cast<ASHLevel>(GetOwner())->GetRandomizer().FRandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
 
 	for (int i = 0; i < HumanPopulation; i++) {
-		//UHuman* human = NewObject<UHuman>();
-		UHuman* human = Cast<UHuman>(GetWorld()->SpawnActor(UHuman::StaticClass()));
+		// Create a bunch of new Humans.
+		UHuman* human = NewObject<UHuman>();
+		//GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Orange, human->GetPersonName());
+
+		//TODO: make sure humans spawned have parameters that are more in line with their Region.
+		// Essentially, an init.
+
+		// Add the human to the Region.
 		Humans.Add(human);
 	}
-	
+
 }
 
 // Called every frame
@@ -47,10 +54,10 @@ void ARegion::Tick(float DeltaTime)
 
 }
 
-void ARegion::Step()
+void ARegion::Step(float StepTime)
 {
 	for (auto human : Humans) {
-		human->Step();
+		human->Step(StepTime);
 	}
 }
 

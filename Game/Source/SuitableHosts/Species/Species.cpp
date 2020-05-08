@@ -7,8 +7,35 @@
 ASpecies::ASpecies()
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = true;
 
+	// I don't think the Species itself needs to tick ever.
+	PrimaryActorTick.bCanEverTick = false;
+
+}
+
+float ASpecies::GetEfficiency()
+{
+
+	//TODO: Figure out how to calculate this properly.
+	// This is a calculation that takes every hazard into consideration.
+	float BaseEfficiency = 1.0f;
+
+	/*
+	float RadiationUpperLimit;
+	float RadiationLowerLimit;
+	float RadiationSensitivity;
+	float AirQualityUpperLimit;
+	float AirQualityLowerLimit;
+	float AirQualitySensitivity;
+	float AirPressureUpperLimit;
+	float AirPressureLowerLimit;
+	float AirPressureSensitivity;
+	float ArgonLowerLimit;
+	float ArgonUpperLimit;
+	float ArgonSensitivity;
+	*/
+
+    return BaseEfficiency;
 }
 
 // Called when the game starts or when spawned

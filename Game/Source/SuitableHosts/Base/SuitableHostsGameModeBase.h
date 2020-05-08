@@ -14,5 +14,8 @@ class SUITABLEHOSTS_API ASuitableHostsGameModeBase : public AGameModeBase
 {
 	GENERATED_BODY()
 public:
+
+    virtual void PostLogin(APlayerController* NewPlayer) override;
+
     class ASHGameStateBase* GetSHGameState();
 };

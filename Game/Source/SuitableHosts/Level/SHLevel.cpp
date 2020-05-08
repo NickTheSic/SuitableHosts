@@ -4,7 +4,10 @@
 #include "SHLevel.h"
 
 #include "Region.h"
-
+#include "../Base/SHPlayerController.h"
+#include "../Base/SHPlayerPawn.h"
+#include "../Level/Human.h"
+#include "../Species/Symbiote.h"
 
 #include "../Base/SuitableHostsGameModeBase.h"
 #include "../Base/SHGameStateBase.h"
@@ -30,6 +33,9 @@ void ASHLevel::BeginPlay()
 
 	GameState = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState);
 
+
+	Randomizer = FRandomStream(RandomSeed);
+
 	// TODO: Flesh this out.
 	// And come up with some decent randomization.
 	// Thoughts: Pick a tile space somewhere in the center of the grid
@@ -37,15 +43,32 @@ void ASHLevel::BeginPlay()
 	// Distance from core determines level of urbanization
 	// For randomness, round distance down or up arbitrarily
 	// make sure certain tiles can only have specific neighbours
-	//e.g. Farmland / Countryside cannot border Government or Business.
+	// e.g. Farmland / Countryside cannot border Government or Business.
 	for (unsigned int i = 0; i < LevelSizeX * LevelSizeY; i++) {
 		ARegion* region = Cast<ARegion>(GetWorld()->SpawnActor(ARegion::StaticClass()));
 
 		region->DetermineRegionType();
 		region->SetOwner(this);
+		region->OwningLevel = this;
 
 		Regions.Add(region);
 	}
+
+	// Once all Regions are created, decide which region the Player will own.
+	int PlayerControlledRegion = Randomizer.FRandRange(0, (LevelSizeX * LevelSizeY) - 1);
+
+	ASHPlayerController* controller = Cast<ASHPlayerController>(GetWorld()->GetFirstPlayerController());
+
+	Regions[PlayerControlledRegion]->ControllingSpecies = controller->Species;
+	for (auto human : Regions[PlayerControlledRegion]->GetHumans()) {
+
+		//TODO: Finish
+		//human->AddSymbiote();
+	}
+
+	// Once the player's region has been populated, populate a few more regions for AI species.
+
+
 
 }
 
@@ -72,15 +95,15 @@ void ASHLevel::Tick(float DeltaTime)
 			GameState->TickOverflow -= change;
 			// Step through (hopefully) all of our logic
 			GEngine->AddOnScreenDebugMessage(-1, change, FColor::Black, "GameTick count: " + FString::FromInt(GameState->GameTick));
-			Step();
+			Step(change);
 		}
 
 	}
 }
 
-void ASHLevel::Step()
+void ASHLevel::Step(float StepTime)
 {
 	for (auto region : Regions) {
-		region->Step();
+		region->Step(StepTime);
 	}
 }

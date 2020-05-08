@@ -4,6 +4,13 @@
 #include "SuitableHostsGameModeBase.h"
 #include "SHGameStateBase.h"
 
+#include "SHPlayerController.h"
+#include "../Species/Species.h"
+
+void ASuitableHostsGameModeBase::PostLogin(APlayerController* NewPlayer) {
+    Cast<ASHPlayerController>(NewPlayer)->Species = NewObject<ASpecies>();
+}
+
 ASHGameStateBase* ASuitableHostsGameModeBase::GetSHGameState() {
     return Cast<ASHGameStateBase>(GameState);
 }

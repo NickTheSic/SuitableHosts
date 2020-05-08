@@ -35,3 +35,13 @@ void ASHGameStateBase::DecreaseGameSpeed()
         GameSpeed = 0.33f;
     }
 }
+
+void ASHGameStateBase::TogglePausePlay()
+{
+    if (PlayState == EPlayState::Playing) {
+        PlayState = EPlayState::Paused;
+    }
+    else {
+        PlayState = EPlayState::Playing;
+    }
+}

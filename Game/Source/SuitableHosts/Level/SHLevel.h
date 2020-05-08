@@ -27,19 +27,22 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
 		TArray<class ARegion*> Regions;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Level Properties")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Level Properties|Environmental")
 		ESeason Season;
 	
 	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
 		unsigned int Day;
+
+	UPROPERTY(VisibleAnywhere, Category = "Level Properties|Environmental")
+		unsigned int Temperature;
 	
-	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
+	UPROPERTY(VisibleAnywhere, Category = "Level Properties|Environmental")
 		float SolarRadiation;
 
-	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
+	UPROPERTY(VisibleAnywhere, Category = "Level Properties|Environmental")
 		float BaseAirQuality;
 
-	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
+	UPROPERTY(VisibleAnywhere, Category = "Level Properties|Environmental")
 		float BaseWaterQuality;
 
 	UPROPERTY(EditAnywhere, Category = "Level Properties|Level Size")
@@ -47,11 +50,19 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Level Properties|Level Size")
 		unsigned int LevelSizeY;
 
-	UFUNCTION(BlueprintCallable, Category = "Level Functions")
-		TArray<ARegion*> GetRegions() { return Regions; }
+	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
+		int32 RandomSeed = 0;
 
 	UFUNCTION(BlueprintCallable, Category = "Level Functions")
+		TArray<ARegion*> GetRegions() { return Regions; }
+	UFUNCTION(BlueprintCallable, Category = "Level Functions")
 		ESeason GetSeason();
+	UFUNCTION(BlueprintCallable, Category = "Level Functions")
+		int GetRandomSeed() { return RandomSeed; }
+	UFUNCTION(BlueprintCallable, Category = "Level Functions")
+		void SetRandomSeed(int32 value) { RandomSeed = value; }
+
+	FRandomStream& GetRandomizer() { return Randomizer; } // I wanted this to be const, but maybe that's not a good idea?
 
 protected:
 	// Called when the game starts or when spawned
@@ -60,6 +71,9 @@ protected:
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
-	void Step();
+	void Step(float StepTime);
+
+private:
+	FRandomStream Randomizer;
 
 };

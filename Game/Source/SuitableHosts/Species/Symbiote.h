@@ -9,6 +9,10 @@
 /**
  * 
  */
+
+class UHuman;
+class ASpecies;
+
 UCLASS()
 class SUITABLEHOSTS_API USymbiote : public UObject
 {
@@ -17,9 +21,30 @@ public:
     USymbiote();
     ~USymbiote();
 
-    void Step();
+    void Step(float StepTime);
 
+    USymbiote* Spawn();
+
+    void Die();
+
+
+    UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")
+        UHuman* GetHumanHost() { return HumanHost; }
+
+    UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")
+        float GetRemainingLifeSpan() { return RemainingLifespan; }
+
+    UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")
+        float GetRemainingTimeUntilSpawn() { return RemainingTimeUntilSpawn; }
+
+    UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")
+        float GetHealth() { return Health; }
+
+
+    ASpecies* ControllingSpecies;
+    UHuman* HumanHost;
     float RemainingLifespan;
-    float Health;
+    float RemainingTimeUntilSpawn;
+    float Health; // percentage normalized from 0 to 1
 
 };

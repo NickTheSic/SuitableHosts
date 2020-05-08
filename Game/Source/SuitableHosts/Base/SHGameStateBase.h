@@ -58,4 +58,7 @@ public:
 
     UFUNCTION(BlueprintCallable, Category = "Level Functions")
         void DecreaseGameSpeed();
+
+    UFUNCTION(BlueprintCallable, Category = "Level Functions")
+        void TogglePausePlay();
 };

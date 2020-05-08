@@ -4,9 +4,11 @@
 #include "Human.h"
 
 #include "../Species/Symbiote.h"
+#include "StaticNamesList.h"
 
 UHuman::UHuman()
 {
+    //TODO: Move this all to an init function.
     PersonName = GenerateName();
     Portrait = nullptr;
     Job = EJob::Misc;
@@ -19,35 +21,56 @@ UHuman::UHuman()
     if (resisterChance > 0.99f) {
         bResister = true;
     }
-    /*
-    FString PersonName; // Arguably, this could be of type FName, just to make it a little faster, yeah?
-    class UTexture* Portrait;
-    class ASpecies* ControllingSpecies;
-    TEnumAsByte<EJob> Job;
-    float Health;
-    float Suspicion;
-    float Susceptibility;
-    uint8 SymbioteCapacity; // NB: uint32 is not supported by Blueprint, but uint8 is, so naturally, 0-255 (which is sufficient for this variable's purposes)
-    bool bResister;
-    */
 }
 
 UHuman::~UHuman()
 {
 }
 
-void UHuman::Step()
+void UHuman::Step(float StepTime)
 {
-    //for (auto sym : Symbiotes) {
-    //    sym->Step();
-    //}
+    for (auto sym : Symbiotes) {
+        sym->Step(StepTime);
+    }
+}
+
+void UHuman::Die()
+{
+    // Kill all the symbiotes living inside this human.
+    for (auto sym : Symbiotes) {
+        sym->Die();
+    }
+
+    // Kill the human
+    GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Red, GetPersonName() + " has died.");
+    //TODO: Return to pool.
+}
+
+void UHuman::SetHealth(float value)
+{
+    Health = value;
+    if (Health <= 0.0f) {
+        Die();
+    }
+}
+
+bool UHuman::AddSymbiote(USymbiote* symbiote)
+{
+    if (Symbiotes.Num() < SymbioteCapacity) {
+        return false;
+    }
+    else {
+        Symbiotes.Add(symbiote);
+        return true;
+    }
 }
 
 FString UHuman::GenerateName()
 {
-    // Ugh, thanks to George Kriger, this is the first name that came to my head...
+	// Find a first name from the static list, then append a last name to it.
+	FString name = FIRST_NAMES[FMath::Rand() % FIRSTSIZE];
+	name.Append(" ");
+	name.Append(LAST_NAMES[FMath::Rand() % LASTSIZE]);
 
-    //TODO:
-    //Random name generator!
-    return "Fred Flintstone";
+	return name;
 }
