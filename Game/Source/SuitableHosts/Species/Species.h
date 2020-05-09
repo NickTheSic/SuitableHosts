@@ -21,8 +21,8 @@ public:
 	TArray<class USymbiote*> SymbiotePopulation;
 	class UMutationComponent* MutationComponent;
 	float Health = 1.0f;
-	float Lifespan = 2.0f;
-	float BirthRate = 1.0f;
+	float Lifespan = 4.0f;
+	float BirthRate = 1.5f; // Dumb oversight on my part, but worth noting: this has to be at least Half the life span to get 2 offspring for every 1 parent
 	float RadiationUpperLimit;
 	float RadiationLowerLimit;
 	float RadiationSensitivity;
@@ -40,7 +40,7 @@ public:
 	float Detectability;
 	float Toxicity = 0.05f; // the amount of damage we do to a human if we do something wrong, like overspawn
 
-	bool bIsDormant;
+	bool bIsDormant = false;
 
 
 	UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")

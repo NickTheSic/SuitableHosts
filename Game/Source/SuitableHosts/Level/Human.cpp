@@ -15,10 +15,11 @@ UHuman::UHuman()
     PersonName = GenerateName();
     Portrait = nullptr;
     Job = EJob::Misc;
-    Health = FMath::RandRange(0.6f, 1.0f);
+    Health = 1.0f; //FMath::RandRange(0.6f, 1.0f);
     Suspicion = FMath::RandRange(0.0f, 0.8f);
     Susceptibility = FMath::RandRange(0.2f, 0.9f);
-    SymbioteCapacity = FMath::RandRange(5, 100);
+    SymbioteCapacity = 40; // FMath::RandRange(5, 100);
+    bIsDead = false;
 
     float resisterChance = FMath::RandRange(0.0f, 1.0f);
     if (resisterChance > 0.99f) {
@@ -50,12 +51,25 @@ void UHuman::Step(float StepTime)
     }
 
     SpawnedSymbiotes.Empty();
+
+    GEngine->AddOnScreenDebugMessage(-1, StepTime, FColor::Red, GetPersonName() + " has " + FString::FromInt((int32)Symbiotes.Num()) + " symbiotes.");
+
+    // Lastly, if the human has been killed, we process it.
+    if (bIsDead == true) {
+        Die();
+    }
+
 }
 
 void UHuman::Die()
 {
     // Kill all the symbiotes living inside this human.
     for (auto sym : Symbiotes) {
+        sym->Die();
+    }
+
+    // Kill all newly spawned Symbiotes.
+    for (auto sym : SpawnedSymbiotes) {
         sym->Die();
     }
 
@@ -69,7 +83,8 @@ void UHuman::SetHealth(float value)
 {
     Health = value;
     if (Health <= 0.0f) {
-        Die();
+
+        bIsDead = true;
     }
 }
 
@@ -80,6 +95,7 @@ bool UHuman::AddSymbiote(USymbiote* symbiote)
         return true;
     }
     else {
+        bIsDead = true;
         return false;
     }
 }

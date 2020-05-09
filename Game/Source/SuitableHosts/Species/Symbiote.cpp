@@ -35,7 +35,7 @@ void USymbiote::Step(float StepTime)
 
         // If death and spawning happen on the same frame, Spawn anyway.
         if (ControllingSpecies->GetIsDormant() == false) {
-            RemainingTimeUntilSpawn -= StepTime;
+            RemainingTimeUntilSpawn -= StepTime / Health;
 
             if (RemainingTimeUntilSpawn <= 0.0f) {
 
@@ -102,6 +102,7 @@ void USymbiote::Die()
     if (HumanHost != nullptr) {
         HumanHost->RemoveSymbiote(this);
     }
+
     HumanHost = nullptr;
     RemainingLifespan = 0.0f;
     RemainingTimeUntilSpawn = 0.0f;

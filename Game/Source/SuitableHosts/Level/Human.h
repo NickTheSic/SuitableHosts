@@ -80,6 +80,7 @@ public:
     void RemoveSymbiote(USymbiote* symbiote);
 
 private:
+    bool bIsDead;
     FString GenerateName();
     TArray<USymbiote*> SpawnedSymbiotes;
     TArray<USymbiote*> DeadSymbiotes;

@@ -34,7 +34,7 @@ void ARegion::BeginPlay()
 	DeadHumans = TArray<UHuman*>();
 	
 	//TODO: Figure out why tf this is crashing.
-	int HumanPopulation = 100.0f; //Cast<ASHLevel>(GetOwner())->GetRandomizer()->RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
+	int HumanPopulation = 1; //Cast<ASHLevel>(GetOwner())->GetRandomizer()->RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
 
 	for (int i = 0; i < HumanPopulation; i++) {
 		// Create a bunch of new Humans.

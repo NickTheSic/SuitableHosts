@@ -40,7 +40,7 @@ void ASHLevel::BeginPlay()
 
 	// Create a pool of a million Symbiotes (yup).
 	SymbiotePool = NewObject<UObjectPool>();
-	for (int i = 0; i < 1000000; i++) {
+	for (int i = 0; i < 500000; i++) {
 		USymbiote* s = NewObject<USymbiote>();
 		s->SetSourcePool(SymbiotePool);
 		s->SetDeathPool(SymbioteDeathPool);
@@ -80,7 +80,7 @@ void ASHLevel::BeginPlay()
 	// For each human in that region, we add a symbiote just to get the ball rolling.
 	for (auto human : Regions[PlayerControlledRegion]->GetHumans()) {
 		USymbiote* sym = Cast<USymbiote>(SymbiotePool->GetObjectFromPool());
-		species->AddSymbioteToPopulation(sym);
+		//species->AddSymbioteToPopulation(sym); // I think this line is bad.
 		sym->Init(controller->Species, human, species->GetSymbioteLifespan(), species->GetBirthRate(), species->GetHealth());
 		human->AddSymbiote(sym);
 	}
