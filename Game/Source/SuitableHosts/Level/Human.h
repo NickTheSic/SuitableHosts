@@ -18,6 +18,8 @@ enum class EJob : uint8 {
     Misc UMETA(DisplayName = "Any Old Job")
 };
 
+class ARegion;
+
 UCLASS()
 class SUITABLEHOSTS_API UHuman : public UObject
 {
@@ -42,6 +44,7 @@ protected:
     float Susceptibility;
     bool bDoNotInfest = false;
     bool bPrioritizeInfestation = false;
+    ARegion* Region;
 
     // in "thousands"
     uint8 SymbioteCapacity; // NB: uint32 is not supported by Blueprint, but uint8 is, so naturally, 0-255 (which is sufficient for this variable's purposes)
@@ -65,13 +68,19 @@ public:
     UFUNCTION(BlueprintCallable)
         uint8 GetSymbioteCapacity() { return SymbioteCapacity; }
     UFUNCTION(BlueprintCallable)
+        ARegion* GetRegion() { return Region; }
+    UFUNCTION(BlueprintCallable)
         bool IsResister() { return bResister; }
 
     void SetHealth(float value);
+    void SetRegion(ARegion* region) { Region = region; }
 
 
     bool AddSymbiote(USymbiote* symbiote);
+    void RemoveSymbiote(USymbiote* symbiote);
 
 private:
     FString GenerateName();
+    TArray<USymbiote*> SpawnedSymbiotes;
+    TArray<USymbiote*> DeadSymbiotes;
 };

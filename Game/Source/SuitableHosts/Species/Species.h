@@ -18,11 +18,11 @@ public:
 	void Step(float StepTime); // I...don't know if the species itself needs to step at all. I honestly don't think it does.
 
 	FString SpeciesName;
-	TArray<class ASymbiote*> SymbiotePopulation;
+	TArray<class USymbiote*> SymbiotePopulation;
 	class UMutationComponent* MutationComponent;
-	float Health;
-	float Lifespan;
-	float BirthRate;
+	float Health = 1.0f;
+	float Lifespan = 2.0f;
+	float BirthRate = 1.0f;
 	float RadiationUpperLimit;
 	float RadiationLowerLimit;
 	float RadiationSensitivity;
@@ -47,9 +47,13 @@ public:
 		void SetIsDormant(bool state) { bIsDormant = state; }
 
 	UFUNCTION(BlueprintCallable, Category = "Species Functions")
-		float GetSymbiotePopulation() { return SymbiotePopulation.Num(); }
+		float GetHealth() { return Health; }
+	UFUNCTION(BlueprintCallable, Category = "Species Functions")
+		int GetSymbiotePopulationCount() { return SymbiotePopulation.Num(); }
 	UFUNCTION(BlueprintCallable, Category = "Species Functions")
 		float GetEfficiency();
+	UFUNCTION(BlueprintCallable, Category = "Species Functions")
+		float GetSymbioteLifespan() { return Lifespan; }
 	UFUNCTION(BlueprintCallable, Category = "Species Functions")
 		float GetBirthRate() { return BirthRate; }
 
@@ -58,6 +62,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")
 		bool GetIsDormant() { return bIsDormant; }
 
+	void AddSymbioteToPopulation(USymbiote* symbiote) { SymbiotePopulation.Add(symbiote); }
+	void RemoveSymbioteFromPopulation(USymbiote* symbiote) { SymbiotePopulation.Remove(symbiote); }
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

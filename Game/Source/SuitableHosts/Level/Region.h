@@ -60,6 +60,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Region Functions")
 		TArray<UHuman*> GetHumans() { return Humans; }
 
+	void AddDeadHuman(UHuman* dead_human) { DeadHumans.Add(dead_human); }
 
 protected:
 	// Called when the game starts or when spawned
@@ -72,5 +73,9 @@ public:
 	void Step(float StepTime);
 
 	void DetermineRegionType();
+
+private:
+	void FlushDeadHumans();
+	TArray<UHuman*> DeadHumans;
 
 };

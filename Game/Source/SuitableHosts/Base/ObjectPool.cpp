@@ -14,7 +14,7 @@ UObjectPool::~UObjectPool()
 UObject* UObjectPool::GetObjectFromPool()
 {
     if (Objs.Num() > 0) {
-        UObject* obj = Objs.Pop(false); // don't change the size.
+        UObject* obj = Objs.Pop(); // don't change the size.
         return obj;
     }
     // If things don't work out.

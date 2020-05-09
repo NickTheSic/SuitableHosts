@@ -9,6 +9,7 @@
 #include "../Base/SHPlayerPawn.h"
 #include "../Level/Human.h"
 #include "../Species/Symbiote.h"
+#include "../Species/Species.h"
 
 #include "../Base/SuitableHostsGameModeBase.h"
 #include "../Base/SHGameStateBase.h"
@@ -34,14 +35,17 @@ void ASHLevel::BeginPlay()
 
 	GameState = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState);
 
+	// This is the pool that all dead symbiotes will enter. To be flushed at the end of Step!
+	SymbioteDeathPool = NewObject<UObjectPool>();
+
 	// Create a pool of a million Symbiotes (yup).
 	SymbiotePool = NewObject<UObjectPool>();
 	for (int i = 0; i < 1000000; i++) {
-		SymbiotePool->ReturnObjectToPool(NewObject<USymbiote>());
+		USymbiote* s = NewObject<USymbiote>();
+		s->SetSourcePool(SymbiotePool);
+		s->SetDeathPool(SymbioteDeathPool);
+		SymbiotePool->ReturnObjectToPool(s);
 	}
-
-	// This is the pool that all dead symbiotes will enter. To be flushed at the end of Step!
-	SymbioteDeathPool = NewObject<UObjectPool>();
 
 	Randomizer = FRandomStream(RandomSeed);
 
@@ -66,11 +70,18 @@ void ASHLevel::BeginPlay()
 	// Once all Regions are created, decide which region the Player will own.
 	int PlayerControlledRegion = Randomizer.FRandRange(0, (LevelSizeX * LevelSizeY) - 1);
 
+	// Get our speices from the controller
 	ASHPlayerController* controller = Cast<ASHPlayerController>(GetWorld()->GetFirstPlayerController());
+	ASpecies* species = controller->Species;
 
-	Regions[PlayerControlledRegion]->ControllingSpecies = controller->Species;
+	// Set the species controlling the given region
+	Regions[PlayerControlledRegion]->ControllingSpecies = species;
+
+	// For each human in that region, we add a symbiote just to get the ball rolling.
 	for (auto human : Regions[PlayerControlledRegion]->GetHumans()) {
 		USymbiote* sym = Cast<USymbiote>(SymbiotePool->GetObjectFromPool());
+		species->AddSymbioteToPopulation(sym);
+		sym->Init(controller->Species, human, species->GetSymbioteLifespan(), species->GetBirthRate(), species->GetHealth());
 		human->AddSymbiote(sym);
 	}
 
@@ -121,6 +132,17 @@ void ASHLevel::Step(float StepTime)
 void ASHLevel::FlushDeadSymbiotes()
 {
 	while (SymbioteDeathPool->Num() > 0) {
-		SymbiotePool->ReturnObjectToPool(SymbioteDeathPool->GetObjectFromPool());
+		// Pull a symbiote from the pool.	
+		USymbiote* s = Cast<USymbiote>(SymbioteDeathPool->GetObjectFromPool());
+
+		// Get the player controller
+		ASHPlayerController* controller = Cast<ASHPlayerController>(GetWorld()->GetFirstPlayerController());
+		ASpecies* species = controller->Species;
+
+		// Remove the given symbiote from the population
+		species->RemoveSymbioteFromPopulation(s);
+
+		// put the dead symbiote back into the pool of extra symbiotes.
+		SymbiotePool->ReturnObjectToPool(s);
 	}
 }

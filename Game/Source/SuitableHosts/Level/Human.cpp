@@ -3,8 +3,10 @@
 
 #include "Human.h"
 
-#include "../Species/Symbiote.h"
+#include "Region.h"
+#include "SHLevel.h"
 #include "StaticNamesList.h"
+#include "../Species/Symbiote.h"
 #include "Engine/Engine.h"
 
 UHuman::UHuman()
@@ -30,9 +32,24 @@ UHuman::~UHuman()
 
 void UHuman::Step(float StepTime)
 {
+    // Process all living symbiotes
     for (auto sym : Symbiotes) {
         sym->Step(StepTime);
     }
+
+    // Remove all dead symbiotes
+    for (auto sym : DeadSymbiotes) {
+        Symbiotes.Remove(sym);
+    }
+
+    DeadSymbiotes.Empty();
+
+    // Add all newly spawned Symbiotes.
+    for (auto sym : SpawnedSymbiotes) {
+        Symbiotes.Add(sym);
+    }
+
+    SpawnedSymbiotes.Empty();
 }
 
 void UHuman::Die()
@@ -42,9 +59,10 @@ void UHuman::Die()
         sym->Die();
     }
 
+    Region->AddDeadHuman(this);
+
     // Kill the human
     GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Red, GetPersonName() + " has died.");
-    //TODO: Return to pool.
 }
 
 void UHuman::SetHealth(float value)
@@ -57,13 +75,19 @@ void UHuman::SetHealth(float value)
 
 bool UHuman::AddSymbiote(USymbiote* symbiote)
 {
-    if (Symbiotes.Num() < SymbioteCapacity) {
-        return false;
-    }
-    else {
-        Symbiotes.Add(symbiote);
+    if (Symbiotes.Num() + SpawnedSymbiotes.Num() < SymbioteCapacity) {
+        SpawnedSymbiotes.Add(symbiote);
         return true;
     }
+    else {
+        return false;
+    }
+}
+
+void UHuman::RemoveSymbiote(USymbiote* symbiote)
+{
+    //Find the symbiote in the list and remove it.
+    DeadSymbiotes.Add(symbiote);
 }
 
 FString UHuman::GenerateName()

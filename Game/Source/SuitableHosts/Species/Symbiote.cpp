@@ -10,10 +10,11 @@
 #include "../Level/Human.h"
 #include "../Level/SHLevel.h"
 
+#include "Engine/World.h" 
+
 USymbiote::USymbiote()
 {
-    RemainingLifespan = 60.0f;
-    RemainingTimeUntilSpawn = 55.0f;
+    bIsDead = true;
 }
 
 USymbiote::~USymbiote()
@@ -24,48 +25,88 @@ void USymbiote::Step(float StepTime)
 {
     //TODO: Check to see if the Symbiote is outside of any of the safe ranges for environmental hazards, and if so, kill it.
 
-    // If we're Dormant, we die at a quarter of the speed
-    RemainingLifespan -= (ControllingSpecies->GetIsDormant() == false ? StepTime / Health : StepTime * 0.25f / Health);
+    // If we're dead, we shouldn't be updating!
+    // Hell, this function shouldn't even be getting called!
+    if (bIsDead == false) {
+
+        // If we're Dormant, we die at a quarter of the speed
+        RemainingLifespan -= (ControllingSpecies->GetIsDormant() == false ? StepTime / Health : StepTime * 0.25f / Health);
+
+
+        // If death and spawning happen on the same frame, Spawn anyway.
+        if (ControllingSpecies->GetIsDormant() == false) {
+            RemainingTimeUntilSpawn -= StepTime;
+
+            if (RemainingTimeUntilSpawn <= 0.0f) {
+
+                USymbiote* offspring = Spawn();
+
+                //TODO: Make sure I actually have enough Symbiotes. Just in case the pool is too small.
+                if (offspring != nullptr) {
+
+                    // Initialize stats
+                    offspring->Init(ControllingSpecies, HumanHost, ControllingSpecies->GetSymbioteLifespan(), ControllingSpecies->GetBirthRate(), ControllingSpecies->GetHealth());
+
+                    // GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Green, TEXT("A Symbiote has been spawned."));
+
+                    // If the human host has room for more symbiotes, we add a new one
+                    bool success = HumanHost->AddSymbiote(offspring);
+
+                    // Reset the Spawning to the current Species-wide BirthRate.
+                    RemainingTimeUntilSpawn = ControllingSpecies->GetBirthRate();
+
+                    // This should be the absolute last thing that happens here, because it can kill Symbiotes!
+                    if (success == false) {
+                        // If the host has no room, we hurt it.
+                        HumanHost->SetHealth(HumanHost->GetHealth() - ControllingSpecies->GetToxicity());
+                    }
+
+                }
+            }
+        }
+    } // end if bIsDead == false
 
     if (RemainingLifespan <= 0.0f) {
         Die();
     }
-
-    // If death and spawning happen on the same frame, Spawn anyway.
-    if (ControllingSpecies->GetIsDormant() == false) {
-        RemainingTimeUntilSpawn -= StepTime;
-
-        if (RemainingTimeUntilSpawn <= 0.0f) {
-            
-             USymbiote* offspring = Spawn();
-
-            // If the human host has room for more symbiotes, we add a new one
-            bool success = HumanHost->AddSymbiote(offspring);
-
-            if (success == false) {
-                // If the host has no room, we hurt it.
-                HumanHost->SetHealth(HumanHost->GetHealth() - ControllingSpecies->GetToxicity());
-            }
-
-            // Reset the Spawning to the current Species-wide BirthRate.
-            RemainingTimeUntilSpawn = ControllingSpecies->GetBirthRate();
-        }
-    }
 }
 
+//TODO: consider moving all the logic using this into here, because why not?
 USymbiote* USymbiote::Spawn()
 {
-    ////TODO: Get a symbiote from the pool
-    //return SymbiotePool->GetSymbiote();
 
-    ASHGameStateBase* gs = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState);
+    // get a symbiote from the pool
+    USymbiote* sym = Cast<USymbiote>(SourcePool->GetObjectFromPool());
 
-    USymbiote* sym = Cast<USymbiote>(gs->GetActiveLevel()->SymbiotePool->GetObjectFromPool());
-
+    // return the initialized symbiote
     return sym;
 }
 
+void USymbiote::Init(ASpecies* species, UHuman* human, float lifespan, float birthrate, float health)
+{
+    ControllingSpecies = species;
+    species->AddSymbioteToPopulation(this);
+    HumanHost = human;
+    RemainingLifespan = lifespan;
+    RemainingTimeUntilSpawn = birthrate;
+    Health = health;
+    bIsDead = false;
+}
+
+// Clear all data for this Symbiote instance and return it to the DeathPool.
 void USymbiote::Die()
 {
-    Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState)->GetActiveLevel()->SymbioteDeathPool->ReturnObjectToPool(this);
+    // GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Red, TEXT("A Symbiote has died."));
+
+    ControllingSpecies = nullptr;
+    if (HumanHost != nullptr) {
+        HumanHost->RemoveSymbiote(this);
+    }
+    HumanHost = nullptr;
+    RemainingLifespan = 0.0f;
+    RemainingTimeUntilSpawn = 0.0f;
+    Health = 0.0f;
+
+    DeathPool->ReturnObjectToPool(this);
+    bIsDead = true;
 }

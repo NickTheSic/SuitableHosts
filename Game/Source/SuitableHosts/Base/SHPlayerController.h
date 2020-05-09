@@ -6,6 +6,8 @@
 #include "GameFramework/PlayerController.h"
 #include "SHPlayerController.generated.h"
 
+class ASpecies;
+
 /**
  * 
  */
@@ -17,8 +19,11 @@ public:
     ASHPlayerController();
 
     void MouseClick();
+
+    UFUNCTION(BlueprintCallable, Category = "Player Functions")
+        ASpecies* GetSpecies() { return Species; }
     
-    class ASpecies* Species;
+    ASpecies* Species;
 
 protected:
 	void SetupInputComponent() override;

@@ -29,6 +29,9 @@ ARegion::ARegion()
 void ARegion::BeginPlay()
 {
 	Super::BeginPlay();
+
+	// Create an array for dead humans
+	DeadHumans = TArray<UHuman*>();
 	
 	//TODO: Figure out why tf this is crashing.
 	int HumanPopulation = 100.0f; //Cast<ASHLevel>(GetOwner())->GetRandomizer()->RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
@@ -36,6 +39,7 @@ void ARegion::BeginPlay()
 	for (int i = 0; i < HumanPopulation; i++) {
 		// Create a bunch of new Humans.
 		UHuman* human = NewObject<UHuman>();
+		human->SetRegion(this);
 		//GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Orange, human->GetPersonName());
 
 		//TODO: make sure humans spawned have parameters that are more in line with their Region.
@@ -59,8 +63,17 @@ void ARegion::Step(float StepTime)
 	for (auto human : Humans) {
 		human->Step(StepTime);
 	}
+
+	FlushDeadHumans();
 }
 
 void ARegion::DetermineRegionType()
 {
+}
+
+void ARegion::FlushDeadHumans()
+{
+	while (DeadHumans.Num() != 0) {
+		Humans.Remove(DeadHumans.Pop());
+	}
 }
