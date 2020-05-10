@@ -17,8 +17,6 @@ class SUITABLEHOSTS_API URTSCameraComp : public UCameraComponent
 public:
 	//Variables
 	UPROPERTY(EditAnywhere, Category = "RTS Camera")
-		class AActor* TargetActor = nullptr;
-	UPROPERTY(EditAnywhere, Category = "RTS Camera")
 		FVector LookOffset = FVector(0, 0, 0);
 	UPROPERTY(EditAnywhere, Category = "RTS Camera")
 		float JumpAngle = 45; //The value that we want to move around by
@@ -49,8 +47,7 @@ public:
 	void MoveRight(float val); 
 	void Reset();
 
-	void SetTargetActor(AActor* target);
-	AActor* GetTargetActor();
+	void SetLookOffset(FVector pos);
 
 	FVector GetFacingDirection();
 	FVector GetLookPosition();

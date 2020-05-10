@@ -37,3 +37,7 @@ void ASHPlayerPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 	CameraComp->SetupPlayerInputComponent(PlayerInputComponent);
 }
 
+void ASHPlayerPawn::SetCameraViewTarget(AActor * target)
+{
+	CameraComp->SetLookOffset(target->GetActorLocation());
+}

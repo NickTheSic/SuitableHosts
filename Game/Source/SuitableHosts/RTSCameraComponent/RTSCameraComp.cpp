@@ -68,36 +68,21 @@ void URTSCameraComp::Reset()
 	bNeedsChange = true;
 }
 
-void URTSCameraComp::SetTargetActor(AActor * target)
-{	
-	TargetActor = target;
-}
-
-AActor * URTSCameraComp::GetTargetActor()
+void URTSCameraComp::SetLookOffset(FVector pos)
 {
-	check(TargetActor == nullptr);
-
-	return TargetActor;
+	LookOffset = pos;
+	LookOffset.Z = 0.0f;
+	bNeedsChange = true;
 }
 
 FVector URTSCameraComp::GetFacingDirection()
 {
-	if (TargetActor == nullptr)
-	{
-		return (FVector(0,0,0) + LookOffset) - GetRotatedLocation();
-	}
-
-	return (TargetActor->GetActorLocation() + LookOffset)- GetRotatedLocation();
+	return (FVector(0,0,0) + LookOffset) - GetRotatedLocation();
 }
 
 FVector URTSCameraComp::GetLookPosition()
 {
-	if (TargetActor == nullptr)
-	{
-		return (FVector(0, 0, 0) + LookOffset) - (LookOffset + GetRotatedLocation());
-	}
-
-	return (TargetActor->GetActorLocation() + LookOffset) - (LookOffset + GetRotatedLocation());
+	return (FVector(0, 0, 0) + LookOffset) - (LookOffset + GetRotatedLocation());
 }
 
 FVector URTSCameraComp::GetRotatedLocation()
