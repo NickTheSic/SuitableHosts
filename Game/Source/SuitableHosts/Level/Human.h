@@ -59,6 +59,8 @@ public:
         TArray<USymbiote*> GetSymbiotes() { return Symbiotes; }
     UFUNCTION(BlueprintCallable)
         TEnumAsByte<EJob> GetJob() { return Job; }
+	UFUNCTION()
+		FString GetJobString() { return FString(""); }
     UFUNCTION(BlueprintCallable)
         float GetHealth() { return Health; }
     UFUNCTION(BlueprintCallable)

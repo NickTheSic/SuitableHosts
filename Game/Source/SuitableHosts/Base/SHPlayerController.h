@@ -20,6 +20,8 @@ public:
 
     void MouseClick();
 
+	//Main HUD
+
     UFUNCTION(BlueprintCallable, Category = "Player Functions")
         ASpecies* GetSpecies() { return Species; }
     

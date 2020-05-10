@@ -5,6 +5,9 @@
 #include "Engine/Engine.h"
 #include "SHPlayerPawn.h"
 
+#include "../Level/Region.h"
+
+
 ASHPlayerController::ASHPlayerController() 
 {
 	bShowMouseCursor = true;
@@ -16,7 +19,7 @@ void ASHPlayerController::MouseClick()
     FHitResult result;
     GetHitResultUnderCursor(ECollisionChannel::ECC_Visibility, false, result);
 
-    //Do shit with the result
+    //Do stuff you need with the result
 	if (result.GetActor() != nullptr)
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Blue, "You clicked - " + result.Actor->GetActorLabel());
@@ -24,6 +27,16 @@ void ASHPlayerController::MouseClick()
 		if (ASHPlayerPawn* pawn = Cast<ASHPlayerPawn>(GetPawn()))
 		{
 			pawn->SetCameraViewTarget(result.GetActor());
+		}
+
+		if (ARegion* reg = Cast<ARegion>(result.GetActor()))
+		{
+			//Activate the Region Display HUD
+			//Pass in the Region that was clicked to the HUD
+			//The hud will then display all the information it needs to display
+			////That Hud has the option to view the population
+			////It will have already generated a list of 1000 HumanDataWidgets
+			////It will just loop through the active humans and show the ones that are available
 		}
 	}
 }

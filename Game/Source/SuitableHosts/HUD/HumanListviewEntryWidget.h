@@ -25,5 +25,5 @@ public:
         class UBorder* Border;
 	
 protected:
-    virtual bool Initialize();
+    virtual bool Initialize() override;
 };
