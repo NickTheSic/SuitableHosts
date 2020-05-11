@@ -10,7 +10,8 @@
 
 #include "../HUD/HumanPopulationView.h"
 #include "../Level/Region.h"
-#include "../Mutations/Mutation.h"
+#include "../Mutations/MutationComponent.h"
+#include "../Mutations/MutationManagerComponent.h"
 #include "../Species/Species.h"
 
 // Commands
@@ -62,7 +63,7 @@ void ASHPlayerController::MouseClick()
 	}
 }
 
-bool ASHPlayerController::CanMutate(UMutation* mutation, bool enabling_mutation)
+bool ASHPlayerController::CanMutate(UMutationComponent* mutation, bool enabling_mutation)
 {
 	if (bCanMutate == false) {
 		return true;
@@ -70,7 +71,7 @@ bool ASHPlayerController::CanMutate(UMutation* mutation, bool enabling_mutation)
 	return false;
 }
 
-void ASHPlayerController::Mutate(UMutation* mutation, bool enabling_mutation)
+void ASHPlayerController::Mutate(UMutationComponent* mutation, bool enabling_mutation)
 {
 	if (CanMutate(mutation, enabling_mutation) == true) {
 		StartEnableMutationCommand* command = new StartEnableMutationCommand(mutation);

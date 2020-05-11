@@ -3,6 +3,8 @@
 
 #include "Species.h"
 
+#include "../Mutations/MutationManagerComponent.h"
+
 // Sets default values
 ASpecies::ASpecies()
 {
@@ -10,7 +12,12 @@ ASpecies::ASpecies()
 
 	// I don't think the Species itself needs to tick ever.
 	PrimaryActorTick.bCanEverTick = false;
+	MutationManagerComponent = CreateDefaultSubobject<UMutationManagerComponent>("Mutation Manager");
+}
 
+void ASpecies::Step(float StepTime)
+{
+	MutationManagerComponent->Step(StepTime);
 }
 
 float ASpecies::GetEfficiency()

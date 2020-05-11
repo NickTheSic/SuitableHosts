@@ -3,30 +3,95 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Components/ActorComponent.h"
+#include "UObject/NoExportTypes.h"
 #include "MutationComponent.generated.h"
 
+/**
+ * 
+ */
 
-UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
+class UTexture;
+
+UENUM()
+enum class EMutationState : uint8 {
+    Enabled,
+    Disabled,
+    Enabling,
+    Disabling,
+};
+
+UCLASS(Blueprintable, ClassGroup = (Custom), meta = (BlueprintSpawnableComponent, ShortTooltip="A MutationComponent is the base class for unique Mutations. Only its children should be blueprinted."))
 class SUITABLEHOSTS_API UMutationComponent : public UActorComponent
 {
 	GENERATED_BODY()
+	
+public:
+    UMutationComponent();
+    virtual ~UMutationComponent();
 
-public:	
-	// Sets default values for this component's properties
-	UMutationComponent();
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions|Events")
+        virtual void StartEnable();
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions|Events")
+        virtual void StartDisable();
 
-	TArray<class UMutation*> Mutations;
+    //TODO: If I would like to implement a BlueprintNativeEvent (or BlueprintImplementableEvent??) version of these functions,
+    // I should create a child of MutationComponent called something like BlueprintableMutationComponent,
+    // and make sure that the function versions in that class are NOT virtual.
 
-	void Step();
+    // The Finish methods are the ones that need to be overwritten by derived classes! They are the ones actually responsible for performing the mutation on the species!
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions|Events")
+        virtual void FinishEnable();
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions|Events")
+        virtual void FinishDisable();
 
-protected:
-	// Called when the game starts
-	virtual void BeginPlay() override;
+    virtual void Step(float StepTime);
 
-public:	
-	// Called every frame
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+    UPROPERTY(VisibleAnywhere, Category = "Mutation Properties")
+        class UMutationManagerComponent* OwningComponent;
 
-		
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|UI Elements")
+        FString MutationName;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|UI Elements")
+        FString Description;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|UI Elements")
+        UTexture* Icon;
+    //TODO: UProperty?
+    EMutationState State;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|Costs", meta = (ClampMin = "0"))
+        int32 EnableCost;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|Costs", meta = (ClampMin = "0"))
+        int32 DisableCost;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|Costs", meta = (ClampMin = "0"))
+        float EnableTimeTotal;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|Costs", meta = (ClampMin = "0"))
+        float DisableTimeTotal;
+    UPROPERTY(VisibleAnywhere, Category = "Mutation Properties|Costs")
+        float EnableTimeCurrent;
+    UPROPERTY(VisibleAnywhere, Category = "Mutation Properties|Costs")
+        float DisableTimeCurrent;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mutation Properties")
+        bool bIsEnabled;
+
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        FString GetMutationName() { return MutationName; }
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        FString GetDescription() { return Description; }
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        int32 GetEnableCost() { return EnableCost; }
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        int32 GetDisableCost() { return DisableCost; }
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        float GetEnableTimeTotal() { return EnableTimeTotal; }
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        float GetDisableTimeTotal() { return DisableTimeTotal; }
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        float GetEnableTimeCurrent() { return EnableTimeCurrent; }
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        float GetDisableTimeCurrent() { return DisableTimeCurrent; }
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        bool GetIsEnabled() { return bIsEnabled; }
+
+private:
+    struct FCommandQueue* GetCommandQueue();
 };

@@ -7,6 +7,8 @@
 #include "../Level/Region.h"
 #include "Species.generated.h"
 
+class UMutationManagerComponent;
+
 UCLASS()
 class SUITABLEHOSTS_API ASpecies : public AActor
 {
@@ -15,14 +17,14 @@ class SUITABLEHOSTS_API ASpecies : public AActor
 public:	
 	// Sets default values for this actor's properties
 	ASpecies();
-	void Step(float StepTime); // I...don't know if the species itself needs to step at all. I honestly don't think it does.
+	void Step(float StepTime);
 
 	FString SpeciesName;
 	TArray<class USymbiote*> SymbiotePopulation;
 
 	// Regions you are currently performing some action on (Assess, Detect, Infest, Absorb).
 	TArray<class ARegion*> ActiveRegions;
-	class UMutationComponent* MutationComponent;
+	UMutationManagerComponent* MutationManagerComponent;
 	float Health = 1.0f;
 	float Lifespan = 4.0f;
 	float BirthRate = 1.5f; // Dumb oversight on my part, but worth noting: this has to be at least half the Lifespan to get 2 offspring for every 1 parent.
@@ -46,7 +48,7 @@ public:
 	bool bIsDormant = false;
 
 	UFUNCTION(BlueprintCallable, Category = "Species Functions")
-		UMutationComponent* GetMutationComponent() { return MutationComponent; }
+		UMutationManagerComponent* GetMutationManagerComponent() { return MutationManagerComponent; }
 
 	UFUNCTION(BlueprintCallable, Category = "Species Functions")
 		float GetHealth() { return Health; }

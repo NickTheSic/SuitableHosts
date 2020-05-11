@@ -3,40 +3,76 @@
 
 #include "MutationComponent.h"
 
-#include "Mutation.h"
+#include "../Base/SuitableHostsGameModeBase.h"
+#include "../Base/SHGameStateBase.h"
 
-// Sets default values for this component's properties
-UMutationComponent::UMutationComponent()
-{
-	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
-	// off to improve performance if you don't need them.
-	PrimaryComponentTick.bCanEverTick = false;
+#include "GameFramework/GameModeBase.h" 
 
+
+#include "MutationComponent.h"
+#include "MutationManagerComponent.h"
+
+#include "../Commands/CommandQueue.h"
+#include "../Commands/StartEnableMutationCommand.h"
+
+
+
+UMutationComponent::UMutationComponent() {
+    State = EMutationState::Disabled;
+    EnableTimeCurrent = 0;
+    DisableTimeCurrent = 0;
 }
 
-
-void UMutationComponent::Step()
+UMutationComponent::~UMutationComponent()
 {
-	for (auto mutation : Mutations) {
-		mutation->Step();
-	}
 }
 
-// Called when the game starts
-void UMutationComponent::BeginPlay()
+void UMutationComponent::StartEnable()
 {
-	Super::BeginPlay();
-
-	// Create all of our mutations here?
-	
+    State = EMutationState::Enabling;
+    EnableTimeCurrent = 0;
 }
 
-
-// Called every frame
-void UMutationComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+void UMutationComponent::StartDisable()
 {
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-
-	// ...
+    //TODO: affiliate with a command.
+    State = EMutationState::Disabling;
+    DisableTimeCurrent = 0;
 }
 
+void UMutationComponent::FinishEnable()
+{
+    State = EMutationState::Enabled;
+    GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Green, "Mutation complete.");
+}
+
+void UMutationComponent::FinishDisable()
+{
+    State = EMutationState::Disabled;
+}
+
+void UMutationComponent::Step(float StepTime)
+{
+    // Figure out if we're in the process of enabling or disabling a mutation, and if so, increment the time.
+    switch (State) {
+    case EMutationState::Enabling:
+        EnableTimeCurrent += StepTime;
+        if (EnableTimeCurrent >= EnableTimeTotal) {
+            FinishEnable();
+        }
+        break;
+    case EMutationState::Disabling:
+        DisableTimeCurrent += StepTime;
+        if (DisableTimeCurrent >= DisableTimeTotal) {
+            FinishDisable();
+        }
+        break;
+    }
+}
+
+FCommandQueue* UMutationComponent::GetCommandQueue()
+{
+    ASuitableHostsGameModeBase* gamemode = Cast<ASuitableHostsGameModeBase>(GetWorld()->GetAuthGameMode());
+    ASHGameStateBase* gamestate = gamemode->GetSHGameState();
+    return gamestate->CommandQueue;
+}

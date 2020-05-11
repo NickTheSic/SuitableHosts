@@ -1,8 +1,8 @@
 #include "StartEnableMutationCommand.h"
 #include "Command.h"
-#include "../Mutations/Mutation.h"
+#include "../Mutations/MutationComponent.h"
 
-StartEnableMutationCommand::StartEnableMutationCommand(UMutation* mutation)
+StartEnableMutationCommand::StartEnableMutationCommand(UMutationComponent* mutation)
 {
     Mutation = mutation;
 }

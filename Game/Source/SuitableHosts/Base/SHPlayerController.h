@@ -8,7 +8,7 @@
 
 class ASpecies;
 class ASHGameStateBase;
-class UMutation;
+class UMutationComponent;
 
 /**
  * 
@@ -33,7 +33,7 @@ public:
         bool bCanMutate = true;
 
     UFUNCTION(BlueprintCallable, Category = "Player Functions|Mutation")
-        bool CanMutate(UMutation* mutation, bool enabling_mutation = true);
+        bool CanMutate(UMutationComponent* mutation, bool enabling_mutation = true);
 
     UFUNCTION(BlueprintCallable, Category = "Player Functions")
         ASpecies* GetSpecies() { return Species; }
@@ -42,7 +42,7 @@ public:
     ASpecies* Species;
 
     UFUNCTION(BlueprintCallable, Category = "Player Functions|Mutation")
-        void Mutate(UMutation* mutation, bool enabling_mutation = true);
+        void Mutate(UMutationComponent* mutation, bool enabling_mutation = true);
 
 protected:
 	void SetupInputComponent() override;

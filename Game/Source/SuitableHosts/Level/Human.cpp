@@ -52,7 +52,7 @@ void UHuman::Step(float StepTime)
 
     SpawnedSymbiotes.Empty();
 
-    GEngine->AddOnScreenDebugMessage(-1, StepTime, FColor::Red, GetPersonName() + " has " + FString::FromInt((int32)Symbiotes.Num()) + " symbiotes.");
+    // GEngine->AddOnScreenDebugMessage(-1, StepTime, FColor::Red, GetPersonName() + " has " + FString::FromInt((int32)Symbiotes.Num()) + " symbiotes.");
 
     // Lastly, if the human has been killed, we process it.
     if (bIsDead == true) {
