@@ -38,6 +38,9 @@ public:
 	
 	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
 		unsigned int Day;
+	
+	//TODO: Time of Day?
+
 
 	UPROPERTY(VisibleAnywhere, Category = "Level Properties|Environmental")
 		unsigned int Temperature;
@@ -82,6 +85,7 @@ public:
 private:
 	void FlushDeadSymbiotes();
 
+	//TODO: Pointer? So I can pass this around.
 	FRandomStream Randomizer;
 
 };

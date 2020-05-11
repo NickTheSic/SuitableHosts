@@ -10,6 +10,8 @@
  * 
  */
 
+class UTexture;
+
 UENUM()
 enum class EMutationState : uint8 {
     Enabled,
@@ -35,15 +37,43 @@ public:
 
     class UMutationComponent* OwningComponent;
 
-    FString MutationName;
-    FString Description;
+    UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mutation Properties|UI Elements")
+        FString MutationName;
+    UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mutation Properties|UI Elements")
+        FString Description;
+    UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mutation Properties|UI Elements")
+        UTexture* Icon;
+    //TODO: UProperty?
     EMutationState State;
-    unsigned int EnableCost;
-    unsigned int DisableCost;
-    float EnableTimeTotal;
-    float DisableTimeTotal;
-    float EnableTimeCurrent;
-    float DisableTimeCurrent;
+    UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mutation Properties|Costs", meta = (ClampMin = "0"))
+        int32 EnableCost;
+    UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mutation Properties|Costs", meta = (ClampMin = "0"))
+        int32 DisableCost;
+    UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mutation Properties|Costs", meta = (ClampMin = "0"))
+        float EnableTimeTotal;
+    UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mutation Properties|Costs", meta = (ClampMin = "0"))
+        float DisableTimeTotal;
+    UPROPERTY(VisibleAnywhere, Category = "Mutation Properties|Costs")
+        float EnableTimeCurrent;
+    UPROPERTY(VisibleAnywhere, Category = "Mutation Properties|Costs")
+        float DisableTimeCurrent;
+
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        FString GetMutationName() { return MutationName; }
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        FString GetDescription() { return Description; }
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        int32 GetEnableCost() { return EnableCost; }
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        int32 GetDisableCost() { return DisableCost; }
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        float GetEnableTimeTotal() { return EnableTimeTotal; }
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        float GetDisableTimeTotal() { return DisableTimeTotal; }
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        float GetEnableTimeCurrent() { return EnableTimeCurrent; }
+    UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
+        float GetDisableTimeCurrent() { return DisableTimeCurrent; }
 
 private:
     struct FCommandQueue* GetCommandQueue();

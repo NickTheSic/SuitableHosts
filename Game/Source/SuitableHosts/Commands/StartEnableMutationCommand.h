@@ -7,7 +7,7 @@ class StartEnableMutationCommand : public Command
 {
 public:
     StartEnableMutationCommand(class UMutation* mutation);
-    virtual Command* execute(UObject& executing_object, unsigned int tick_frame) override;
+    virtual Command* execute(UObject* executing_object, unsigned int tick_frame) override;
 private:
     UMutation* Mutation;
 };

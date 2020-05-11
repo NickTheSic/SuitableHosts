@@ -7,6 +7,8 @@
 #include "SHPlayerController.generated.h"
 
 class ASpecies;
+class ASHGameStateBase;
+class UMutation;
 
 /**
  * 
@@ -26,12 +28,26 @@ public:
 	TSubclassOf<class UHumanPopulationView> HPVtemp;
 	UHumanPopulationView* HPV = nullptr;
 
+
+    UPROPERTY(VisibleAnywhere, Category = "Player Properties")
+        bool bCanMutate = true;
+
+    UFUNCTION(BlueprintCallable, Category = "Player Functions|Mutation")
+        bool CanMutate(UMutation* mutation, bool enabling_mutation = true);
+
     UFUNCTION(BlueprintCallable, Category = "Player Functions")
         ASpecies* GetSpecies() { return Species; }
     
+    UPROPERTY(VisibleAnywhere, Category = "Player Properties")
     ASpecies* Species;
+
+    UFUNCTION(BlueprintCallable, Category = "Player Functions|Mutation")
+        void Mutate(UMutation* mutation, bool enabling_mutation = true);
 
 protected:
 	void SetupInputComponent() override;
 	virtual void BeginPlay() override;
+
+private:
+    ASHGameStateBase* GetSHGameState();
 };

@@ -7,8 +7,8 @@ class Command
 {
 public:
     virtual ~Command() {};
-    virtual Command* execute(UObject& executing_object, unsigned int tick_frame) = 0;
-    UObject* ExecutinObject = nullptr;
+    virtual Command* execute(UObject* executing_object, unsigned int tick_frame) = 0;
+    UObject* ExecutingObject = nullptr;
     unsigned int TickFrame;
 };
 

@@ -19,10 +19,13 @@ public:
 
 	FString SpeciesName;
 	TArray<class USymbiote*> SymbiotePopulation;
+
+	// Regions you are currently performing some action on (Assess, Detect, Infest, Absorb).
+	TArray<class ARegion*> ActiveRegions;
 	class UMutationComponent* MutationComponent;
 	float Health = 1.0f;
 	float Lifespan = 4.0f;
-	float BirthRate = 1.5f; // Dumb oversight on my part, but worth noting: this has to be at least Half the life span to get 2 offspring for every 1 parent
+	float BirthRate = 1.5f; // Dumb oversight on my part, but worth noting: this has to be at least half the Lifespan to get 2 offspring for every 1 parent.
 	float RadiationUpperLimit;
 	float RadiationLowerLimit;
 	float RadiationSensitivity;
@@ -42,9 +45,8 @@ public:
 
 	bool bIsDormant = false;
 
-
-	UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")
-		void SetIsDormant(bool state) { bIsDormant = state; }
+	UFUNCTION(BlueprintCallable, Category = "Species Functions")
+		UMutationComponent* GetMutationComponent() { return MutationComponent; }
 
 	UFUNCTION(BlueprintCallable, Category = "Species Functions")
 		float GetHealth() { return Health; }
@@ -61,6 +63,10 @@ public:
 		float GetToxicity() { return Toxicity; }
 	UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")
 		bool GetIsDormant() { return bIsDormant; }
+
+
+	UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")
+		void SetIsDormant(bool state) { bIsDormant = state; }
 
 	void AddSymbioteToPopulation(USymbiote* symbiote) { SymbiotePopulation.Add(symbiote); }
 	void RemoveSymbioteFromPopulation(USymbiote* symbiote) { SymbiotePopulation.Remove(symbiote); }

@@ -3,10 +3,18 @@
 
 #include "SHPlayerController.h"
 #include "Engine/Engine.h"
+
+#include "SuitableHostsGameModeBase.h"
+#include "SHGameStateBase.h"
 #include "SHPlayerPawn.h"
 
-#include "../Level/Region.h"
 #include "../HUD/HumanPopulationView.h"
+#include "../Level/Region.h"
+#include "../Mutations/Mutation.h"
+#include "../Species/Species.h"
+
+// Commands
+#include "../Commands/StartEnableMutationCommand.h"
 
 ASHPlayerController::ASHPlayerController() 
 {
@@ -18,6 +26,11 @@ ASHPlayerController::ASHPlayerController()
 void ASHPlayerController::BeginPlay()
 {
 	HPV = CreateWidget<UHumanPopulationView>(GetGameInstance(), HPVtemp);
+}
+
+ASHGameStateBase* ASHPlayerController::GetSHGameState()
+{
+	return Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode<ASuitableHostsGameModeBase>()->GameState);
 }
 
 void ASHPlayerController::MouseClick()
@@ -49,10 +62,28 @@ void ASHPlayerController::MouseClick()
 	}
 }
 
+bool ASHPlayerController::CanMutate(UMutation* mutation, bool enabling_mutation)
+{
+	if (bCanMutate == false) {
+		return true;
+	}
+	return false;
+}
+
+void ASHPlayerController::Mutate(UMutation* mutation, bool enabling_mutation)
+{
+	if (CanMutate(mutation, enabling_mutation) == true) {
+		StartEnableMutationCommand* command = new StartEnableMutationCommand(mutation);
+		command->execute(Species, GetSHGameState()->GetGameTick());
+	}
+
+}
+
 void ASHPlayerController::SetupInputComponent()
 {
 	Super::SetupInputComponent();
 
 	InputComponent->BindAction("MouseClick", IE_Pressed, this, &ASHPlayerController::MouseClick);
+	//InputComponent->BindAction("Mutate", IE_Pressed, this, &ASHPlayerController::DummyMutation);
 }
 

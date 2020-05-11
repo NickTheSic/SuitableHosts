@@ -42,6 +42,7 @@ protected:
     float Health;
     float Suspicion;
     float Susceptibility;
+    bool bAssessed = false;
     bool bDoNotInfest = false;
     bool bPrioritizeInfestation = false;
     ARegion* Region;

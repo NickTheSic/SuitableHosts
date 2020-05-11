@@ -32,7 +32,7 @@ void UMutation::StartEnable()
 
     State = EMutationState::Enabling;
     Command* commandresult = new StartEnableMutationCommand(this);
-    commandresult->execute(*OwningComponent->GetOwner(), gamestate->GetGameTick());
+    commandresult->execute(OwningComponent->GetOwner(), gamestate->GetGameTick());
     GetCommandQueue()->Push(commandresult);
     EnableTimeCurrent = 0;
 }
@@ -67,7 +67,7 @@ void UMutation::Step()
     case EMutationState::Disabling:
         DisableTimeCurrent++;
         if (DisableTimeCurrent >= DisableTimeTotal) {
-            FinishEnable();
+            FinishDisable();
         }
         break;
     }
