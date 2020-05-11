@@ -34,11 +34,13 @@ void UHumanDataWidget::Activate(UHuman* newHuman)
 	{
 		Susceptibility->SetPercent(newHuman->GetSusceptibility());
 	}
+
+	//bIsEnabled = true;
 }
 
 void UHumanDataWidget::Deactivate()
 {
-
+	//bIsEnabled = false; 
 }
 
 void UHumanDataWidget::DisplayHuman()
@@ -57,9 +59,6 @@ bool UHumanDataWidget::Initialize()
 	{
 		btn_DisplayHuman->OnClicked.AddDynamic(this, &UHumanDataWidget::DisplayHuman);
 	}
-
-	//setup defaults?
-	Deactivate();
 
 	return true;
 }

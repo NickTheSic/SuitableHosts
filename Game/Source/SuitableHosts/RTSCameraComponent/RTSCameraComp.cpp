@@ -70,7 +70,7 @@ void URTSCameraComp::Reset()
 
 void URTSCameraComp::SetLookOffset(FVector pos)
 {
-	LookOffset = pos;
+	LookOffset = pos * 0.5f; //Half the position
 	LookOffset.Z = 0.0f;
 	bNeedsChange = true;
 }

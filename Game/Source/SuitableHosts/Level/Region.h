@@ -36,7 +36,7 @@ public:
 	// the mesh associated with this region; should be determined at construction
 	// and based on the RegionType and season.
 	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
-		class UStaticMesh* RegionMesh;
+		class UStaticMeshComponent* RegionMesh;
 
 	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
 		TArray<class UHuman*> Humans;
@@ -59,6 +59,8 @@ public:
 		URegionTypeComponent* GetRegionTypeComponent() { return RegionTypeComponent; }
 	UFUNCTION(BlueprintCallable, Category = "Region Functions")
 		TArray<UHuman*> GetHumans() { return Humans; }
+	int32 GetHumanNum() { return Humans.Num(); }
+	UHuman* GetHumanAtIndex(int32 index) { if (index > 0 && index < Humans.Num()) return Humans[index]; return Humans[0]; }
 
 	void AddDeadHuman(UHuman* dead_human) { DeadHumans.Add(dead_human); }
 

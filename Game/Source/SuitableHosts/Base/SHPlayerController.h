@@ -21,6 +21,10 @@ public:
     void MouseClick();
 
 	//Main HUD
+	//TEST TODO REMove
+	UPROPERTY(EditAnywhere, Category = "Config")
+	TSubclassOf<class UHumanPopulationView> HPVtemp;
+	UHumanPopulationView* HPV = nullptr;
 
     UFUNCTION(BlueprintCallable, Category = "Player Functions")
         ASpecies* GetSpecies() { return Species; }
@@ -29,4 +33,5 @@ public:
 
 protected:
 	void SetupInputComponent() override;
+	virtual void BeginPlay() override;
 };

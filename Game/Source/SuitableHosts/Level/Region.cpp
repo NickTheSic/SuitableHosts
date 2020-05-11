@@ -21,7 +21,7 @@ ARegion::ARegion()
 	RegionTypeComponent->PopulationMinimum = 10;
 	RegionTypeComponent->PopulationMaximum = 1000;
 
-	RegionMesh = CreateDefaultSubobject<UStaticMesh>("Mesh");
+	RegionMesh = CreateDefaultSubobject<UStaticMeshComponent>("Mesh");
 
 }
 
@@ -33,8 +33,7 @@ void ARegion::BeginPlay()
 	// Create an array for dead humans
 	DeadHumans = TArray<UHuman*>();
 	
-	//TODO: Figure out why tf this is crashing.
-	int HumanPopulation = 1; //Cast<ASHLevel>(GetOwner())->GetRandomizer()->RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
+	int HumanPopulation = FMath::RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
 
 	for (int i = 0; i < HumanPopulation; i++) {
 		// Create a bunch of new Humans.

@@ -6,12 +6,18 @@
 #include "SHPlayerPawn.h"
 
 #include "../Level/Region.h"
-
+#include "../HUD/HumanPopulationView.h"
 
 ASHPlayerController::ASHPlayerController() 
 {
 	bShowMouseCursor = true;
 	bEnableClickEvents = true;
+}
+
+
+void ASHPlayerController::BeginPlay()
+{
+	HPV = CreateWidget<UHumanPopulationView>(GetGameInstance(), HPVtemp);
 }
 
 void ASHPlayerController::MouseClick()
@@ -31,6 +37,8 @@ void ASHPlayerController::MouseClick()
 
 		if (ARegion* reg = Cast<ARegion>(result.GetActor()))
 		{
+
+			HPV->ActivateRegion(reg);
 			//Activate the Region Display HUD
 			//Pass in the Region that was clicked to the HUD
 			//The hud will then display all the information it needs to display
@@ -47,3 +55,4 @@ void ASHPlayerController::SetupInputComponent()
 
 	InputComponent->BindAction("MouseClick", IE_Pressed, this, &ASHPlayerController::MouseClick);
 }
+
