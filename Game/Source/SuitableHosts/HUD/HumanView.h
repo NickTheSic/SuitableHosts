@@ -20,7 +20,7 @@ public:
 	UFUNCTION()
 	void Hide();
 
-	void OnNativeInitialized();
+	void NativeOnInitialized();
 
 	UPROPERTY(meta = (BindWidget))
 		class UImage* Image = nullptr;

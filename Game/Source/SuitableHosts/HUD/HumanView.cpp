@@ -10,7 +10,16 @@
 
 void UHumanView::Show(UHuman* human)
 {
+	if (Name)
+		Name->SetText(FText::FromString(human->GetName()));
 
+	if (Job)
+		Job->SetText(FText::FromString(human->GetJobString()));
+
+	if (Image)
+		//TODO Set Image
+
+		//Set other information here
 
 	AddToViewport();
 }
@@ -23,7 +32,7 @@ void UHumanView::Hide()
 	RemoveFromViewport();
 }
 
-void UHumanView::OnNativeInitialized()
+void UHumanView::NativeOnInitialized()
 {
 	Super::NativeOnInitialized();
 
