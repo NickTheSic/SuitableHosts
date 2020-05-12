@@ -37,4 +37,6 @@ protected:
 
 	UPROPERTY(EditAnywhere, Category = "Config")
 		TSubclassOf<class UHumanDataWidget> HumanDatRef;
+
+	TArray<UHumanDataWidget*> HumanDataWidgets;
 };

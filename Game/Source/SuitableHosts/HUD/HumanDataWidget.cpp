@@ -36,11 +36,13 @@ void UHumanDataWidget::Activate(UHuman* newHuman)
 	}
 
 	//bIsEnabled = true;
+	//AddToViewport();
 }
 
 void UHumanDataWidget::Deactivate()
 {
 	//bIsEnabled = false; 
+	//RemoveFromViewport();
 }
 
 void UHumanDataWidget::DisplayHuman()
