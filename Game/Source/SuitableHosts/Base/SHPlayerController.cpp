@@ -15,6 +15,9 @@
 #include "../Species/SpeciesComponent.h"
 
 // Commands
+#include "../Commands/AbsorbCommand.h"
+#include "../Commands/AssessCommand.h"
+#include "../Commands/InfestCommand.h"
 #include "../Commands/StartEnableMutationCommand.h"
 #include "../Commands/StartDisableMutationCommand.h"
 
@@ -85,9 +88,42 @@ void ASHPlayerController::Mutate(UMutationComponent* mutation, bool mutation_is_
 		else {
 			command = new StartDisableMutationCommand(mutation);
 		}
-		command->execute(GetPlayerSpecies(), GetSHGameState()->GetGameTick());
+		command->execute(this, GetSHGameState()->GetGameTick());
 	}
 
+}
+
+void ASHPlayerController::Absorb(ARegion* source_region, ARegion* target_region)
+{
+	if (target_region->ControllingSpecies != nullptr) {
+		Command* command = new AbsorbCommand(source_region, target_region);
+		command->execute(this, GetSHGameState()->GetGameTick());
+	}
+}
+
+void ASHPlayerController::PerformAbsorb(ARegion* source_region, ARegion* target_region)
+{
+
+}
+
+void ASHPlayerController::Assess(ARegion* region)
+{
+		Command* command = new AssessCommand(region);
+		command->execute(this, GetSHGameState()->GetGameTick());
+}
+
+void ASHPlayerController::PerformAssess(ARegion* region)
+{
+}
+
+void ASHPlayerController::Infest(ARegion* source_region, ARegion* target_region)
+{
+	Command* command = new InfestCommand(source_region, target_region);
+	command->execute(this, GetSHGameState()->GetGameTick());
+}
+
+void ASHPlayerController::PerformInfest(ARegion* source_region, ARegion* target_region)
+{
 }
 
 void ASHPlayerController::SetupInputComponent()
