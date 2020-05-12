@@ -48,13 +48,3 @@ void UMutationManagerComponent::BeginPlay()
 	}
 	
 }
-
-
-// Called every frame
-void UMutationManagerComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
-{
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-
-	// ...
-}
-

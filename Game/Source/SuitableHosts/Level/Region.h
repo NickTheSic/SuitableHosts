@@ -53,7 +53,7 @@ public:
 	class ASHLevel* OwningLevel;
 
 	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
-		class ASpecies* ControllingSpecies;
+		class USpeciesComponent* ControllingSpecies;
 
 	UFUNCTION(BlueprintCallable, Category = "Region Functions")
 		URegionTypeComponent* GetRegionTypeComponent() { return RegionTypeComponent; }

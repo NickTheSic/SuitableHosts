@@ -18,9 +18,6 @@
 
 
 UMutationComponent::UMutationComponent() {
-    State = EMutationState::Disabled;
-    EnableTimeCurrent = 0;
-    DisableTimeCurrent = 0;
 }
 
 UMutationComponent::~UMutationComponent()

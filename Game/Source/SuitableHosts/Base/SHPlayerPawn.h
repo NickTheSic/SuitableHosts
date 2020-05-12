@@ -6,6 +6,9 @@
 #include "GameFramework/Pawn.h"
 #include "SHPlayerPawn.generated.h"
 
+class USpeciesComponent;
+class UMutationManagerComponent;
+
 UCLASS()
 class SUITABLEHOSTS_API ASHPlayerPawn : public APawn
 {
@@ -15,13 +18,19 @@ public:
 	// Sets default values for this pawn's properties
 	ASHPlayerPawn();
 
-	class ASpecies* Species;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Player Properties")
+		TSubclassOf<USpeciesComponent> SpeciesClass;
+
+	UPROPERTY(VisibleAnywhere, Category = "Player Properties")
+		USpeciesComponent* Species;
 
 protected:
+
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-	class URTSCameraComp* CameraComp = nullptr;
+	UPROPERTY(VisibleAnywhere, Category = "Player Properties")
+		class URTSCameraComp* CameraComp = nullptr;
 
 public:	
 	// Called every frame

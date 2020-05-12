@@ -3,7 +3,6 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "UObject/NoExportTypes.h"
 #include "MutationComponent.generated.h"
 
 /**
@@ -20,7 +19,7 @@ enum class EMutationState : uint8 {
     Disabling,
 };
 
-UCLASS(Blueprintable, ClassGroup = (Custom), meta = (BlueprintSpawnableComponent, ShortTooltip="A MutationComponent is the base class for unique Mutations. Only its children should be blueprinted."))
+UCLASS(Blueprintable, ClassGroup = (Custom), meta = (ShortTooltip="A MutationComponent is the base class for unique Mutations. Only its children should be blueprinted."))
 class SUITABLEHOSTS_API UMutationComponent : public UActorComponent
 {
 	GENERATED_BODY()
@@ -56,7 +55,7 @@ public:
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|UI Elements")
         UTexture* Icon;
     //TODO: UProperty?
-    EMutationState State;
+    EMutationState State = EMutationState::Disabled;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|Costs", meta = (ClampMin = "0"))
         int32 EnableCost;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|Costs", meta = (ClampMin = "0"))
@@ -66,9 +65,9 @@ public:
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|Costs", meta = (ClampMin = "0"))
         float DisableTimeTotal;
     UPROPERTY(VisibleAnywhere, Category = "Mutation Properties|Costs")
-        float EnableTimeCurrent;
+        float EnableTimeCurrent = 0.0f;
     UPROPERTY(VisibleAnywhere, Category = "Mutation Properties|Costs")
-        float DisableTimeCurrent;
+        float DisableTimeCurrent = 0.0f;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mutation Properties")
         bool bIsEnabled;

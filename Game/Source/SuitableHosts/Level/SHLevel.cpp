@@ -9,7 +9,7 @@
 #include "../Base/SHPlayerPawn.h"
 #include "../Level/Human.h"
 #include "../Species/Symbiote.h"
-#include "../Species/Species.h"
+#include "../Species/SpeciesComponent.h"
 
 #include "../Base/SuitableHostsGameModeBase.h"
 #include "../Base/SHGameStateBase.h"
@@ -72,7 +72,8 @@ void ASHLevel::BeginPlay()
 
 	// Get our speices from the controller
 	ASHPlayerController* controller = Cast<ASHPlayerController>(GetWorld()->GetFirstPlayerController());
-	ASpecies* species = controller->Species;
+	ASHPlayerPawn* pawn = controller->GetPawn<ASHPlayerPawn>();
+	USpeciesComponent* species = pawn->Species;
 
 	// Set the species controlling the given region
 	Regions[PlayerControlledRegion]->ControllingSpecies = species;
@@ -81,7 +82,7 @@ void ASHLevel::BeginPlay()
 	for (auto human : Regions[PlayerControlledRegion]->GetHumans()) {
 		USymbiote* sym = Cast<USymbiote>(SymbiotePool->GetObjectFromPool());
 		//species->AddSymbioteToPopulation(sym); // I think this line is bad.
-		sym->Init(controller->Species, human, species->GetSymbioteLifespan(), species->GetBirthRate(), species->GetHealth());
+		sym->Init(species, human, species->GetSymbioteLifespan(), species->GetBirthRate(), species->GetHealth());
 		human->AddSymbiote(sym);
 	}
 
@@ -137,7 +138,7 @@ void ASHLevel::FlushDeadSymbiotes()
 
 		// Get the player controller
 		ASHPlayerController* controller = Cast<ASHPlayerController>(GetWorld()->GetFirstPlayerController());
-		ASpecies* species = controller->Species;
+		USpeciesComponent* species = controller->GetPlayerSpecies();
 
 		// Remove the given symbiote from the population
 		species->RemoveSymbioteFromPopulation(s);

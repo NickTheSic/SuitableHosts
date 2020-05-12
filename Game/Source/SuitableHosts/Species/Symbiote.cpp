@@ -3,7 +3,7 @@
 
 #include "Symbiote.h"
 
-#include "Species.h"
+#include "SpeciesComponent.h"
 
 #include "../Base/ObjectPool.h"
 #include "../Base/SHGameStateBase.h"
@@ -82,7 +82,7 @@ USymbiote* USymbiote::Spawn()
     return sym;
 }
 
-void USymbiote::Init(ASpecies* species, UHuman* human, float lifespan, float birthrate, float health)
+void USymbiote::Init(USpeciesComponent* species, UHuman* human, float lifespan, float birthrate, float health)
 {
     ControllingSpecies = species;
     species->AddSymbioteToPopulation(this);

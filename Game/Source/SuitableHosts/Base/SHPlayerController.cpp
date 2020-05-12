@@ -12,7 +12,7 @@
 #include "../Level/Region.h"
 #include "../Mutations/MutationComponent.h"
 #include "../Mutations/MutationManagerComponent.h"
-#include "../Species/Species.h"
+#include "../Species/SpeciesComponent.h"
 
 // Commands
 #include "../Commands/StartEnableMutationCommand.h"
@@ -71,11 +71,16 @@ bool ASHPlayerController::CanMutate(UMutationComponent* mutation, bool enabling_
 	return false;
 }
 
+USpeciesComponent* ASHPlayerController::GetPlayerSpecies()
+{
+	return Cast<ASHPlayerPawn>(GetPawn())->Species;
+}
+
 void ASHPlayerController::Mutate(UMutationComponent* mutation, bool enabling_mutation)
 {
 	if (CanMutate(mutation, enabling_mutation) == true) {
 		StartEnableMutationCommand* command = new StartEnableMutationCommand(mutation);
-		command->execute(Species, GetSHGameState()->GetGameTick());
+		command->execute(GetPlayerSpecies(), GetSHGameState()->GetGameTick());
 	}
 
 }

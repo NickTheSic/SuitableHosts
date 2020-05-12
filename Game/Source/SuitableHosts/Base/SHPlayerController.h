@@ -6,7 +6,7 @@
 #include "GameFramework/PlayerController.h"
 #include "SHPlayerController.generated.h"
 
-class ASpecies;
+class USpeciesComponent;
 class ASHGameStateBase;
 class UMutationComponent;
 
@@ -36,10 +36,7 @@ public:
         bool CanMutate(UMutationComponent* mutation, bool enabling_mutation = true);
 
     UFUNCTION(BlueprintCallable, Category = "Player Functions")
-        ASpecies* GetSpecies() { return Species; }
-    
-    UPROPERTY(VisibleAnywhere, Category = "Player Properties")
-    ASpecies* Species;
+        USpeciesComponent* GetPlayerSpecies();
 
     UFUNCTION(BlueprintCallable, Category = "Player Functions|Mutation")
         void Mutate(UMutationComponent* mutation, bool enabling_mutation = true);

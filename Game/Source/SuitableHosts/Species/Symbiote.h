@@ -11,7 +11,7 @@
  */
 
 class UHuman;
-class ASpecies;
+class USpeciesComponent;
 class UObjectPool;
 
 UCLASS()
@@ -26,12 +26,12 @@ public:
 
     USymbiote* Spawn();
 
-    void Init(ASpecies* species, UHuman* human, float lifespan, float birthrate, float health);
+    void Init(USpeciesComponent* species, UHuman* human, float lifespan, float birthrate, float health);
 
     void Die();
 
     UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")
-        ASpecies* GetControllingSpecies() { return ControllingSpecies; }
+        USpeciesComponent* GetControllingSpecies() { return ControllingSpecies; }
 
     UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")
         UHuman* GetHumanHost() { return HumanHost; }
@@ -47,7 +47,7 @@ public:
 
 
     UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")
-        void SetControllingSpecies(ASpecies* species) { ControllingSpecies = species; }
+        void SetControllingSpecies(USpeciesComponent* species) { ControllingSpecies = species; }
 
     UFUNCTION(BlueprintCallable, Category = "Symbiote Functions")
         void SetHumanHost(UHuman* host) { HumanHost = host; }
@@ -65,7 +65,7 @@ public:
     void SetDeathPool(UObjectPool* pool) { DeathPool = pool; }
 
 protected:
-    ASpecies* ControllingSpecies;
+    USpeciesComponent* ControllingSpecies;
     UHuman* HumanHost;
     float RemainingLifespan;
     float RemainingTimeUntilSpawn;

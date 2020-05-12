@@ -4,6 +4,11 @@
 #include "SHPlayerPawn.h"
 #include "../RTSCameraComponent/RTSCameraComp.h"
 
+#include "../Species/SpeciesComponent.h"
+#include "Components/StaticMeshComponent.h"
+
+#include "UObject/ConstructorHelpers.h"
+
 // Sets default values
 ASHPlayerPawn::ASHPlayerPawn()
 {
@@ -11,13 +16,16 @@ ASHPlayerPawn::ASHPlayerPawn()
 	PrimaryActorTick.bCanEverTick = true;
 	
 	CameraComp = CreateDefaultSubobject<URTSCameraComp>("Camera Component");
+
+	// Get the SpeciesComponent blueprint that we'll be using.
+	static ConstructorHelpers::FClassFinder<USpeciesComponent> SpeciesBPClass(TEXT("/Game/Blueprints/BP_SpeciesComponent"));
+	SpeciesClass = SpeciesBPClass.Class;
 }
 
 // Called when the game starts or when spawned
 void ASHPlayerPawn::BeginPlay()
 {
 	Super::BeginPlay();
-	
 }
 
 // Called every frame
