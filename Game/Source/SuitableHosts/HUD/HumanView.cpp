@@ -11,7 +11,7 @@
 void UHumanView::Show(UHuman* human)
 {
 	if (Name)
-		Name->SetText(FText::FromString(human->GetName()));
+		Name->SetText(FText::FromString(human->GetPersonName()));
 
 	if (Job)
 		Job->SetText(FText::FromString(human->GetJobString()));

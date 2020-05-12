@@ -6,6 +6,8 @@
 #include "HumanPopulationView.h"
 #include "Components/TextBlock.h"
 #include "Components/Button.h"
+#include "../Base/SHPlayerController.h"
+#include "Kismet/GameplayStatics.h"
 
 void URegionView::ShowRegionInfo(ARegion * region)
 {
@@ -37,6 +39,30 @@ void URegionView::ShowPopulation()
 	}
 }
 
+void URegionView::Assess()
+{
+	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(),0) ))
+	{
+		shpc->Assess(CurrentRegion);
+	}
+}
+
+void URegionView::Infest()
+{
+	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(),0)))
+	{
+		shpc->Infest(CurrentRegion, TargetRegion);
+	}
+}
+
+void URegionView::Absorb()
+{
+	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(),0)))
+	{
+		shpc->Absorb(CurrentRegion, TargetRegion);
+	}
+}
+
 void URegionView::Hide()
 {
 	if (PopulationViewWidget != nullptr)
@@ -59,6 +85,15 @@ void URegionView::NativeOnInitialized()
 	{
 		CloseButton->OnClicked.AddDynamic(this, &URegionView::Hide);
 	}
+
+	if (AssessBtn)	
+		AssessBtn->OnClicked.AddDynamic(this, &URegionView::Assess);
+
+	if (InfestBtn)	
+		InfestBtn->OnClicked.AddDynamic(this, &URegionView::Infest);
+
+	if (AbsorbBtn)	
+		AbsorbBtn->OnClicked.AddDynamic(this, &URegionView::Absorb);
 
 	if (PopulationViewWidget)
 	{

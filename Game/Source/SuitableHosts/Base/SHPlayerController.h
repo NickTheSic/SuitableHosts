@@ -23,6 +23,7 @@ public:
     ASHPlayerController();
 
     void MouseClick();
+	void AltMouseClick();
 
 
 	UPROPERTY(EditAnywhere, Category = "Config")

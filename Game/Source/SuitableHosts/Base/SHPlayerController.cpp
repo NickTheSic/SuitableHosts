@@ -67,6 +67,32 @@ void ASHPlayerController::MouseClick()
 	}
 }
 
+void ASHPlayerController::AltMouseClick()
+{
+	FHitResult result;
+	GetHitResultUnderCursor(ECollisionChannel::ECC_Visibility, false, result);
+
+	//Do stuff you need with the result
+	if (result.GetActor() != nullptr)
+	{
+
+		if (ASHPlayerPawn* pawn = Cast<ASHPlayerPawn>(GetPawn()))
+		{
+			pawn->SetCameraViewTarget(result.GetActor());
+		}
+
+		if (ARegion* reg = Cast<ARegion>(result.GetActor()))
+		{
+			//Make sure the old one is closed before opening a new one
+			if (RegionWidget)
+			{
+
+				RegionWidget->SetTargetRegion(reg);
+			}
+		}
+	}
+}
+
 USpeciesComponent* ASHPlayerController::GetPlayerSpecies()
 {
 	return Cast<ASHPlayerPawn>(GetPawn())->Species;
@@ -131,6 +157,7 @@ void ASHPlayerController::SetupInputComponent()
 	Super::SetupInputComponent();
 
 	InputComponent->BindAction("MouseClick", IE_Pressed, this, &ASHPlayerController::MouseClick);
+	InputComponent->BindAction("AltMouseClick", IE_Pressed, this, &ASHPlayerController::AltMouseClick);
 	//InputComponent->BindAction("Mutate", IE_Pressed, this, &ASHPlayerController::DummyMutation);
 }
 

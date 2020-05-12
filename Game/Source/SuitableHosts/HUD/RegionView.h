@@ -16,6 +16,7 @@ class SUITABLEHOSTS_API URegionView : public UUserWidget
 
 public:
 	void ShowRegionInfo(class ARegion* region);
+	void SetTargetRegion(class ARegion* target) { TargetRegion = target; }
 	
 	UFUNCTION()
 	void Hide();
@@ -28,12 +29,29 @@ protected:
 	void ShowPopulation();
 	
 	class ARegion* CurrentRegion = nullptr;
+	class ARegion* TargetRegion = nullptr;
 
 	UPROPERTY(meta = (BindWidget))
 		class UButton* PopulationBtn = nullptr;
 
 	UPROPERTY(meta = (BindWidget))
 		class UButton* CloseButton = nullptr;
+
+	UPROPERTY(meta = (BindWidget))
+		class UButton* AssessBtn = nullptr;
+
+	UPROPERTY(meta = (BindWidget))
+		class UButton* InfestBtn = nullptr;
+
+	UPROPERTY(meta = (BindWidget))
+		class UButton* AbsorbBtn = nullptr;
+
+	UFUNCTION()
+		void Assess();
+	UFUNCTION()
+		void Infest();
+	UFUNCTION()
+		void Absorb();
 
 	UPROPERTY(meta = (BindWidget))
 		class UTextBlock* PopulationValue = nullptr;
