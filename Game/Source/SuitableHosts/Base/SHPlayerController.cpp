@@ -16,6 +16,7 @@
 
 // Commands
 #include "../Commands/StartEnableMutationCommand.h"
+#include "../Commands/StartDisableMutationCommand.h"
 
 ASHPlayerController::ASHPlayerController() 
 {
@@ -63,23 +64,27 @@ void ASHPlayerController::MouseClick()
 	}
 }
 
-bool ASHPlayerController::CanMutate(UMutationComponent* mutation, bool enabling_mutation)
-{
-	if (bCanMutate == false) {
-		return true;
-	}
-	return false;
-}
-
 USpeciesComponent* ASHPlayerController::GetPlayerSpecies()
 {
 	return Cast<ASHPlayerPawn>(GetPawn())->Species;
 }
 
-void ASHPlayerController::Mutate(UMutationComponent* mutation, bool enabling_mutation)
+ASHPlayerPawn* ASHPlayerController::GetSHPawn()
 {
-	if (CanMutate(mutation, enabling_mutation) == true) {
-		StartEnableMutationCommand* command = new StartEnableMutationCommand(mutation);
+	return Cast<ASHPlayerPawn>(GetPawn());
+}
+
+void ASHPlayerController::Mutate(UMutationComponent* mutation, bool mutation_is_enabled)
+{
+	if (GetSHPawn()->GetMutationManagerComponent()->CanMutate() == true) {
+		Command* command;
+		
+		if (mutation_is_enabled == false) {
+			command = new StartEnableMutationCommand(mutation);
+		}
+		else {
+			command = new StartDisableMutationCommand(mutation);
+		}
 		command->execute(GetPlayerSpecies(), GetSHGameState()->GetGameTick());
 	}
 

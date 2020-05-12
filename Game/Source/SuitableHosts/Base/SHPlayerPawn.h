@@ -18,16 +18,29 @@ public:
 	// Sets default values for this pawn's properties
 	ASHPlayerPawn();
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Player Properties")
-		TSubclassOf<USpeciesComponent> SpeciesClass;
+	void Step(float StepTime);
 
 	UPROPERTY(VisibleAnywhere, Category = "Player Properties")
 		USpeciesComponent* Species;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Player Properties")
+		TSubclassOf<UMutationManagerComponent> MutationManagerComponentClass;
+
+	UPROPERTY(VisibleAnywhere, Category = "Player Properties")
+		UMutationManagerComponent* MutationManagerComponent;
+
+	UFUNCTION(BlueprintCallable, Category = "Player Functions")
+		UMutationManagerComponent* GetMutationManagerComponent() { return MutationManagerComponent; }
+
+	UFUNCTION(BlueprintCallable, Category = "Player Functions")
+		USpeciesComponent* GetSpecies() { return Species; }
 
 protected:
 
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+
+	virtual void PostInitializeComponents() override;
 
 	UPROPERTY(VisibleAnywhere, Category = "Player Properties")
 		class URTSCameraComp* CameraComp = nullptr;

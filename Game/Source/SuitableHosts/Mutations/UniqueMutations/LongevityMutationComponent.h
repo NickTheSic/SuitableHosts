@@ -12,12 +12,15 @@
 UCLASS()
 class SUITABLEHOSTS_API ULongevityMutationComponent : public UMutationComponent
 {
-	GENERATED_BODY()
+    GENERATED_BODY()
+
+
 public:
     virtual void FinishEnable() override;
     virtual void FinishDisable() override;
 
-protected:
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|Affects", meta = (Tooltip = "Longevity affects the lifespan of individual Symbiotes."))
         float LongevityChange;
+
+protected:
 };

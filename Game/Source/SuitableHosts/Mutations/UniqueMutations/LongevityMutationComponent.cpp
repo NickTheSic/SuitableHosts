@@ -5,12 +5,14 @@
 
 #include "../MutationManagerComponent.h"
 #include "../../Species/SpeciesComponent.h"
+#include "../../Base/SHPlayerPawn.h"
 
 void ULongevityMutationComponent::FinishEnable()
 {
     Super::FinishEnable();
 
-    USpeciesComponent* species = Cast<USpeciesComponent>(OwningComponent->GetOwner());
+    ASHPlayerPawn* player = Cast<ASHPlayerPawn>(OwningComponent->GetOwner());
+    USpeciesComponent* species = player->GetSpecies();
 
     species->SetSymbioteLifespan(species->GetSymbioteLifespan() + LongevityChange);
 }
@@ -19,7 +21,8 @@ void ULongevityMutationComponent::FinishDisable()
 {
     Super::FinishDisable();
 
-    USpeciesComponent* species = Cast<USpeciesComponent>(OwningComponent->GetOwner());
+    ASHPlayerPawn* player = Cast<ASHPlayerPawn>(OwningComponent->GetOwner());
+    USpeciesComponent* species = player->GetSpecies();
 
     species->SetSymbioteLifespan(species->GetSymbioteLifespan() - LongevityChange);
 }

@@ -6,7 +6,6 @@
 #include "Components/ActorComponent.h"
 #include "SpeciesComponent.generated.h"
 
-class UMutationManagerComponent;
 
 UCLASS( Blueprintable, ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class SUITABLEHOSTS_API USpeciesComponent : public UActorComponent
@@ -25,11 +24,11 @@ public:
 	// Regions you are currently performing some action on (Assess, Detect, Infest, Absorb).
 	TArray<class ARegion*> ActiveRegions;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Species Components")
-		TSubclassOf<UMutationManagerComponent> MutationManagerComponentClass;
+	//UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Species Components")
+	//	TSubclassOf<UMutationManagerComponent> MutationManagerComponentClass;
 
-	UPROPERTY(VisibleAnywhere, Category = "Species Components")
-		UMutationManagerComponent* MutationManagerComponent;
+	//UPROPERTY(VisibleAnywhere, Category = "Species Components")
+	//	UMutationManagerComponent* MutationManagerComponent;
 
 	UPROPERTY(EditAnywhere, Category = "Species Properites")
 		float Health = 1.0f;
@@ -72,8 +71,7 @@ public:
 
 	bool bIsDormant = false;
 
-	UFUNCTION(BlueprintCallable, Category = "Species Functions")
-		UMutationManagerComponent* GetMutationManagerComponent() { return MutationManagerComponent; }
+
 
 	UFUNCTION(BlueprintCallable, Category = "Species Functions")
 		float GetHealth() { return Health; }
