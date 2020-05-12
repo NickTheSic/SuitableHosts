@@ -20,7 +20,9 @@ void UHumanDataWidget::Activate(UHuman* newHuman)
 	}
 	if (Job)
 	{
-		Job->SetText( FText::FromString( newHuman->GetJobString()) );
+		FString jb = newHuman->GetJobString();
+		jb.RemoveAt(0, 6);
+		Job->SetText( FText::FromString( jb ));
 	}
 	if (Health)
 	{
@@ -34,15 +36,10 @@ void UHumanDataWidget::Activate(UHuman* newHuman)
 	{
 		Susceptibility->SetPercent(newHuman->GetSusceptibility());
 	}
-
-	//bIsEnabled = true;
-	//AddToViewport();
 }
 
 void UHumanDataWidget::Deactivate()
 {
-	//bIsEnabled = false; 
-	//RemoveFromViewport();
 }
 
 void UHumanDataWidget::DisplayHuman()

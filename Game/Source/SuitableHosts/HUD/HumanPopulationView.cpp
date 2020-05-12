@@ -72,8 +72,8 @@ void UHumanPopulationView::ActivateRegion(ARegion * newRegion)
 	{
 		ActiveRegion = newRegion;
 
-		//TODO If not in viewport check
-		AddToViewport();
+		if (!IsInViewport())
+			AddToViewport();
 	}
 }
 
@@ -81,6 +81,6 @@ void UHumanPopulationView::DeactivateRegion()
 {
 	ActiveRegion = nullptr;
 
-	//TODO If in viewport check
-	RemoveFromViewport();
+	if (IsInViewport())
+		RemoveFromViewport();
 }

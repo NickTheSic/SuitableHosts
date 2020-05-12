@@ -22,12 +22,10 @@ public:
 
     void MouseClick();
 
-	//Main HUD
-	//TEST TODO REMove
-	UPROPERTY(EditAnywhere, Category = "Config")
-	TSubclassOf<class UHumanPopulationView> HPVtemp;
-	UHumanPopulationView* HPV = nullptr;
 
+	UPROPERTY(EditAnywhere, Category = "Config")
+	TSubclassOf<class URegionView> Regiontemp;
+	URegionView* RegionWidget = nullptr;
 
     UPROPERTY(VisibleAnywhere, Category = "Player Properties")
         bool bCanMutate = true;

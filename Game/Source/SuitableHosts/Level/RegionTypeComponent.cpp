@@ -16,7 +16,6 @@ URegionTypeComponent::URegionTypeComponent()
 	// TODO:
 	// Each region should have a mesh for each season that the RegionType can cycle through.
 
-	//NOTE: Want to do this in begin play?
 }
 
 
