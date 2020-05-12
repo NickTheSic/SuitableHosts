@@ -2,6 +2,7 @@
 
 #include "HumanDataWidget.h"
 #include "../Level/Human.h"
+#include "HumanPopulationView.h"
 
 #include "Components/TextBlock.h"
 #include "Components/Button.h"
@@ -20,9 +21,7 @@ void UHumanDataWidget::Activate(UHuman* newHuman)
 	}
 	if (Job)
 	{
-		FString jb = newHuman->GetJobString();
-		jb.RemoveAt(0, 6);
-		Job->SetText( FText::FromString( jb ));
+		Job->SetText( FText::FromString( newHuman->GetJobString()));
 	}
 	if (Health)
 	{
@@ -47,6 +46,7 @@ void UHumanDataWidget::DisplayHuman()
 	if (CurrentHuman)
 	{
 		//Activate the Menu to display the human and pass in the human
+		OwningWidget->ActivateHumanView(CurrentHuman);
 	}
 }
 

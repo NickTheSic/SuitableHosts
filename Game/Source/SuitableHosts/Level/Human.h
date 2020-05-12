@@ -61,7 +61,7 @@ public:
     UFUNCTION(BlueprintCallable)
         TEnumAsByte<EJob> GetJob() { return Job; }
 	UFUNCTION()
-		FString GetJobString() { return UEnum::GetValueAsString<EJob>(Job); }
+		FString GetJobString() { FString str = UEnum::GetValueAsString<EJob>(Job); str.RemoveAt(0, 6); return str; }
     UFUNCTION(BlueprintCallable)
         float GetHealth() { return Health; }
     UFUNCTION(BlueprintCallable)

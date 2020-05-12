@@ -25,6 +25,8 @@ public:
 	UFUNCTION()
 	void DeactivateRegion();
 
+	void ActivateHumanView(class UHuman* human);
+
 protected:
 	
 	ARegion* ActiveRegion = nullptr;
@@ -34,6 +36,9 @@ protected:
 
 	UPROPERTY(meta = (BindWidget))
 	class UButton* CloseButton = nullptr;
+
+	UPROPERTY(meta = (BindWidget))
+		class UHumanView* HumanViewer = nullptr;
 
 	UPROPERTY(EditAnywhere, Category = "Config")
 		TSubclassOf<class UHumanDataWidget> HumanDatRef;

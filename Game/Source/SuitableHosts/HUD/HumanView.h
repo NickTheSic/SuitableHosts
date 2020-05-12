@@ -14,4 +14,27 @@ class SUITABLEHOSTS_API UHumanView : public UUserWidget
 {
 	GENERATED_BODY()
 	
+public:
+	void Show(class UHuman* human);
+
+	UFUNCTION()
+	void Hide();
+
+	void OnNativeInitialized();
+
+	UPROPERTY(meta = (BindWidget))
+		class UImage* Image = nullptr;
+
+	UPROPERTY(meta = (BindWidget))
+		class UButton* CloseButton = nullptr;
+
+	UPROPERTY(meta = (BindWidget))
+		class UTextBlock* Name = nullptr;
+
+	UPROPERTY(meta = (BindWidget))
+		class UTextBlock* Job = nullptr;
+
+	UPROPERTY(meta = (BindWidget))
+		class UTextBlock* Count = nullptr;
+
 };

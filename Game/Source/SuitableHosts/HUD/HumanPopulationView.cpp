@@ -8,6 +8,7 @@
 #include "Components/ScrollBox.h"
 #include "Components/Button.h"
 #include "Engine/Engine.h"
+#include "HumanView.h"
 
 void UHumanPopulationView::NativeConstruct()
 {
@@ -56,6 +57,7 @@ void UHumanPopulationView::NativeOnInitialized()
 		for (int i = 0; i < 1000; i++)
 		{
 			UHumanDataWidget* hdw = WidgetTree->ConstructWidget<UHumanDataWidget>(HumanDatRef);
+			hdw->OwningWidget = this;
 			HumanDataWidgets.Add(hdw);
 		}
 	}
@@ -64,6 +66,13 @@ void UHumanPopulationView::NativeOnInitialized()
 	{
 		CloseButton->OnClicked.AddDynamic(this, &UHumanPopulationView::DeactivateRegion);
 	}
+
+	if (HumanViewer)
+	{
+		HumanViewer->RemoveFromParent();
+		HumanViewer->RemoveFromViewport();
+	}
+
 }
 
 void UHumanPopulationView::ActivateRegion(ARegion * newRegion)
@@ -83,4 +92,12 @@ void UHumanPopulationView::DeactivateRegion()
 
 	if (IsInViewport())
 		RemoveFromViewport();
+
+	if (HumanViewer)
+		HumanViewer->Hide();
+}
+
+void UHumanPopulationView::ActivateHumanView(UHuman * human)
+{
+	HumanViewer->Show(human);
 }
