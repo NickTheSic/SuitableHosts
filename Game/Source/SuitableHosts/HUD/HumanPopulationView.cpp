@@ -11,7 +11,7 @@
 
 void UHumanPopulationView::NativeConstruct()
 {
-	Super::Construct();
+	Super::NativeConstruct();
 	//TODO Loop through the HumanDataWidgetButtons and activate them
 	//Only for the amount of humans in the region
 
@@ -19,10 +19,12 @@ void UHumanPopulationView::NativeConstruct()
 
 	for (int i = 0; i < ActiveRegion->GetHumanNum(); i++)
 	{
-		UHumanDataWidget* hdw = Cast<UHumanDataWidget>(HumanList->GetChildAt(i));
+		UHumanDataWidget* hdw = HumanDataWidgets[i]; 
 		if (hdw)
 		{
 			hdw->Activate(ActiveRegion->GetHumanAtIndex(i));
+			if (HumanList)
+				HumanList->AddChild(hdw);
 		}
 	}
 }
@@ -30,30 +32,31 @@ void UHumanPopulationView::NativeConstruct()
 void UHumanPopulationView::NativeDestruct()
 {
 	//TODO Deactivate all the buttons
-
 	if (HumanList != nullptr)
 	{
-		for (int i = 0; i < 1000; i++)
+		int32 count = HumanList->GetChildrenCount();
+		for (int i = 0; i < count; i++)
 		{
-			if (i > HumanList->GetChildrenCount()) break;
-	
-			UHumanDataWidget* hdw = Cast<UHumanDataWidget>(HumanList->GetChildAt(i));
-			hdw->Deactivate();
+			UHumanDataWidget* hdw = Cast<UHumanDataWidget>(HumanList->GetChildAt(0));
+			if(hdw != nullptr)
+				hdw->Deactivate();
+
+			HumanList->RemoveChild(0);
 		}
 	}
 
-	Super::Destruct();
+	Super::NativeDestruct();
 }
 
 void UHumanPopulationView::NativeOnInitialized()
 {
+	Super::NativeOnInitialized();
 	if (HumanList && HumanList->GetChildrenCount() < 10)
 	{
 		for (int i = 0; i < 1000; i++)
 		{
 			UHumanDataWidget* hdw = WidgetTree->ConstructWidget<UHumanDataWidget>(HumanDatRef);
-			//hdw->Deactivate();
-			HumanList->AddChild(hdw);
+			HumanDataWidgets.Add(hdw);
 		}
 	}
 

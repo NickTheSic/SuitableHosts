@@ -51,14 +51,8 @@ void ASHPlayerController::MouseClick()
 
 		if (ARegion* reg = Cast<ARegion>(result.GetActor()))
 		{
-
+			HPV->DeactivateRegion();//Deactivate old before activating the new one
 			HPV->ActivateRegion(reg);
-			//Activate the Region Display HUD
-			//Pass in the Region that was clicked to the HUD
-			//The hud will then display all the information it needs to display
-			////That Hud has the option to view the population
-			////It will have already generated a list of 1000 HumanDataWidgets
-			////It will just loop through the active humans and show the ones that are available
 		}
 	}
 }
