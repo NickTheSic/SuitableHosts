@@ -8,7 +8,7 @@
 #include "SHGameStateBase.h"
 #include "SHPlayerPawn.h"
 
-#include "../HUD/HumanPopulationView.h"
+#include "../HUD/RegionView.h"
 #include "../Level/Region.h"
 #include "../Mutations/MutationComponent.h"
 #include "../Mutations/MutationManagerComponent.h"
@@ -26,7 +26,8 @@ ASHPlayerController::ASHPlayerController()
 
 void ASHPlayerController::BeginPlay()
 {
-	HPV = CreateWidget<UHumanPopulationView>(GetGameInstance(), HPVtemp);
+	if (Regiontemp)
+		RegionWidget = CreateWidget<URegionView>(GetGameInstance(), Regiontemp);
 }
 
 ASHGameStateBase* ASHPlayerController::GetSHGameState()
@@ -42,7 +43,7 @@ void ASHPlayerController::MouseClick()
     //Do stuff you need with the result
 	if (result.GetActor() != nullptr)
 	{
-		GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Blue, "You clicked - " + result.Actor->GetActorLabel());
+		//GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Blue, "You clicked - " + result.Actor->GetActorLabel());
 
 		if (ASHPlayerPawn* pawn = Cast<ASHPlayerPawn>(GetPawn()))
 		{
@@ -51,8 +52,13 @@ void ASHPlayerController::MouseClick()
 
 		if (ARegion* reg = Cast<ARegion>(result.GetActor()))
 		{
-			HPV->DeactivateRegion();//Deactivate old before activating the new one
-			HPV->ActivateRegion(reg);
+			//Make sure the old one is closed before opening a new one
+			if (RegionWidget)
+			{
+				RegionWidget->Hide();
+
+				RegionWidget->ShowRegionInfo(reg);
+			}
 		}
 	}
 }
