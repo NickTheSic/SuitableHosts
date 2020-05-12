@@ -128,6 +128,9 @@ void ASHLevel::Step(float StepTime)
 	for (auto region : Regions) {
 		region->Step(StepTime);
 	}
+
+	ASHPlayerPawn* p = GetWorld()->GetFirstPlayerController()->GetPawn<ASHPlayerPawn>();
+	p->Step(StepTime);
 }
 
 void ASHLevel::FlushDeadSymbiotes()

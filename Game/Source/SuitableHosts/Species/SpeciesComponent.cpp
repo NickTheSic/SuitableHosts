@@ -3,8 +3,8 @@
 
 #include "SpeciesComponent.h"
 
-#include "../Mutations/MutationManagerComponent.h"
 #include "UObject/ConstructorHelpers.h"
+#include "GameFramework/Actor.h"
 
 // Sets default values for this component's properties
 USpeciesComponent::USpeciesComponent()
@@ -13,14 +13,19 @@ USpeciesComponent::USpeciesComponent()
 	// off to improve performance if you don't need them.
 	PrimaryComponentTick.bCanEverTick = true;
 
-	// Get the SpeciesComponent blueprint that we'll be using.
-	static ConstructorHelpers::FClassFinder<UMutationManagerComponent> MutationBPClass(TEXT("/Game/Blueprints/Mutations/BP_MutationManagerComponent"));
-	MutationManagerComponentClass = MutationBPClass.Class;
+	//// Get the MutationManagerComponent blueprint that we'll be using.
+	//static ConstructorHelpers::FClassFinder<UMutationManagerComponent> MutationBPClass(TEXT("/Game/Blueprints/Mutations/BP_MutationManagerComponent"));
+	//if (MutationBPClass.Succeeded()) {
+	//	MutationManagerComponentClass = MutationBPClass.Class;
+	//	MutationManagerComponent = MutationManagerComponentClass->GetDefaultObject<UMutationManagerComponent>();
+	//	MutationManagerComponent->RegisterComponent();
+	//}
+
 }
 
 void USpeciesComponent::Step(float StepTime)
 {
-	MutationManagerComponent->Step(StepTime);
+	//MutationManagerComponent->Step(StepTime);
 }
 
 float USpeciesComponent::GetEfficiency()
@@ -57,13 +62,6 @@ void USpeciesComponent::SetSymbioteLifespan(float value)
 void USpeciesComponent::BeginPlay()
 {
 	Super::BeginPlay();
-
-	// ...
-	//MutationManagerComponentClass = MutationBPClass.Class;
-	//MutationManagerComponent->Step(StepTime);
-
-	MutationManagerComponent = MutationManagerComponentClass->GetDefaultObject<UMutationManagerComponent>();
-	MutationManagerComponent->RegisterComponent();
 
 }
 

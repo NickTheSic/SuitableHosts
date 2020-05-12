@@ -5,7 +5,7 @@
 #include "../RTSCameraComponent/RTSCameraComp.h"
 
 #include "../Species/SpeciesComponent.h"
-#include "Components/StaticMeshComponent.h"
+#include "../Mutations/MutationManagerComponent.h"
 
 #include "UObject/ConstructorHelpers.h"
 
@@ -17,15 +17,33 @@ ASHPlayerPawn::ASHPlayerPawn()
 	
 	CameraComp = CreateDefaultSubobject<URTSCameraComp>("Camera Component");
 
-	// Get the SpeciesComponent blueprint that we'll be using.
-	static ConstructorHelpers::FClassFinder<USpeciesComponent> SpeciesBPClass(TEXT("/Game/Blueprints/BP_SpeciesComponent"));
-	SpeciesClass = SpeciesBPClass.Class;
+	Species = CreateDefaultSubobject<USpeciesComponent>("Species Component");
+
+	// Get the MutationManagerComponent blueprint that we'll be using.
+	//static ConstructorHelpers::FClassFinder<UMutationManagerComponent> MutationBPClass(TEXT("/Game/Blueprints/Mutations/BP_MutationManagerComponent"));
+	//if (MutationBPClass.Succeeded()) {
+	//	MutationManagerComponentClass = MutationBPClass.Class;
+	//	MutationManagerComponent = MutationManagerComponentClass->GetDefaultObject<UMutationManagerComponent>();
+	//}
+	MutationManagerComponent = CreateDefaultSubobject <UMutationManagerComponent>("Mutation Component");
+
+}
+
+void ASHPlayerPawn::Step(float StepTime)
+{
+	MutationManagerComponent->Step(StepTime);
 }
 
 // Called when the game starts or when spawned
 void ASHPlayerPawn::BeginPlay()
 {
 	Super::BeginPlay();
+}
+
+void ASHPlayerPawn::PostInitializeComponents()
+{
+	Super::PostInitializeComponents();
+	//MutationManagerComponent->RegisterComponent();
 }
 
 // Called every frame

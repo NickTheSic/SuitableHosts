@@ -18,17 +18,20 @@ public:
 	// Sets default values for this component's properties
 	UMutationManagerComponent();
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties")
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mutation Properties")
 		TArray<TSubclassOf<UMutationComponent>> MutationBlueprints;
 
-	TArray<UMutationComponent*> Mutations;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties")
-		TArray<TSubclassOf<UStaticMeshComponent>> Asses;
+	UPROPERTY(VisibleAnywhere, Category = "Mutations")
+		TArray<UMutationComponent*> Mutations;
 
 	UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
 		UMutationComponent* GetMutationByName(FString mutation_name);
 
+	UPROPERTY(VisibleAnywhere, Category = "Player Properties")
+		bool bCanMutate = true;
+
+	UFUNCTION(BlueprintCallable, Category = "Player Functions|Mutation")
+		bool CanMutate();
 
 	void Step(float StepTime);
 
@@ -36,6 +39,6 @@ protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 
-
+	virtual void InitializeComponent() override;
 		
 };

@@ -8,6 +8,7 @@
 
 class USpeciesComponent;
 class ASHGameStateBase;
+class ASHPlayerPawn;
 class UMutationComponent;
 
 /**
@@ -27,17 +28,14 @@ public:
 	TSubclassOf<class URegionView> Regiontemp;
 	URegionView* RegionWidget = nullptr;
 
-    UPROPERTY(VisibleAnywhere, Category = "Player Properties")
-        bool bCanMutate = true;
-
-    UFUNCTION(BlueprintCallable, Category = "Player Functions|Mutation")
-        bool CanMutate(UMutationComponent* mutation, bool enabling_mutation = true);
-
     UFUNCTION(BlueprintCallable, Category = "Player Functions")
         USpeciesComponent* GetPlayerSpecies();
 
+    UFUNCTION(BlueprintCallable, Category = "Player Functions")
+        ASHPlayerPawn* GetSHPawn();
+
     UFUNCTION(BlueprintCallable, Category = "Player Functions|Mutation")
-        void Mutate(UMutationComponent* mutation, bool enabling_mutation = true);
+        void Mutate(UMutationComponent* mutation, bool mutation_is_enabled);
 
 protected:
 	void SetupInputComponent() override;

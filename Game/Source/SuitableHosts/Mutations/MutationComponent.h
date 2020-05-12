@@ -9,6 +9,7 @@
  * 
  */
 
+class USpeciesComponent;
 class UTexture;
 
 UENUM()
@@ -70,7 +71,7 @@ public:
         float DisableTimeCurrent = 0.0f;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mutation Properties")
-        bool bIsEnabled;
+        bool bIsEnabled = false;
 
     UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
         FString GetMutationName() { return MutationName; }
@@ -90,6 +91,10 @@ public:
         float GetDisableTimeCurrent() { return DisableTimeCurrent; }
     UFUNCTION(BlueprintCallable, Category = "Mutation Functions")
         bool GetIsEnabled() { return bIsEnabled; }
+
+
+    USpeciesComponent* Species;
+protected:
 
 private:
     struct FCommandQueue* GetCommandQueue();

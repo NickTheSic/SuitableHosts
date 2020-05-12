@@ -27,6 +27,7 @@ UMutationComponent::~UMutationComponent()
 void UMutationComponent::StartEnable()
 {
     State = EMutationState::Enabling;
+    OwningComponent->bCanMutate = false;
     EnableTimeCurrent = 0;
 }
 
@@ -34,18 +35,24 @@ void UMutationComponent::StartDisable()
 {
     //TODO: affiliate with a command.
     State = EMutationState::Disabling;
+    OwningComponent->bCanMutate = false;
     DisableTimeCurrent = 0;
 }
 
 void UMutationComponent::FinishEnable()
 {
     State = EMutationState::Enabled;
-    GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Green, "Mutation complete.");
+    bIsEnabled = true;
+    OwningComponent->bCanMutate = true;
+    GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Green, "Enable Mutation complete.");
 }
 
 void UMutationComponent::FinishDisable()
 {
     State = EMutationState::Disabled;
+    bIsEnabled = false;
+    OwningComponent->bCanMutate = true;
+    GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Green, "Disable Mutation complete.");
 }
 
 void UMutationComponent::Step(float StepTime)
