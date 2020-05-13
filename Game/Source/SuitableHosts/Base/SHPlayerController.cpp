@@ -140,6 +140,17 @@ void ASHPlayerController::Assess(ARegion* region)
 
 void ASHPlayerController::PerformAssess(ARegion* region)
 {
+	TArray<UHuman*> humans = region->GetHumans();
+
+	// Regions can be reassessed, so this can just happen
+	region->bHasBeenAssessed = true;
+
+	// for each human, check stuff
+	for (auto human : humans) {
+		if (human != nullptr) {
+			human->Assess(GetPlayerSpecies());
+		}
+	}
 }
 
 void ASHPlayerController::Infest(ARegion* source_region, ARegion* target_region)

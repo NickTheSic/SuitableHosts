@@ -6,18 +6,22 @@
 #include "Region.h"
 #include "SHLevel.h"
 #include "StaticNamesList.h"
+#include "../Species/Species.h"
 #include "../Species/Symbiote.h"
+#include "../Base/SHGameStateBase.h"
 #include "Engine/Engine.h"
 
 UHuman::UHuman()
 {
+    ASHGameStateBase* gs = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState);
+
     //TODO: Move this all to an init function.
     PersonName = GenerateName();
     Portrait = nullptr;
     Job = EJob::Misc;
     Health = 1.0f; //FMath::RandRange(0.6f, 1.0f);
-    Suspicion = FMath::RandRange(0.0f, 0.8f);
-    Susceptibility = FMath::RandRange(0.2f, 0.9f);
+    Suspicion = gs->GetRandomizer().FRandRange(0.0f, 0.8f);
+    Susceptibility = gs->GetRandomizer().FRandRange(0.2f, 0.9f);
     SymbioteCapacity = 40; // FMath::RandRange(5, 100);
     bIsDead = false;
 
@@ -107,6 +111,25 @@ void UHuman::RemoveSymbiote(USymbiote* symbiote)
 {
     //Find the symbiote in the list and remove it.
     DeadSymbiotes.Add(symbiote);
+}
+
+void UHuman::Assess(USpeciesComponent* assessing_species)
+{
+    // Get the game state so we can access the random stream.
+    ASHGameStateBase* gs = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState);
+
+    //TODO: This!
+    bool primary_assessment;
+
+    // relevant variables for assessment success:
+    // species efficiency
+    // species 'influence'
+    // human health
+    // human susceptibility
+    
+    // relevant variables for side effects:
+    // human suspicion
+    // species detectability
 }
 
 FString UHuman::GenerateName()

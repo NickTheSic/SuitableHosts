@@ -6,6 +6,28 @@
 #include "Components/ActorComponent.h"
 #include "SpeciesComponent.generated.h"
 
+USTRUCT(BlueprintType)
+struct SUITABLEHOSTS_API FEnvironmentAffect {
+	GENERATED_BODY()
+
+	FEnvironmentAffect() {};
+
+	FEnvironmentAffect(FString name, FString desc) {
+		Name = name;
+		Description = desc;
+	};
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Environment Affect Properties")
+		FString Name;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Environment Affect Properties")
+		FString Description;
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Environment Affect Properties")
+		float UpperLimit = 0.0f;
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Environment Affect Properties")
+		float LowerLimit = 1.0f;
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Environment Affect Properties")
+		float Sensitivity = 0.5f;
+};
 
 UCLASS( Blueprintable, ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class SUITABLEHOSTS_API USpeciesComponent : public UActorComponent
@@ -24,11 +46,8 @@ public:
 	// Regions you are currently performing some action on (Assess, Detect, Infest, Absorb).
 	TArray<class ARegion*> ActiveRegions;
 
-	//UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Species Components")
-	//	TSubclassOf<UMutationManagerComponent> MutationManagerComponentClass;
-
-	//UPROPERTY(VisibleAnywhere, Category = "Species Components")
-	//	UMutationManagerComponent* MutationManagerComponent;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Species Properties")
+		TArray<FEnvironmentAffect> EnvironmentAffects;
 
 	UPROPERTY(EditAnywhere, Category = "Species Properites")
 		float Health = 1.0f;
@@ -36,30 +55,7 @@ public:
 		float SymbioteLifespan = 4.0f;
 	UPROPERTY(EditAnywhere, Category = "Species Properites")
 		float BirthRate = 1.5f; // Dumb oversight on my part, but worth noting: this has to be at least half the Lifespan to get 2 offspring for every 1 parent.
-	UPROPERTY(EditAnywhere, Category = "Species Properites")
-		float RadiationUpperLimit;
-	UPROPERTY(EditAnywhere, Category = "Species Properites")
-		float RadiationLowerLimit;
-	UPROPERTY(EditAnywhere, Category = "Species Properites")
-		float RadiationSensitivity;
-	UPROPERTY(EditAnywhere, Category = "Species Properites")
-		float AirQualityUpperLimit;
-	UPROPERTY(EditAnywhere, Category = "Species Properites")
-		float AirQualityLowerLimit;
-	UPROPERTY(EditAnywhere, Category = "Species Properites")
-		float AirQualitySensitivity;
-	UPROPERTY(EditAnywhere, Category = "Species Properites")
-		float AirPressureUpperLimit;
-	UPROPERTY(EditAnywhere, Category = "Species Properites")
-		float AirPressureLowerLimit;
-	UPROPERTY(EditAnywhere, Category = "Species Properites")
-		float AirPressureSensitivity;
-	UPROPERTY(EditAnywhere, Category = "Species Properites")
-		float ArgonLowerLimit;
-	UPROPERTY(EditAnywhere, Category = "Species Properites")
-		float ArgonUpperLimit;
-	UPROPERTY(EditAnywhere, Category = "Species Properites")
-		float ArgonSensitivity;
+
 	//TODO: Uproperty?
 	//TMap<EWaterImpurities, float> WaterImpuritySensitivity;
 	UPROPERTY(EditAnywhere, Category = "Species Properites")

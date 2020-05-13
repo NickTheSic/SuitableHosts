@@ -10,12 +10,31 @@
  * 
  */
 
+class USpeciesComponent;
+
 UENUM(BlueprintType)
 enum class EJob : uint8 {
     Agent UMETA(DisplayName="Government Agent"),
     Doctor UMETA(DisplayName = "Doctor"),
     Broadcaster UMETA(DisplayName = "Broadcaster"),
     Misc UMETA(DisplayName = "Any Old Job")
+};
+
+USTRUCT(BlueprintType)
+struct FHumanAssessmentData {
+    GENERATED_BODY()
+        FHumanAssessmentData() {};
+
+    UPROPERTY(VisibleAnywhere, Category = "Assessment Data")
+        bool bIsAssessed = false;
+    UPROPERTY(VisibleAnywhere, Category = "Assessment Data")
+        bool bJobAssessed = false;
+    UPROPERTY(VisibleAnywhere, Category = "Assessment Data")
+        bool bSuspicionAssessed = false;
+    UPROPERTY(VisibleAnywhere, Category = "Assessment Data")
+        bool bSusceptibilityAssessed = false;
+    UPROPERTY(VisibleAnywhere, Category = "Assessment Data")
+        bool bResisterAssessed = false;
 };
 
 class ARegion;
@@ -46,6 +65,8 @@ protected:
     bool bDoNotInfest = false;
     bool bPrioritizeInfestation = false;
     ARegion* Region;
+
+    FHumanAssessmentData AssessmentData; // This is sufficient for single player, but not beyond that...
 
     // in "thousands"
     uint8 SymbioteCapacity; // NB: uint32 is not supported by Blueprint, but uint8 is, so naturally, 0-255 (which is sufficient for this variable's purposes)
@@ -81,6 +102,8 @@ public:
 
     bool AddSymbiote(USymbiote* symbiote);
     void RemoveSymbiote(USymbiote* symbiote);
+
+    void Assess(USpeciesComponent* assessing_species);
 
 private:
     bool bIsDead;
