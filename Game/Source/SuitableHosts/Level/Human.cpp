@@ -6,7 +6,7 @@
 #include "Region.h"
 #include "SHLevel.h"
 #include "StaticNamesList.h"
-#include "../Species/Species.h"
+#include "../Species/SpeciesComponent.h"
 #include "../Species/Symbiote.h"
 #include "../Base/SHGameStateBase.h"
 #include "Engine/Engine.h"
@@ -119,7 +119,7 @@ void UHuman::Assess(USpeciesComponent* assessing_species)
     ASHGameStateBase* gs = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState);
 
     //TODO: This!
-    bool primary_assessment;
+    // bool primary_assessment;
 
     // relevant variables for assessment success:
     // species efficiency
