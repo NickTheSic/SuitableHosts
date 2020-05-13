@@ -44,10 +44,10 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Region Properties|Environmental")
 		uint8 WaterImpurities;
 
-	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
+	UPROPERTY(VisibleAnywhere, Category = "Region Properties", meta = (Tooltip = "An Assessed region has had its humans examined by a player."))
 		bool bHasBeenAssessed;
 
-	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
+	UPROPERTY(VisibleAnywhere, Category = "Region Properties", meta = (Tooltip = "An Eaxmined region has been searched for other aliens."))
 		bool bHasBeenExamined;
 
 	class ASHLevel* OwningLevel;

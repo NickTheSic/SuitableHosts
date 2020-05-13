@@ -21,6 +21,15 @@ USpeciesComponent::USpeciesComponent()
 	//	MutationManagerComponent->RegisterComponent();
 	//}
 
+	FEnvironmentAffect RadiationSensitivity("Radiation", "The effect of solar radiation.");
+	FEnvironmentAffect AirQualitySensitivity("Air Quality", "The effect of air quality on the species.");
+	FEnvironmentAffect AirPressureSensitivity("Air Pressure", "The effect of air pressure (in kPA) on the species.");
+	FEnvironmentAffect ArgonSensitivity("Argon", "The effect of atmospheric argon (in PPM) on the species.");
+
+	EnvironmentAffects.Add(RadiationSensitivity);
+	EnvironmentAffects.Add(AirQualitySensitivity);
+	EnvironmentAffects.Add(AirPressureSensitivity);
+	EnvironmentAffects.Add(ArgonSensitivity);
 }
 
 void USpeciesComponent::Step(float StepTime)
