@@ -75,6 +75,7 @@ void ARegion::BeginPlay()
 	for (int i = 0; i < HumanPopulation; i++) {
 		// Create a bunch of new Humans.
 		UHuman* human = NewObject<UHuman>();
+		human->InitializeHuman(GameState);
 		human->SetRegion(this);
 		//GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Orange, human->GetPersonName());
 

@@ -13,26 +13,27 @@
 
 UHuman::UHuman()
 {
-    ASHGameStateBase* gs = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState);
+}
 
-    //TODO: Move this all to an init function.
+UHuman::~UHuman()
+{
+}
+
+void UHuman::InitializeHuman(ASHGameStateBase* GameState)
+{
     PersonName = GenerateName();
     Portrait = nullptr;
     Job = EJob::Misc;
-    Health = 1.0f; //FMath::RandRange(0.6f, 1.0f);
-    Suspicion = gs->GetRandomizer().FRandRange(0.0f, 0.8f);
-    Susceptibility = gs->GetRandomizer().FRandRange(0.2f, 0.9f);
-    SymbioteCapacity = 40; // FMath::RandRange(5, 100);
+    Health = GameState->GetRandomizer().FRandRange(0.6f, 1.0f);
+    Suspicion = GameState->GetRandomizer().FRandRange(0.0f, 0.8f);
+    Susceptibility = GameState->GetRandomizer().FRandRange(0.2f, 0.9f);
+    SymbioteCapacity = GameState->GetRandomizer().RandRange(5, 100);
     bIsDead = false;
 
     float resisterChance = FMath::RandRange(0.0f, 1.0f);
     if (resisterChance > 0.99f) {
         bResister = true;
     }
-}
-
-UHuman::~UHuman()
-{
 }
 
 void UHuman::Step(float StepTime)
@@ -194,6 +195,9 @@ float UHuman::Assess(USpeciesComponent* assessing_species)
         }
 
     }
+
+    // In case of odd results, clamp between 0 and 1.
+    FMath::Clamp<float>(assessment_percentage, 0.0f, 1.0f);
 
     // Return the result of our assessment
     return assessment_percentage;

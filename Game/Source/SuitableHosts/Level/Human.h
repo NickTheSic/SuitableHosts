@@ -11,6 +11,7 @@
  */
 
 class USpeciesComponent;
+class ASHGameStateBase;
 
 UENUM(BlueprintType)
 enum class EJob : uint8 {
@@ -46,6 +47,8 @@ class SUITABLEHOSTS_API UHuman : public UObject
 public:
 	UHuman();
 	~UHuman();
+
+    void InitializeHuman(ASHGameStateBase* GameState);
 
     void Step(float StepTime);
     void Die();
