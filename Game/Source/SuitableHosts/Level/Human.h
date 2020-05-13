@@ -107,6 +107,7 @@ public:
     void RemoveSymbiote(USymbiote* symbiote);
 
     float Assess(USpeciesComponent* assessing_species);
+    void Infest(USymbiote* symbiote);
 
 private:
     bool bIsDead;

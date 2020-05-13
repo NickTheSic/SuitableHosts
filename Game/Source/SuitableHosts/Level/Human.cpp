@@ -103,6 +103,9 @@ bool UHuman::AddSymbiote(USymbiote* symbiote)
         // TODO: Instead of killing the person, check the rest of the region
         // If a human has not been infested, give it half the symbiotes in this human
         // If all humans have been infested, THEN kill this human
+        // we could use the Infest function for this action.
+        // It wouldn't need to be passed through as a command either, because
+        // it would happen automatically in a way that should be programmatically correct.
         bIsDead = true;
         return false;
     }
@@ -202,6 +205,45 @@ float UHuman::Assess(USpeciesComponent* assessing_species)
     // Return the result of our assessment
     return assessment_percentage;
 } // END Assess()
+
+void UHuman::Infest(USymbiote* symbiote)
+{
+    // check to see if the human is already infested
+    // if so, add the symbiote without any effort
+    if (Symbiotes.Num() != 0) {
+        AddSymbiote(symbiote);
+        return;
+    }
+
+    // set up a random variable
+    float random = 0.0f;
+
+    // set up a resister bonus (also randomized)
+    float resisterbonus = 0.15f;
+
+    // get the game state
+    ASHGameStateBase* gs = GetWorld()->GetGameState<ASHGameStateBase>();
+
+    // and if we get it, set up a random range
+    if (gs != nullptr) {
+        random = gs->GetRandomizer().FRandRange(-0.1, 0.1);
+    }
+
+    if (bResister == true && gs != nullptr) {
+        resisterbonus += gs->GetRandomizer().FRandRange(0.01, 0.1);
+    }
+
+    //TODO: Make sure this makes sense.
+    // otherwise, test for success
+    // if success, Add, if not, kill the symbiote.
+    bool success = (symbiote->GetControllingSpecies()->GetEfficiency() + random) > (Health - Susceptibility + resisterbonus);
+
+    if (success) {
+        AddSymbiote(symbiote);
+    }
+
+    return;
+}
 
 FString UHuman::GenerateName()
 {

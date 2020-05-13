@@ -7,6 +7,7 @@
 #include "Human.h"
 
 #include "../Base/SHGameStateBase.h"
+#include "../Species/Symbiote.h"
 
 #include "Components/StaticMeshComponent.h"
 
@@ -25,6 +26,78 @@ ARegion::ARegion()
 
 	RegionMesh = CreateDefaultSubobject<UStaticMeshComponent>("Mesh");
 
+}
+
+int ARegion::GetDisposableSymbioteCount()
+{
+	// Default to zero
+	int disposable = 0;
+
+	// Get the symbiote count for each human and, if it's greater than 0, subtract 1, since 1 always has to remain inside a host
+	for (auto human : Humans) {
+		int sym_count = human->GetSymbiotes().Num();
+
+		// If there's more than 0 results, subtract 1 and add the result to the output total.
+		if (sym_count > 0) {
+			sym_count--;
+			disposable += sym_count;
+		}
+	}
+
+	return disposable;
+}
+
+TArray<USymbiote*> ARegion::GetAvailableSymbiotes(int count)
+{
+	int total = count;
+
+	// If a count has not been entered, or the count is greater than the available symbiotes,
+	// just use _all_ of the available symbiotes.
+	if (total == 0 || total > GetDisposableSymbioteCount()) {
+		total = GetDisposableSymbioteCount();
+	}
+
+	TArray<USymbiote*> available_symbiotes;
+
+	TArray<UHuman*> HumanCandidates;
+
+	for (auto human : Humans) {
+		if (human->GetSymbiotes().Num() > 1) {
+			HumanCandidates.Add(human);
+		}
+	}
+
+	// We're gonna hang out in our loop and pull one symbiote from the array at a time.
+	// I'm sure there's a more efficient way to do this with calculations of some kind
+	// but this way is, at least, the safest and quickest to code I can think of in
+	// my ever decreasing amount of time, which should not be wasted on writing
+	// extensive comments that say nothing. heavens, no.
+	while (true) {
+		// assume failure first
+		bool success = false;
+		for (auto human : HumanCandidates) {
+			// get the symbiote count
+			if (human->GetSymbiotes().Num() > 1) {
+
+				// If there's more than one Symbiote, we pop one off the top of the list
+				available_symbiotes.Add( human->GetSymbiotes().Pop() );
+
+				// being in here means we have succeeded
+				success = true;
+
+				// if the amount of available symbiotes is now at or above (somehow) our total,
+				// we can break and do whatever other processing this event may require
+				if (available_symbiotes.Num() >= total) {
+					break;
+				}
+			}
+		}
+		if (success == false) {
+			break;
+		}
+	}
+
+	return available_symbiotes;
 }
 
 uint8 ARegion::GetRegionType()
@@ -57,6 +130,28 @@ void ARegion::Assess(USpeciesComponent* assessing_species)
 
 	// so, just in case, we clamp it :)
 	FMath::Clamp<float>(AssessmentPercentage, 0.0f, 1.0f);
+}
+
+void ARegion::Infest(TArray<USymbiote*> InfestingSymbiotes)
+{
+	// get the array of all humans in the region
+	TArray<UHuman*> humans = GetHumans();
+
+	while (InfestingSymbiotes.Num() != 0) {
+
+		// iterate through the collectin of humans
+		for (auto human : humans) {
+
+			// doublecheck that we actually have any symbiotes left
+			if (InfestingSymbiotes.Num() != 0) {
+				// attempt to add an available symbiote to every human.
+				human->Infest(InfestingSymbiotes.Pop());
+			}
+			else {
+				break;
+			}
+		}
+	}
 }
 
 // Called when the game starts or when spawned

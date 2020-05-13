@@ -56,10 +56,10 @@ public:
     void PerformAssess(ARegion* region);
 
     UFUNCTION(BlueprintCallable, Category = "Player Functions|Absorb")
-        void Infest(ARegion* source_region, ARegion* target_region);
+        void Infest(ARegion* source_region, ARegion* target_region, int count = 0);
 
     // The actual execution of Infest, to be called by the InfestCommand
-    void PerformInfest(ARegion* source_region, ARegion* target_region);
+    void PerformInfest(ARegion* source_region, ARegion* target_region, int count = 0);
 
 protected:
 	void SetupInputComponent() override;

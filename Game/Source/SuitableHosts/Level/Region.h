@@ -6,6 +6,8 @@
 #include "GameFramework/Actor.h"
 #include "Region.generated.h"
 
+class USymbiote;
+
 UENUM(BlueprintType)
 enum class EWaterImpurities : uint8 {
 	Calcium UMETA(DisplayName = "Calcium"),
@@ -58,10 +60,17 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
 		class USpeciesComponent* ControllingSpecies;
 
+
 	UFUNCTION(BlueprintCallable, Category = "Region Functions")
 		URegionTypeComponent* GetRegionTypeComponent() { return RegionTypeComponent; }
 	UFUNCTION(BlueprintCallable, Category = "Region Functions")
 		TArray<UHuman*> GetHumans() { return Humans; }
+	UFUNCTION(BlueprintCallable, Category = "Region Functions")
+		int GetDisposableSymbioteCount();
+	UFUNCTION(BlueprintCallable, Category = "Region Functins")
+		float GetAssessmentPercentage() { return AssessmentPercentage; }
+
+	TArray<USymbiote*> GetAvailableSymbiotes(int count = 0);
 
 	int32 GetHumanNum() { return Humans.Num(); }
 	UHuman* GetHumanAtIndex(int32 index) { if (index > 0 && index < Humans.Num()) return Humans[index]; return Humans[0]; }
@@ -71,6 +80,8 @@ public:
 	void AddDeadHuman(UHuman* dead_human) { DeadHumans.Add(dead_human); }
 
 	void Assess(USpeciesComponent* assessing_species);
+
+	void Infest(TArray<USymbiote*> InfestingSymbiotes);
 
 protected:
 	// Called when the game starts or when spawned

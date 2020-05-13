@@ -148,14 +148,19 @@ void ASHPlayerController::PerformAssess(ARegion* region)
 
 }
 
-void ASHPlayerController::Infest(ARegion* source_region, ARegion* target_region)
+void ASHPlayerController::Infest(ARegion* source_region, ARegion* target_region, int count)
 {
-	Command* command = new InfestCommand(source_region, target_region);
+	Command* command = new InfestCommand(source_region, target_region, count);
 	command->execute(this, GetSHGameState()->GetGameTick());
 }
 
-void ASHPlayerController::PerformInfest(ARegion* source_region, ARegion* target_region)
+void ASHPlayerController::PerformInfest(ARegion* source_region, ARegion* target_region, int count)
 {
+	// int avail_sym_count = source_region->GetDisposableSymbioteCount();
+
+	// TODO: check to make sure that the region is uncontrolled before infesting! Otherwise, we
+	// need to implement some sort of 'failure' command
+	target_region->Infest(source_region->GetAvailableSymbiotes(count));
 }
 
 void ASHPlayerController::SetupInputComponent()
