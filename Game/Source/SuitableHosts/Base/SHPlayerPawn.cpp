@@ -9,6 +9,12 @@
 
 #include "UObject/ConstructorHelpers.h"
 
+	//NB:
+	// There is a LOT of commented junk in this class. It comes from experimenting with a bunch of possible solutions to a specific problem:
+	// If you create a Blueprint of a component, how can you load it as a component to another object using C++?
+	// There is a way of browsing the asset library, which I may explore later, but if you know specifically what the blueprint is,
+	// This solution will suffice.
+
 // Sets default values
 ASHPlayerPawn::ASHPlayerPawn()
 {
@@ -53,19 +59,23 @@ void ASHPlayerPawn::PostInitializeComponents()
 {
 	Super::PostInitializeComponents();
 
-	static const FString BPClassPath = TEXT("Blueprint'/Game/Blueprints/Mutations/BP_MutationManagerComponent.BP_MutationManagerComponent_C'");
+	// static const FString BPClassPath = TEXT("Blueprint'/Game/Blueprints/Mutations/BP_MutationManagerComponent.BP_MutationManagerComponent_C'");
 	// static const FString BPClassPath = TEXT("Blueprint'/Game/Characters/Base/Blueprints/BP_AICharacterBase.BP_AICharacterBase_C'");
 
-	const TSubclassOf<UActorComponent> BPSubClass = Cast<UClass>(StaticLoadObject(UObject::StaticClass(), nullptr, *BPClassPath));
+	// const TSubclassOf<UActorComponent> BPSubClass = Cast<UClass>(StaticLoadObject(UObject::StaticClass(), nullptr, *BPClassPath));
 
-	/*MutationManagerComponent = MutationManagerComponentClass->GetDefaultObject<UMutationManagerComponent>();
-	MutationManagerComponent->RegisterComponent();*/
+	// This does not work
+	// MutationManagerComponent = MutationManagerComponentClass->GetDefaultObject<UMutationManagerComponent>();
+	// MutationManagerComponent->RegisterComponent();
 
-	if (BPSubClass)
-	{
-		MutationManagerComponent = NewObject<UMutationManagerComponent>(this, BPSubClass, "Mutation Manager");
-		MutationManagerComponent->RegisterComponent();
-	}
+	MutationManagerComponent = NewObject<UMutationManagerComponent>(this, MutationManagerComponentClass, "Mutation Manager");
+	MutationManagerComponent->RegisterComponent();
+
+	//if (BPSubClass)
+	//{
+	//	MutationManagerComponent = NewObject<UMutationManagerComponent>(this, BPSubClass, "Mutation Manager");
+	//	MutationManagerComponent->RegisterComponent();
+	//}
 }
 
 // Called every frame
