@@ -77,6 +77,8 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
+	void SetupRegions();
+
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;

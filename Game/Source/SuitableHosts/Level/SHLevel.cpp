@@ -14,6 +14,9 @@
 #include "../Base/SuitableHostsGameModeBase.h"
 #include "../Base/SHGameStateBase.h"
 #include "Engine/World.h" 
+#include "Engine/Engine.h"
+
+#include "../StaticVariables.h" 
 
 // Sets default values
 ASHLevel::ASHLevel()
@@ -57,6 +60,8 @@ void ASHLevel::BeginPlay()
 	// For randomness, round distance down or up arbitrarily
 	// make sure certain tiles can only have specific neighbours
 	// e.g. Farmland / Countryside cannot border Government or Business.
+
+	int nIndex = 0;
 	for (unsigned int i = 0; i < LevelSizeX * LevelSizeY; i++) {
 		ARegion* region = Cast<ARegion>(GetWorld()->SpawnActor(ARegion::StaticClass()));
 
@@ -64,8 +69,18 @@ void ASHLevel::BeginPlay()
 		region->SetOwner(this);
 		region->OwningLevel = this;
 
-		Regions.Add(region);
+		//Sorting in this loop-Might as well
+		for (unsigned int s = 0; s < i; s++)
+		{
+			if (region->GetRegionType() > Regions[i]->GetRegionType())
+			{
+				nIndex++;
+			}
+		}
+		Regions.EmplaceAt(nIndex);
+		nIndex = 0; //Reset it for the next value
 	}
+	SetupRegions();
 
 	// Once all Regions are created, decide which region the Player will own.
 	int PlayerControlledRegion = GameState->GetRandomizer().RandRange(0, (LevelSizeX * LevelSizeY) - 1);
@@ -86,8 +101,6 @@ void ASHLevel::BeginPlay()
 	}
 
 	// Once the player's region has been populated, populate a few more regions for AI species.
-
-
 
 }
 
@@ -148,4 +161,27 @@ void ASHLevel::FlushDeadSymbiotes()
 		// put the dead symbiote back into the pool of extra symbiotes.
 		SymbiotePool->ReturnObjectToPool(s);
 	}
+}
+
+void ASHLevel::SetupRegions()
+{
+	bool* isTaken = new bool[LevelSizeX*LevelSizeY]{};
+
+	int numPlaced = 0;
+
+	int CoreY = GameState->GetRandomizer().RandRange(0, LevelSizeY);
+	int CoreX = GameState->GetRandomizer().RandRange(0, LevelSizeX);
+
+	for (int reg = 0; reg < Regions.Num(); reg++)
+	{
+		FVector newLocation(CoreX, CoreY, 0); //Start at the Core Location
+
+
+
+
+		Regions[reg]->SetActorLocation(newLocation);
+		numPlaced++;
+	}
+
+	delete[] isTaken;
 }

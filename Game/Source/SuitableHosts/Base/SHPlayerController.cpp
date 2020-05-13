@@ -10,6 +10,7 @@
 
 #include "../HUD/RegionView.h"
 #include "../Level/Region.h"
+#include "../Level/Human.h"
 #include "../Mutations/MutationComponent.h"
 #include "../Mutations/MutationManagerComponent.h"
 #include "../Species/SpeciesComponent.h"

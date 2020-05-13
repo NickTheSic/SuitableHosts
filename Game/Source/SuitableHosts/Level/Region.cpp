@@ -27,6 +27,12 @@ ARegion::ARegion()
 
 }
 
+uint8 ARegion::GetRegionType()
+{
+	//Let's hope that this converts it to a uint8 val we can use
+	return (uint8)( RegionTypeComponent->RegionType );
+}
+
 // Called when the game starts or when spawned
 void ARegion::BeginPlay()
 {
