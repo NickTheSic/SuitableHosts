@@ -65,6 +65,8 @@ void ASHLevel::BeginPlay()
 	for (unsigned int i = 0; i < LevelSizeX * LevelSizeY; i++) {
 		ARegion* region = Cast<ARegion>(GetWorld()->SpawnActor(ARegion::StaticClass()));
 
+		if (region == nullptr) continue;
+
 		region->DetermineRegionType();
 		region->SetOwner(this);
 		region->OwningLevel = this;
@@ -72,13 +74,15 @@ void ASHLevel::BeginPlay()
 		//Sorting in this loop-Might as well
 		for (unsigned int s = 0; s < i; s++)
 		{
-			if (region->GetRegionType() > Regions[i]->GetRegionType())
+			if (region->GetRegionType() > Regions[s]->GetRegionType())
 			{
 				nIndex++;
 			}
 		}
-		Regions.EmplaceAt(nIndex);
-		nIndex = 0; //Reset it for the next value
+		//Regions.Add(region);
+		Regions.Insert(region, nIndex);
+		//Reset it for the next value
+		nIndex = 0;
 	}
 	SetupRegions();
 
@@ -165,6 +169,8 @@ void ASHLevel::FlushDeadSymbiotes()
 
 void ASHLevel::SetupRegions()
 {
+	if (Regions.Num() == 0) return;
+
 	bool* isTaken = new bool[LevelSizeX*LevelSizeY]{};
 
 	int numPlaced = 0;
@@ -178,6 +184,7 @@ void ASHLevel::SetupRegions()
 
 
 
+		if (Regions[reg] == nullptr) continue;
 
 		Regions[reg]->SetActorLocation(newLocation);
 		numPlaced++;

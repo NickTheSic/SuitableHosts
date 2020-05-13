@@ -30,7 +30,9 @@ ARegion::ARegion()
 uint8 ARegion::GetRegionType()
 {
 	//Let's hope that this converts it to a uint8 val we can use
-	return (uint8)( RegionTypeComponent->RegionType );
+	//if (RegionTypeComponent)
+		//return (uint8)(RegionTypeComponent->RegionType);
+	return 9;// (uint8)(RegionTypeComponent->RegionType);
 }
 
 void ARegion::Assess(USpeciesComponent* assessing_species)
@@ -106,6 +108,8 @@ void ARegion::Step(float StepTime)
 
 void ARegion::DetermineRegionType()
 {
+	//Giving it a default
+	RegionTypeComponent->RegionType = ERegionType::Suburbs;
 }
 
 void ARegion::FlushDeadHumans()
