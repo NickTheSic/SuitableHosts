@@ -33,6 +33,32 @@ uint8 ARegion::GetRegionType()
 	return (uint8)( RegionTypeComponent->RegionType );
 }
 
+void ARegion::Assess(USpeciesComponent* assessing_species)
+{
+	// Start with a percentage of 0
+	float temp_assessment_percentage = 0.0f;
+
+	// any attempt at assessment should flag this as true
+	bHasBeenAssessed = true;
+
+	// get the array of all humans in the region
+	TArray<UHuman*> humans = GetHumans();
+
+	// for each human, perform an assessment.
+	for (auto human : humans) {
+		if (human != nullptr) {
+			temp_assessment_percentage += human->Assess(assessing_species);
+		}
+	}
+
+	// the final assessment is the sum of temporary assessments divided by the number of humans
+	// unless we fuck up, this should be a nice value between 0 and 1.0f
+	AssessmentPercentage = temp_assessment_percentage / (float)humans.Num();
+
+	// so, just in case, we clamp it :)
+	FMath::Clamp<float>(AssessmentPercentage, 0.0f, 1.0f);
+}
+
 // Called when the game starts or when spawned
 void ARegion::BeginPlay()
 {

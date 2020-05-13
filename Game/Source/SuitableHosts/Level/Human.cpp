@@ -113,24 +113,91 @@ void UHuman::RemoveSymbiote(USymbiote* symbiote)
     DeadSymbiotes.Add(symbiote);
 }
 
-void UHuman::Assess(USpeciesComponent* assessing_species)
+float UHuman::Assess(USpeciesComponent* assessing_species)
 {
+    // Get an assessment percentage
+    float assessment_percentage = 0.0f;
+    if (AssessmentData.bIsAssessed == true) assessment_percentage += 0.2f;
+    if (AssessmentData.bJobAssessed == true) assessment_percentage += 0.2f;
+    if (AssessmentData.bResisterAssessed == true) assessment_percentage += 0.2f;
+    if (AssessmentData.bSusceptibilityAssessed == true) assessment_percentage += 0.2f;
+    if (AssessmentData.bSuspicionAssessed == true) assessment_percentage += 0.2f;
+
+    if (assessment_percentage == 1.0f) return assessment_percentage;
+
     // Get the game state so we can access the random stream.
     ASHGameStateBase* gs = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState);
 
-    //TODO: This!
-    // bool primary_assessment;
+    // get a random value from the randomizer
+    float random_value = gs->GetRandomizer().FRandRange(-0.05, 0.15);
 
-    // relevant variables for assessment success:
-    // species efficiency
-    // species 'influence'
-    // human health
-    // human susceptibility
+    float efficiency = assessing_species->GetEfficiency();
+    float species_health = assessing_species->GetHealth();
+
+    float resister_bonus = (bResister ? 0.10f : 0.0f);
     
-    // relevant variables for side effects:
-    // human suspicion
-    // species detectability
-}
+
+    // Preliminary assessment, if the Human has not yet been assessed.
+    if (AssessmentData.bIsAssessed == false) {
+        AssessmentData.bIsAssessed = (efficiency + species_health - Health + random_value) > (1.0f - Susceptibility * 1.5f);
+
+        // If we succeed, we confirm the assessment and add to our success percentage.
+        if (AssessmentData.bIsAssessed == true) {
+            assessment_percentage += 0.2f;
+        }
+    }
+
+    // If our base assessment succeeded, we continue to assess other variables
+    if(AssessmentData.bIsAssessed == true) {
+        // For each variable, we check to see whether or not the assessment has succeeded
+        // If not, we perform a few calculations to see if we perform a successful assessment
+        // If the assessment succeeds, we added to our assessment percentage.
+
+        // Assess job
+        if (AssessmentData.bJobAssessed == false) {
+            AssessmentData.bJobAssessed = (efficiency + species_health - Health) > (1.0f - Susceptibility * 1.0f + resister_bonus);
+
+            // If we succeed, we confirm the assessment and add to our success percentage.
+            if (AssessmentData.bJobAssessed == true) {
+                assessment_percentage += 0.2f;
+            }
+        }
+
+        // Assess resister
+        if (AssessmentData.bResisterAssessed == false) {
+            AssessmentData.bResisterAssessed = (efficiency + species_health - Health) > (1.0f - Susceptibility * 0.8f + resister_bonus + random_value);
+
+            // If we succeed, we confirm the assessment and add to our success percentage.
+            if (AssessmentData.bResisterAssessed == true) {
+                assessment_percentage += 0.2f;
+            }
+        }
+
+        // Assess susceptibility
+        if (AssessmentData.bSusceptibilityAssessed == false) {
+            AssessmentData.bSusceptibilityAssessed = (efficiency + species_health - Health + random_value) > (1.0f - Susceptibility * 1.2f + resister_bonus);
+
+            // If we succeed, we confirm the assessment and add to our success percentage.
+            if (AssessmentData.bSusceptibilityAssessed == true) {
+                assessment_percentage += 0.2f;
+            }
+        }
+
+        // Assess suspicion
+        if (AssessmentData.bSuspicionAssessed == false) {
+            AssessmentData.bSuspicionAssessed = (efficiency + species_health - Health) > (1.0f - Susceptibility * 1.0f + resister_bonus);
+
+            // If we succeed, we confirm the assessment and add to our success percentage.
+            if (AssessmentData.bSuspicionAssessed == true) {
+                assessment_percentage += 0.2f;
+            }
+        }
+
+    }
+
+    // Return the result of our assessment
+    return assessment_percentage;
+} // END Assess()
 
 FString UHuman::GenerateName()
 {

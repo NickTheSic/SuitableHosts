@@ -29,6 +29,9 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Region Properties|Environmental")
 		float LocalTemperatureOffset;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Region Properties")
+		float AssessmentPercentage = 0.0f; // normalized
+
 	// one of the major region types
 	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
 		class URegionTypeComponent* RegionTypeComponent;
@@ -66,6 +69,8 @@ public:
 	uint8 GetRegionType();
 
 	void AddDeadHuman(UHuman* dead_human) { DeadHumans.Add(dead_human); }
+
+	void Assess(USpeciesComponent* assessing_species);
 
 protected:
 	// Called when the game starts or when spawned

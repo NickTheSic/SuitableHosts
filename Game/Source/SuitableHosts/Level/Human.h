@@ -26,7 +26,7 @@ struct FHumanAssessmentData {
         FHumanAssessmentData() {};
 
     UPROPERTY(VisibleAnywhere, Category = "Assessment Data")
-        bool bIsAssessed = false;
+        bool bIsAssessed = false; // The success of this should expose the name and health of the Human
     UPROPERTY(VisibleAnywhere, Category = "Assessment Data")
         bool bJobAssessed = false;
     UPROPERTY(VisibleAnywhere, Category = "Assessment Data")
@@ -103,7 +103,7 @@ public:
     bool AddSymbiote(USymbiote* symbiote);
     void RemoveSymbiote(USymbiote* symbiote);
 
-    void Assess(USpeciesComponent* assessing_species);
+    float Assess(USpeciesComponent* assessing_species);
 
 private:
     bool bIsDead;
