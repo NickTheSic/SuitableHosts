@@ -130,7 +130,7 @@ float UHuman::Assess(USpeciesComponent* assessing_species)
     if (assessment_percentage == 1.0f) return assessment_percentage;
 
     // Get the game state so we can access the random stream.
-    ASHGameStateBase* gs = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState);
+    ASHGameStateBase* gs = GetRegion()->OwningLevel->GetWorld()->GetGameState<ASHGameStateBase>();
 
     // get a random value from the randomizer
     float random_value = gs->GetRandomizer().FRandRange(-0.05, 0.15);
