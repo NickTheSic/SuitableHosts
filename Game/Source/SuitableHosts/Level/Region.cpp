@@ -6,6 +6,8 @@
 #include "RegionTypeComponent.h"
 #include "Human.h"
 
+#include "../Base/SHGameStateBase.h"
+
 #include "Components/StaticMeshComponent.h"
 
 // Sets default values
@@ -32,8 +34,11 @@ void ARegion::BeginPlay()
 
 	// Create an array for dead humans
 	DeadHumans = TArray<UHuman*>();
+
+	ASHGameStateBase* GameState = GetWorld()->GetGameState<ASHGameStateBase>();
 	
-	int HumanPopulation = FMath::RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
+	// int HumanPopulation = FMath::RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
+	int HumanPopulation = GameState->GetRandomizer().RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
 
 	for (int i = 0; i < HumanPopulation; i++) {
 		// Create a bunch of new Humans.

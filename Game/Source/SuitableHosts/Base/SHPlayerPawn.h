@@ -26,7 +26,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Player Properties")
 		TSubclassOf<UMutationManagerComponent> MutationManagerComponentClass;
 
-	UPROPERTY(VisibleAnywhere, Category = "Player Properties")
+	UPROPERTY(EditAnywhere, Category = "Player Properties")
 		UMutationManagerComponent* MutationManagerComponent;
 
 	UFUNCTION(BlueprintCallable, Category = "Player Functions")

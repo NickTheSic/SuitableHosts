@@ -15,14 +15,6 @@ UMutationManagerComponent::UMutationManagerComponent()
 	// off to improve performance if you don't need them.
 	PrimaryComponentTick.bCanEverTick = false;
 
-	ULongevityMutationComponent* mutation;
-	mutation = CreateDefaultSubobject<ULongevityMutationComponent>("LongevityMutation");
-	mutation->MutationName = "Longevity";
-	mutation->LongevityChange = 5.0f;
-	mutation->OwningComponent = this;
-
-	Mutations.Add(mutation);
-
 	//TODO: Initialize our array of Mutations here, I guess?
 	//for (auto mutation_bp : MutationBlueprints) {
 	//	UMutationComponent* mutation = NewObject<UMutationComponent>(this, mutation_bp->StaticClass(), NAME_None, RF_NoFlags, mutation_bp);
@@ -54,7 +46,7 @@ void UMutationManagerComponent::Step(float StepTime)
 	for (auto mutation : Mutations) {
 		mutation->Step(StepTime);
 	}
-	//GEngine->AddOnScreenDebugMessage(-1, StepTime, FColor::Red, "step");
+	GEngine->AddOnScreenDebugMessage(-1, StepTime, FColor::Red, "step");
 }
 
 // Called when the game starts
@@ -62,15 +54,18 @@ void UMutationManagerComponent::BeginPlay()
 {
 	Super::BeginPlay();
 	GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Red, "Begin");
+
+	// Create all of our mutations here?
+	for (auto mutation_bp : MutationBlueprints) {
+		UMutationComponent* mutation = NewObject<UMutationComponent>(this, mutation_bp);
+		mutation->RegisterComponent();
+		Mutations.Add(mutation);
+	}
 }
 
 void UMutationManagerComponent::InitializeComponent()
 {
-	// Create all of our mutations here?
-	//for (auto mutation_bp : MutationBlueprints) {
-	//	UMutationComponent* mutation = NewObject<UMutationComponent>(this, mutation_bp->StaticClass(), NAME_None, RF_NoFlags, mutation_bp);
-	//	mutation->RegisterComponent();
-	//	Mutations.Add(mutation);
-	//}
+	Super::InitializeComponent();
+
 
 }

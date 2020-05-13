@@ -68,7 +68,7 @@ void ASHLevel::BeginPlay()
 	}
 
 	// Once all Regions are created, decide which region the Player will own.
-	int PlayerControlledRegion = Randomizer.FRandRange(0, (LevelSizeX * LevelSizeY) - 1);
+	int PlayerControlledRegion = GameState->GetRandomizer().RandRange(0, (LevelSizeX * LevelSizeY) - 1);
 
 	// Get our speices from the controller
 	ASHPlayerController* controller = Cast<ASHPlayerController>(GetWorld()->GetFirstPlayerController());
@@ -81,7 +81,6 @@ void ASHLevel::BeginPlay()
 	// For each human in that region, we add a symbiote just to get the ball rolling.
 	for (auto human : Regions[PlayerControlledRegion]->GetHumans()) {
 		USymbiote* sym = Cast<USymbiote>(SymbiotePool->GetObjectFromPool());
-		//species->AddSymbioteToPopulation(sym); // I think this line is bad.
 		sym->Init(species, human, species->GetSymbioteLifespan(), species->GetBirthRate(), species->GetHealth());
 		human->AddSymbiote(sym);
 	}

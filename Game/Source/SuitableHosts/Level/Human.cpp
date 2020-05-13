@@ -95,6 +95,9 @@ bool UHuman::AddSymbiote(USymbiote* symbiote)
         return true;
     }
     else {
+        // TODO: Instead of killing the person, check the rest of the region
+        // If a human has not been infested, give it half the symbiotes in this human
+        // If all humans have been infested, THEN kill this human
         bIsDead = true;
         return false;
     }

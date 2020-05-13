@@ -19,13 +19,20 @@ ASHPlayerPawn::ASHPlayerPawn()
 
 	Species = CreateDefaultSubobject<USpeciesComponent>("Species Component");
 
+
 	// Get the MutationManagerComponent blueprint that we'll be using.
-	//static ConstructorHelpers::FClassFinder<UMutationManagerComponent> MutationBPClass(TEXT("/Game/Blueprints/Mutations/BP_MutationManagerComponent"));
-	//if (MutationBPClass.Succeeded()) {
-	//	MutationManagerComponentClass = MutationBPClass.Class;
-	//	MutationManagerComponent = MutationManagerComponentClass->GetDefaultObject<UMutationManagerComponent>();
-	//}
-	MutationManagerComponent = CreateDefaultSubobject <UMutationManagerComponent>("Mutation Component");
+	static ConstructorHelpers::FClassFinder<UMutationManagerComponent> MutationBPClass(TEXT("/Game/Blueprints/Mutations/BP_MutationManagerComponent"));
+
+	if (MutationBPClass.Succeeded()) {
+		MutationManagerComponentClass = MutationBPClass.Class;
+		// MutationManagerComponent = NewObject<UMutationManagerComponent>(this, MutationManagerComponentClass, "Mutation Manager", RF_DefaultSubObject);
+		// MutationManagerComponent = CreateDefaultSubobject<UMutationManagerComponent>("Mutation Manager", UMutationManagerComponent::StaticClass(), MutationManagerComponentClass.GetDefaultObject(), true, false, false);
+		// MutationManagerComponent->RegisterComponent();
+		//MutationManagerComponent = MutationManagerComponentClass->GetDefaultObject<UMutationManagerComponent>();
+	}
+	/** Utility function for templates below /
+	UObject CreateDefaultSubobject(FName SubobjectFName, UClass* ReturnType, UClass* ClassToCreateByDefault, bool bIsRequired, bool bIsTransient); */
+	// MutationManagerComponent = CreateDefaultSubobject("Mutation Component", MutationManagerComponentClass);
 
 }
 
@@ -38,12 +45,27 @@ void ASHPlayerPawn::Step(float StepTime)
 void ASHPlayerPawn::BeginPlay()
 {
 	Super::BeginPlay();
+	//MutationManagerComponent = NewObject<UMutationManagerComponent>(MutationManagerComponentClass);
+	//MutationManagerComponent->RegisterComponent();
 }
 
 void ASHPlayerPawn::PostInitializeComponents()
 {
 	Super::PostInitializeComponents();
-	//MutationManagerComponent->RegisterComponent();
+
+	static const FString BPClassPath = TEXT("Blueprint'/Game/Blueprints/Mutations/BP_MutationManagerComponent.BP_MutationManagerComponent_C'");
+	// static const FString BPClassPath = TEXT("Blueprint'/Game/Characters/Base/Blueprints/BP_AICharacterBase.BP_AICharacterBase_C'");
+
+	const TSubclassOf<UActorComponent> BPSubClass = Cast<UClass>(StaticLoadObject(UObject::StaticClass(), nullptr, *BPClassPath));
+
+	/*MutationManagerComponent = MutationManagerComponentClass->GetDefaultObject<UMutationManagerComponent>();
+	MutationManagerComponent->RegisterComponent();*/
+
+	if (BPSubClass)
+	{
+		MutationManagerComponent = NewObject<UMutationManagerComponent>(this, BPSubClass, "Mutation Manager");
+		MutationManagerComponent->RegisterComponent();
+	}
 }
 
 // Called every frame

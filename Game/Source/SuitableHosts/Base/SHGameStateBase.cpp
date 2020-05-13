@@ -10,6 +10,12 @@ void ASHGameStateBase::BeginPlay() {
     TickOverflow = 0.0f;
 }
 
+void ASHGameStateBase::PostInitializeComponents()
+{
+    Super::PostInitializeComponents();
+    Randomizer = FRandomStream(RandomSeed);
+}
+
 void ASHGameStateBase::IncreaseGameSpeed()
 {
     if (GameSpeed >= 1 && GameSpeed < 3) {

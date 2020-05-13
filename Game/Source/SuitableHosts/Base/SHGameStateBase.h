@@ -23,6 +23,11 @@ class SUITABLEHOSTS_API ASHGameStateBase : public AGameStateBase
 public:
     virtual void BeginPlay() override;
 
+    virtual void PostInitializeComponents() override;
+
+    UPROPERTY(VisibleAnywhere, Category = "Gameplay Properties")
+        int32 RandomSeed = 0;
+
     UPROPERTY(VisibleAnywhere, Category = "Step Properties")
         unsigned int GameTick; // How many ticks have passed in the Level. Commands store this to time their firing.
     UPROPERTY(VisibleAnywhere, Category = "Step Properties")
@@ -61,4 +66,15 @@ public:
 
     UFUNCTION(BlueprintCallable, Category = "Level Functions")
         void TogglePausePlay();
+
+
+    UFUNCTION(BlueprintCallable, Category = "Level Functions|Randomization")
+        FRandomStream GetRandomizer() { return Randomizer; }
+    UFUNCTION(BlueprintCallable, Category = "Level Functions|Randomization")
+        int GetRandomSeed() { return RandomSeed; }
+    UFUNCTION(BlueprintCallable, Category = "Level Functions|Randomization")
+        void SetRandomSeed(int32 value) { RandomSeed = value; }
+
+    //TODO: Pointer? So I can pass this around.
+    FRandomStream Randomizer;
 };

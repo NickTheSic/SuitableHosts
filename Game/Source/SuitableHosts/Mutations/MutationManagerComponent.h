@@ -18,7 +18,7 @@ public:
 	// Sets default values for this component's properties
 	UMutationManagerComponent();
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mutation Properties")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Mutation Properties")
 		TArray<TSubclassOf<UMutationComponent>> MutationBlueprints;
 
 	UPROPERTY(VisibleAnywhere, Category = "Mutations")
