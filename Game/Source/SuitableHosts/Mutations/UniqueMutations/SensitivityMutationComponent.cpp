@@ -15,7 +15,14 @@ void USensitivityMutationComponent::FinishEnable()
     USpeciesComponent* species = player->GetSpecies();
 
     //TODO: This
-    //species->SetSymbioteLifespan(species->GetSymbioteLifespan() + LongevityChange);
+    FEnvironmentAffect* localaffect = species->GetEnvironmentAffectByName(EnvironmentAffect.Name);
+
+    if (localaffect != nullptr) {
+        localaffect->LowerLimit += EnvironmentAffect.LowerLimit;
+        localaffect->UpperLimit += EnvironmentAffect.UpperLimit;
+        localaffect->Sensitivity += EnvironmentAffect.Sensitivity;
+    }
+
 }
 
 void USensitivityMutationComponent::FinishDisable()
@@ -25,6 +32,11 @@ void USensitivityMutationComponent::FinishDisable()
     ASHPlayerPawn* player = Cast<ASHPlayerPawn>(OwningComponent->GetOwner());
     USpeciesComponent* species = player->GetSpecies();
 
-    //TODO: This
-    //species->SetSymbioteLifespan(species->GetSymbioteLifespan() - LongevityChange);
+    FEnvironmentAffect* localaffect = species->GetEnvironmentAffectByName(EnvironmentAffect.Name);
+
+    if (localaffect != nullptr) {
+        localaffect->LowerLimit -= EnvironmentAffect.LowerLimit;
+        localaffect->UpperLimit -= EnvironmentAffect.UpperLimit;
+        localaffect->Sensitivity -= EnvironmentAffect.Sensitivity;
+    }
 }

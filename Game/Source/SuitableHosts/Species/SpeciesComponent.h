@@ -17,15 +17,15 @@ struct SUITABLEHOSTS_API FEnvironmentAffect {
 		Description = desc;
 	};
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Environment Affect Properties")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Environment Affect Properties")
 		FString Name;
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Environment Affect Properties")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Environment Affect Properties")
 		FString Description;
-	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Environment Affect Properties")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Environment Affect Properties")
 		float UpperLimit = 0.0f;
-	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Environment Affect Properties")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Environment Affect Properties")
 		float LowerLimit = 1.0f;
-	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Environment Affect Properties")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Environment Affect Properties")
 		float Sensitivity = 0.5f;
 };
 
@@ -79,6 +79,8 @@ public:
 		float GetSymbioteLifespan() { return SymbioteLifespan; }
 	UFUNCTION(BlueprintCallable, Category = "Species Functions")
 		float GetBirthRate() { return BirthRate; }
+	
+	FEnvironmentAffect* GetEnvironmentAffectByName(FString name);
 
 	UFUNCTION(BlueprintCallable, Category = "Species Functions")
 		float GetToxicity() { return Toxicity; }
@@ -90,6 +92,9 @@ public:
 		void SetIsDormant(bool state) { bIsDormant = state; }
 	UFUNCTION(BlueprintCallable, Category = "Species Functions")
 		void SetSymbioteLifespan(float value);
+	UFUNCTION(BlueprintCallable, Category = "Species Functions")
+		void SetBirthRate(float value);
+
 
 	void AddSymbioteToPopulation(USymbiote* symbiote) { SymbiotePopulation.Add(symbiote); }
 	void RemoveSymbioteFromPopulation(USymbiote* symbiote) { SymbiotePopulation.Remove(symbiote); }
