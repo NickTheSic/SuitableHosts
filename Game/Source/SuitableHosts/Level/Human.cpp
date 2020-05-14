@@ -24,10 +24,10 @@ void UHuman::InitializeHuman(ASHGameStateBase* GameState)
     PersonName = GenerateName();
     Portrait = nullptr;
     Job = EJob::Misc;
-    Health = GameState->GetRandomizer().FRandRange(0.6f, 1.0f);
-    Suspicion = GameState->GetRandomizer().FRandRange(0.0f, 0.8f);
-    Susceptibility = GameState->GetRandomizer().FRandRange(0.2f, 0.9f);
-    SymbioteCapacity = GameState->GetRandomizer().RandRange(5, 100);
+    Health = GameState->Randomizer.FRandRange(0.6f, 1.0f);
+    Suspicion = GameState->Randomizer.FRandRange(0.0f, 0.8f);
+    Susceptibility = GameState->Randomizer.FRandRange(0.2f, 0.9f);
+    SymbioteCapacity = GameState->Randomizer.RandRange(5, 100);
     bIsDead = false;
 
     float resisterChance = FMath::RandRange(0.0f, 1.0f);
@@ -133,7 +133,7 @@ float UHuman::Assess(USpeciesComponent* assessing_species)
     ASHGameStateBase* gs = GetRegion()->OwningLevel->GetWorld()->GetGameState<ASHGameStateBase>();
 
     // get a random value from the randomizer
-    float random_value = gs->GetRandomizer().FRandRange(-0.05, 0.15);
+    float random_value = gs->Randomizer.FRandRange(-0.05, 0.15);
 
     float efficiency = assessing_species->GetEfficiency();
     float species_health = assessing_species->GetHealth();
@@ -226,11 +226,11 @@ void UHuman::Infest(USymbiote* symbiote)
 
     // and if we get it, set up a random range
     if (gs != nullptr) {
-        random = gs->GetRandomizer().FRandRange(-0.1, 0.1);
+        random = gs->Randomizer.FRandRange(-0.1, 0.1);
     }
 
     if (bResister == true && gs != nullptr) {
-        resisterbonus += gs->GetRandomizer().FRandRange(0.01, 0.1);
+        resisterbonus += gs->Randomizer.FRandRange(0.01, 0.1);
     }
 
     //TODO: Make sure this makes sense.

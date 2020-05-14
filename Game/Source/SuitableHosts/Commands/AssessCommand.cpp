@@ -9,9 +9,11 @@ AssessCommand::AssessCommand(ARegion* region)
 }
 
 Command* AssessCommand::execute(UObject* executing_object, unsigned int tick_frame) {
-    Cast<ASHPlayerPawn>(executing_object)->PerformAssess(Region);
     TickFrame = tick_frame;
     ExecutingObject = executing_object;
+
+
+    Cast<ASHPlayerPawn>(executing_object)->PerformAssess(Region);
 
     return this;
 }

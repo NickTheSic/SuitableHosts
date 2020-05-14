@@ -148,6 +148,8 @@ void ASHPlayerPawn::Assess(ARegion* region)
 	command->execute(this, GetController<ASHPlayerController>()->GetSHGameState()->GetGameTick());
 }
 
+// TODO: Get rid of this function and tell the command to perform this action directly?
+// would mean converting ExecutingObject from a UObject to a PlayerPawn.
 void ASHPlayerPawn::PerformAssess(ARegion* region)
 {
 	// Regions can be reassessed, so this can just happen

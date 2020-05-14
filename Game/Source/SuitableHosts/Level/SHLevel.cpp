@@ -50,8 +50,6 @@ void ASHLevel::BeginPlay()
 		SymbiotePool->ReturnObjectToPool(s);
 	}
 
-	Randomizer = FRandomStream(RandomSeed);
-
 	// TODO: Flesh this out.
 	// And come up with some decent randomization.
 	// Thoughts: Pick a tile space somewhere in the center of the grid
@@ -86,7 +84,7 @@ void ASHLevel::BeginPlay()
 	SetupRegions();
 
 	// Once all Regions are created, decide which region the Player will own.
-	int PlayerControlledRegion = GameState->GetRandomizer().RandRange(0, (LevelSizeX * LevelSizeY) - 1);
+	int PlayerControlledRegion = GameState->Randomizer.RandRange(0, (LevelSizeX * LevelSizeY) - 1);
 
 	// Get our speices from the controller
 	ASHPlayerController* controller = Cast<ASHPlayerController>(GetWorld()->GetFirstPlayerController());
@@ -103,9 +101,45 @@ void ASHLevel::BeginPlay()
 		human->AddSymbiote(sym);
 	}
 
+	//
 	// Once the player's region has been populated, populate a few more regions for AI species.
+	//
 
-}
+	// First, make sure we don't have too many opponents
+	if (Regions.Num() < GameState->OpponentCount + 1) {
+		GameState->OpponentCount = Regions.Num() - 1;
+	}
+
+	// Loop through to create all our opponent pawns and give them regions
+	for (int i = 0; i < GameState->OpponentCount; i++) {
+		// Create a pawn and add it to the list of opponents
+		ASHPlayerPawn* enemypawn = GetWorld()->SpawnActor<ASHPlayerPawn>(ASHPlayerPawn::StaticClass());
+		enemypawn->Species->SpeciesName = "Opponent Species";
+		enemypawn->Species->BirthRate = 3.0f; // TODO: change this later. This just keeps the species from overflowing
+
+		OpponentPawns.Add(enemypawn);
+
+		// give the pawn a starting region
+		do {
+			// pick a region at random
+			int AIControlledRegion = GameState->Randomizer.RandRange(0, (LevelSizeX * LevelSizeY) - 1);
+
+			// if that region is uncontrolled, use it and leave the loop
+			if (Regions[AIControlledRegion]->ControllingSpecies == nullptr) {
+				Regions[AIControlledRegion]->ControllingSpecies = enemypawn->Species;
+
+				//TODO: Hey look, it's code copy pasting! This should be functionalized.
+				// For each human in that region, we add a symbiote just to get the ball rolling.
+				for (auto human : Regions[AIControlledRegion]->GetHumans()) {
+					USymbiote* sym = Cast<USymbiote>(SymbiotePool->GetObjectFromPool());
+					sym->Init(species, human, species->GetSymbioteLifespan(), species->GetBirthRate(), species->GetHealth());
+					human->AddSymbiote(sym);
+				}
+				break;
+			}
+		} while (true);
+	}
+} // End BeginPlay
 
 // Called every frame
 void ASHLevel::Tick(float DeltaTime)
@@ -146,6 +180,10 @@ void ASHLevel::Step(float StepTime)
 
 	ASHPlayerPawn* p = GetWorld()->GetFirstPlayerController()->GetPawn<ASHPlayerPawn>();
 	p->Step(StepTime);
+
+	for (auto pawn : OpponentPawns) {
+		pawn->Step(StepTime);
+	}
 }
 
 void ASHLevel::FlushDeadSymbiotes()
@@ -174,8 +212,8 @@ void ASHLevel::SetupRegions()
 
 	int numPlaced = 0;
 
-	int CoreY = GameState->GetRandomizer().RandRange(0, LevelSizeY);
-	int CoreX = GameState->GetRandomizer().RandRange(0, LevelSizeX);
+	int CoreY = GameState->Randomizer.RandRange(0, LevelSizeY);
+	int CoreX = GameState->Randomizer.RandRange(0, LevelSizeX);
 
 	for (int reg = 0; reg < Regions.Num(); reg++)
 	{

@@ -167,7 +167,7 @@ void ARegion::BeginPlay()
 	ASHGameStateBase* GameState = GetWorld()->GetGameState<ASHGameStateBase>();
 	
 	// int HumanPopulation = FMath::RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
-	int HumanPopulation = GameState->GetRandomizer().RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
+	int HumanPopulation = GameState->Randomizer.RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
 
 	for (int i = 0; i < HumanPopulation; i++) {
 		// Create a bunch of new Humans.

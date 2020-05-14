@@ -46,14 +46,14 @@ void UMutationManagerComponent::Step(float StepTime)
 	for (auto mutation : Mutations) {
 		mutation->Step(StepTime);
 	}
-	GEngine->AddOnScreenDebugMessage(-1, StepTime, FColor::Red, "step");
+	// GEngine->AddOnScreenDebugMessage(-1, StepTime, FColor::Red, "step");
 }
 
 // Called when the game starts
 void UMutationManagerComponent::BeginPlay()
 {
 	Super::BeginPlay();
-	GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Red, "Begin");
+	// GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Red, "Begin");
 
 	// Create all of our mutations here?
 	for (auto mutation_bp : MutationBlueprints) {

@@ -28,6 +28,9 @@ public:
     UPROPERTY(VisibleAnywhere, Category = "Gameplay Properties")
         int32 RandomSeed = 0;
 
+    UPROPERTY(VisibleAnywhere, Category = "Gameplay Properties")
+        int32 OpponentCount = 1;
+
     UPROPERTY(VisibleAnywhere, Category = "Step Properties")
         unsigned int GameTick; // How many ticks have passed in the Level. Commands store this to time their firing.
     UPROPERTY(VisibleAnywhere, Category = "Step Properties")
@@ -37,7 +40,7 @@ public:
     UPROPERTY(VisibleAnywhere, Category = "Step Properties")
         float TickOverflow; // How much time is left over from previous ticks. We subtract from this to figure out how many steps need to be done.
     
-    const float BaseStepLength = 1.0f / 30.0f; // A step is 1/60th of a second
+    const float BaseStepLength = 1.0f / 30.0f; // A step is 1/30th of a second (which is currently half the frame rate
     
     class ASHLevel* ActiveLevel;
     
@@ -67,9 +70,6 @@ public:
     UFUNCTION(BlueprintCallable, Category = "Level Functions")
         void TogglePausePlay();
 
-
-    UFUNCTION(BlueprintCallable, Category = "Level Functions|Randomization")
-        FRandomStream GetRandomizer() { return Randomizer; }
     UFUNCTION(BlueprintCallable, Category = "Level Functions|Randomization")
         int GetRandomSeed() { return RandomSeed; }
     UFUNCTION(BlueprintCallable, Category = "Level Functions|Randomization")
