@@ -42,7 +42,7 @@ protected:
 
 	virtual void PostInitializeComponents() override;
 
-	UPROPERTY(VisibleAnywhere, Category = "Player Properties")
+	UPROPERTY(EditAnywhere, Category = "Player Properties")
 		class URTSCameraComp* CameraComp = nullptr;
 
 public:	

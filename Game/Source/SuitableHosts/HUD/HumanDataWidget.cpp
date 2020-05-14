@@ -15,52 +15,44 @@ void UHumanDataWidget::Activate(UHuman* newHuman)
 
 	CurrentHuman = newHuman;
 
-	//if (CurrentHuman->GetAssesmentData().bIsActive)
+	FHumanAssessmentData nHAD = newHuman->GetAssessmentData();
+
+	if (nHAD.bIsAssessed)
 	{
-		if (Name)
-		{
-			Name->SetText(FText::FromString(newHuman->GetPersonName()));
-		}
-		if (Job)
-		{
-			Job->SetText(FText::FromString(newHuman->GetJobString()));
-		}
-		if (Health)
-		{
-			Health->SetPercent(newHuman->GetHealth());
-		}
-		if (Suspicion)
-		{
-			Suspicion->SetPercent(newHuman->GetSuspicion());
-		}
-		if (Susceptibility)
-		{
-			Susceptibility->SetPercent(newHuman->GetSusceptibility());
-		}
+		Name->SetText(FText::FromString(newHuman->GetPersonName()));
+		Health->SetPercent(newHuman->GetHealth());
 	}
-	//else
-	//{
-	//	if (Name)
-	//	{
-	//		Name->SetText(FText::FromString("Unknown"));
-	//	}
-	//	if (Job)
-	//	{
-	//		Job->SetText(FText::FromString("Unknown"));
-	//	}
-	//	if (Health)
-	//	{
-	//		Health->SetPercent(0.0);
-	//	}
-	//	if (Suspicion)
-	//	{
-	//		Suspicion->SetPercent(0.0);
-	//	}
-	//	if (Susceptibility)
-	//	{
-	//		Susceptibility->SetPercent(0.0);
-	//	}
-	//}
+	else
+	{
+		Name->SetText(FText::FromString("Unknown"));
+		Health->SetPercent(0.0f);
+	}
+
+	if (nHAD.bJobAssessed)
+	{
+		Job->SetText(FText::FromString(newHuman->GetJobString()));
+	}
+	else { 
+		Job->SetText(FText::FromString("Unknown")); 
+	}
+
+	if (nHAD.bSuspicionAssessed)
+	{
+		Suspicion->SetPercent(newHuman->GetSuspicion());
+	}
+	else
+	{
+		Suspicion->SetPercent(0.0f);
+	}
+
+	if (nHAD.bSusceptibilityAssessed)
+	{
+		Susceptibility->SetPercent(newHuman->GetSusceptibility());
+	}
+	else
+	{
+		Susceptibility->SetPercent(0.0f);
+	}
 }
 
 void UHumanDataWidget::Deactivate()

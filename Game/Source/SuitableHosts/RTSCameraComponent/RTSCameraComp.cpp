@@ -109,7 +109,6 @@ void URTSCameraComp::UpdateOwnerPosition(AActor * owner)
 void URTSCameraComp::UpdateOwnerPosition()
 {
 	if (bNeedsChange == false) return;
-
 	UpdateOwnerPosition(GetOwner());
 }
 
