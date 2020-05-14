@@ -98,6 +98,8 @@ public:
         ARegion* GetRegion() { return Region; }
     UFUNCTION(BlueprintCallable)
         bool IsResister() { return bResister; }
+    UFUNCTION(BlueprintCallable)
+        FHumanAssessmentData GetAssessmentData() { return AssessmentData; }
 
     void SetHealth(float value);
     void SetRegion(ARegion* region) { Region = region; }

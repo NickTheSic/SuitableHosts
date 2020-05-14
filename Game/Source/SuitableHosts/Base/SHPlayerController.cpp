@@ -141,11 +141,8 @@ void ASHPlayerController::Assess(ARegion* region)
 
 void ASHPlayerController::PerformAssess(ARegion* region)
 {
-
 	// Regions can be reassessed, so this can just happen
 	region->Assess(GetPlayerSpecies());
-
-
 }
 
 void ASHPlayerController::Infest(ARegion* source_region, ARegion* target_region, int count)
