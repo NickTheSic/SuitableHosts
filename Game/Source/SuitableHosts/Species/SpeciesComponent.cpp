@@ -21,7 +21,8 @@ USpeciesComponent::USpeciesComponent()
 	//	MutationManagerComponent->RegisterComponent();
 	//}
 
-	FEnvironmentAffect RadiationSensitivity("Radiation", "The effect of solar radiation.");
+	FEnvironmentAffect RadiationSensitivity("Radiation", "The effect of solar radiation on the species.");
+	FEnvironmentAffect TemperatureSensitivity("Temperature", "The effect of temperature on the species.");
 	FEnvironmentAffect AirQualitySensitivity("Air Quality", "The effect of air quality on the species.");
 	FEnvironmentAffect AirPressureSensitivity("Air Pressure", "The effect of air pressure (in kPA) on the species.");
 	FEnvironmentAffect ArgonSensitivity("Argon", "The effect of atmospheric argon (in PPM) on the species.");
@@ -62,9 +63,28 @@ float USpeciesComponent::GetEfficiency()
 	return BaseEfficiency;
 }
 
+FEnvironmentAffect* USpeciesComponent::GetEnvironmentAffectByName(FString name)
+{
+	FEnvironmentAffect* outputref = nullptr;
+
+	for (auto affect : EnvironmentAffects) {
+		if (affect.Name == name) {
+			outputref = &affect;
+			break;
+		}
+	}
+
+	return outputref;
+}
+
 void USpeciesComponent::SetSymbioteLifespan(float value)
 {
 	SymbioteLifespan = value;
+}
+
+void USpeciesComponent::SetBirthRate(float value)
+{
+	BirthRate = value;
 }
 
 // Called when the game starts

@@ -15,7 +15,7 @@ void UGrowthRateMutationComponent::FinishEnable()
     USpeciesComponent* species = player->GetSpecies();
 
 	//TODO: Growth Rate!
-    species->SetSymbioteLifespan(species->GetSymbioteLifespan() + GrowthRateChange);
+    species->SetBirthRate(species->GetBirthRate() + GrowthRateChange);
 }
 
 void UGrowthRateMutationComponent::FinishDisable()
@@ -26,5 +26,5 @@ void UGrowthRateMutationComponent::FinishDisable()
     USpeciesComponent* species = player->GetSpecies();
 
 	//TODO: Growth Rate!
-    species->SetSymbioteLifespan(species->GetSymbioteLifespan() - GrowthRateChange);
+    species->SetBirthRate(species->GetBirthRate() - GrowthRateChange);
 }

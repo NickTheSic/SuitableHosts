@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "../MutationComponent.h"
+#include "../../Species/SpeciesComponent.h"
 #include "SensitivityMutationComponent.generated.h"
 
 /**
@@ -19,8 +20,8 @@ public:
     virtual void FinishEnable() override;
     virtual void FinishDisable() override;
 
-    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|Affects", meta = (Tooltip = "Longevity affects the lifespan of individual Symbiotes."))
-        float LongevityChange;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|Affects", meta = (Tooltip = "The environment affect chosen by this mutation can be modified to change how the species responds to certain environmental conditions."))
+        FEnvironmentAffect EnvironmentAffect;
 
 protected:
 };
