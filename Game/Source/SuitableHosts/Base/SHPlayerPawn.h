@@ -7,7 +7,9 @@
 #include "SHPlayerPawn.generated.h"
 
 class USpeciesComponent;
+class UMutationComponent;
 class UMutationManagerComponent;
+class ARegion;
 
 UCLASS()
 class SUITABLEHOSTS_API ASHPlayerPawn : public APawn
@@ -53,5 +55,30 @@ public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 	void SetCameraViewTarget(AActor* target);
+
+	/////////////////////
+	// Player Commands
+	//////////////////
+
+	UFUNCTION(BlueprintCallable, Category = "Player Functions|Mutation")
+		void Mutate(UMutationComponent* mutation, bool mutation_is_enabled);
+
+	UFUNCTION(BlueprintCallable, Category = "Player Functions|Absorb")
+		void Absorb(ARegion* source_region, ARegion* target_region);
+
+	// The actual execution of Absorb, to be called by the AbsorbCommand
+	void PerformAbsorb(ARegion* source_region, ARegion* target_region);
+
+	UFUNCTION(BlueprintCallable, Category = "Player Functions|Absorb")
+		void Assess(ARegion* region);
+
+	// The actual execution of Assess, to be called by the AssessCommand
+	void PerformAssess(ARegion* region);
+
+	UFUNCTION(BlueprintCallable, Category = "Player Functions|Absorb")
+		void Infest(ARegion* source_region, ARegion* target_region, int count = 0);
+
+	// The actual execution of Infest, to be called by the InfestCommand
+	void PerformInfest(ARegion* source_region, ARegion* target_region, int count = 0);
 
 };

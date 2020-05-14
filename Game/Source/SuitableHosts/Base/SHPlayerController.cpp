@@ -10,17 +10,7 @@
 
 #include "../HUD/RegionView.h"
 #include "../Level/Region.h"
-#include "../Level/Human.h"
-#include "../Mutations/MutationComponent.h"
-#include "../Mutations/MutationManagerComponent.h"
-#include "../Species/SpeciesComponent.h"
 
-// Commands
-#include "../Commands/AbsorbCommand.h"
-#include "../Commands/AssessCommand.h"
-#include "../Commands/InfestCommand.h"
-#include "../Commands/StartEnableMutationCommand.h"
-#include "../Commands/StartDisableMutationCommand.h"
 
 ASHPlayerController::ASHPlayerController() 
 {
@@ -102,63 +92,6 @@ USpeciesComponent* ASHPlayerController::GetPlayerSpecies()
 ASHPlayerPawn* ASHPlayerController::GetSHPawn()
 {
 	return Cast<ASHPlayerPawn>(GetPawn());
-}
-
-void ASHPlayerController::Mutate(UMutationComponent* mutation, bool mutation_is_enabled)
-{
-	if (GetSHPawn()->GetMutationManagerComponent()->CanMutate() == true) {
-		Command* command;
-		
-		if (mutation_is_enabled == false) {
-			command = new StartEnableMutationCommand(mutation);
-		}
-		else {
-			command = new StartDisableMutationCommand(mutation);
-		}
-		command->execute(this, GetSHGameState()->GetGameTick());
-	}
-
-}
-
-void ASHPlayerController::Absorb(ARegion* source_region, ARegion* target_region)
-{
-	if (target_region->ControllingSpecies != nullptr) {
-		Command* command = new AbsorbCommand(source_region, target_region);
-		command->execute(this, GetSHGameState()->GetGameTick());
-	}
-}
-
-void ASHPlayerController::PerformAbsorb(ARegion* source_region, ARegion* target_region)
-{
-
-}
-
-void ASHPlayerController::Assess(ARegion* region)
-{
-		Command* command = new AssessCommand(region);
-		command->execute(this, GetSHGameState()->GetGameTick());
-}
-
-void ASHPlayerController::PerformAssess(ARegion* region)
-{
-	// Regions can be reassessed, so this can just happen
-	region->Assess(GetPlayerSpecies());
-}
-
-void ASHPlayerController::Infest(ARegion* source_region, ARegion* target_region, int count)
-{
-	Command* command = new InfestCommand(source_region, target_region, count);
-	command->execute(this, GetSHGameState()->GetGameTick());
-}
-
-void ASHPlayerController::PerformInfest(ARegion* source_region, ARegion* target_region, int count)
-{
-	// int avail_sym_count = source_region->GetDisposableSymbioteCount();
-
-	// TODO: check to make sure that the region is uncontrolled before infesting! Otherwise, we
-	// need to implement some sort of 'failure' command
-	target_region->Infest(source_region->GetAvailableSymbiotes(count));
-	target_region->ControllingSpecies = GetPlayerSpecies();
 }
 
 void ASHPlayerController::SetupInputComponent()

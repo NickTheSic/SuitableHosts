@@ -7,6 +7,7 @@
 #include "Components/TextBlock.h"
 #include "Components/Button.h"
 #include "../Base/SHPlayerController.h"
+#include "../Base/SHPlayerPawn.h"
 #include "Kismet/GameplayStatics.h"
 
 void URegionView::ShowRegionInfo(ARegion * region)
@@ -43,7 +44,7 @@ void URegionView::Assess()
 {
 	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(),0) ))
 	{
-		shpc->Assess(CurrentRegion);
+		shpc->GetPawn<ASHPlayerPawn>()->Assess(CurrentRegion);
 	}
 }
 
@@ -51,7 +52,7 @@ void URegionView::Infest()
 {
 	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(),0)))
 	{
-		shpc->Infest(CurrentRegion, TargetRegion);
+		shpc->GetPawn<ASHPlayerPawn>()->Infest(CurrentRegion, TargetRegion);
 	}
 }
 
@@ -59,7 +60,7 @@ void URegionView::Absorb()
 {
 	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(),0)))
 	{
-		shpc->Absorb(CurrentRegion, TargetRegion);
+		shpc->GetPawn<ASHPlayerPawn>()->Absorb(CurrentRegion, TargetRegion);
 	}
 }
 

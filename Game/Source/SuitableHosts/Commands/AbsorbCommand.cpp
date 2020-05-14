@@ -1,7 +1,7 @@
 #include "AbsorbCommand.h"
 #include "Command.h"
 #include "../Level/Region.h"
-#include "../Base/SHPlayerController.h"
+#include "../Base/SHPlayerPawn.h"
 
 AbsorbCommand::AbsorbCommand(ARegion* source_region, ARegion* target_region)
 {
@@ -10,7 +10,7 @@ AbsorbCommand::AbsorbCommand(ARegion* source_region, ARegion* target_region)
 }
 
 Command* AbsorbCommand::execute(UObject* executing_object, unsigned int tick_frame) {
-    Cast<ASHPlayerController>(executing_object)->PerformAbsorb(SourceRegion, TargetRegion);
+    Cast<ASHPlayerPawn>(executing_object)->PerformAbsorb(SourceRegion, TargetRegion);
     TickFrame = tick_frame;
     ExecutingObject = executing_object;
 

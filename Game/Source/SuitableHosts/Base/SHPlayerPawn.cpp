@@ -4,10 +4,23 @@
 #include "SHPlayerPawn.h"
 #include "../RTSCameraComponent/RTSCameraComp.h"
 
-#include "../Species/SpeciesComponent.h"
+#include "SHGameStateBase.h"
+#include "SHPlayerController.h"
+
+#include "../Level/Human.h"
+#include "../Level/Region.h"
+#include "../Mutations/MutationComponent.h"
 #include "../Mutations/MutationManagerComponent.h"
+#include "../Species/SpeciesComponent.h"
 
 #include "UObject/ConstructorHelpers.h"
+
+// Commands
+#include "../Commands/AbsorbCommand.h"
+#include "../Commands/AssessCommand.h"
+#include "../Commands/InfestCommand.h"
+#include "../Commands/StartEnableMutationCommand.h"
+#include "../Commands/StartDisableMutationCommand.h"
 
 	//NB:
 	// There is a LOT of commented junk in this class. It comes from experimenting with a bunch of possible solutions to a specific problem:
@@ -98,4 +111,61 @@ void ASHPlayerPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 void ASHPlayerPawn::SetCameraViewTarget(AActor * target)
 {
 	CameraComp->SetLookOffset(target->GetActorLocation());
+}
+
+void ASHPlayerPawn::Mutate(UMutationComponent* mutation, bool mutation_is_enabled)
+{
+	if (GetMutationManagerComponent()->CanMutate() == true) {
+		Command* command;
+
+		if (mutation_is_enabled == false) {
+			command = new StartEnableMutationCommand(mutation);
+		}
+		else {
+			command = new StartDisableMutationCommand(mutation);
+		}
+		command->execute(this, GetController<ASHPlayerController>()->GetSHGameState()->GetGameTick());
+	}
+
+}
+
+void ASHPlayerPawn::Absorb(ARegion* source_region, ARegion* target_region)
+{
+	if (target_region->ControllingSpecies != nullptr) {
+		Command* command = new AbsorbCommand(source_region, target_region);
+		command->execute(this, GetController<ASHPlayerController>()->GetSHGameState()->GetGameTick());
+	}
+}
+
+void ASHPlayerPawn::PerformAbsorb(ARegion* source_region, ARegion* target_region)
+{
+
+}
+
+void ASHPlayerPawn::Assess(ARegion* region)
+{
+	Command* command = new AssessCommand(region);
+	command->execute(this, GetController<ASHPlayerController>()->GetSHGameState()->GetGameTick());
+}
+
+void ASHPlayerPawn::PerformAssess(ARegion* region)
+{
+	// Regions can be reassessed, so this can just happen
+	region->Assess(Species);
+}
+
+void ASHPlayerPawn::Infest(ARegion* source_region, ARegion* target_region, int count)
+{
+	Command* command = new InfestCommand(source_region, target_region, count);
+	command->execute(this, GetController<ASHPlayerController>()->GetSHGameState()->GetGameTick());
+}
+
+void ASHPlayerPawn::PerformInfest(ARegion* source_region, ARegion* target_region, int count)
+{
+	// int avail_sym_count = source_region->GetDisposableSymbioteCount();
+
+	// TODO: check to make sure that the region is uncontrolled before infesting! Otherwise, we
+	// need to implement some sort of 'failure' command
+	target_region->Infest(source_region->GetAvailableSymbiotes(count));
+	target_region->ControllingSpecies = Species;
 }

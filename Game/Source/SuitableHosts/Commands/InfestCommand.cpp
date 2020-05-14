@@ -1,7 +1,7 @@
 #include "InfestCommand.h"
 #include "Command.h"
 #include "../Level/Region.h"
-#include "../Base/SHPlayerController.h"
+#include "../Base/SHPlayerPawn.h"
 
 InfestCommand::InfestCommand(ARegion* source_region, ARegion* target_region, int count)
 {
@@ -11,7 +11,7 @@ InfestCommand::InfestCommand(ARegion* source_region, ARegion* target_region, int
 }
 
 Command* InfestCommand::execute(UObject* executing_object, unsigned int tick_frame) {
-    Cast<ASHPlayerController>(executing_object)->PerformInfest(SourceRegion, TargetRegion, SymbioteCount);
+    Cast<ASHPlayerPawn>(executing_object)->PerformInfest(SourceRegion, TargetRegion, SymbioteCount);
     TickFrame = tick_frame;
     ExecutingObject = executing_object;
 
