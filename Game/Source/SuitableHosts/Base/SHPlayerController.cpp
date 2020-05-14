@@ -158,6 +158,7 @@ void ASHPlayerController::PerformInfest(ARegion* source_region, ARegion* target_
 	// TODO: check to make sure that the region is uncontrolled before infesting! Otherwise, we
 	// need to implement some sort of 'failure' command
 	target_region->Infest(source_region->GetAvailableSymbiotes(count));
+	target_region->ControllingSpecies = GetPlayerSpecies();
 }
 
 void ASHPlayerController::SetupInputComponent()
