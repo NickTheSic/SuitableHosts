@@ -32,6 +32,12 @@ public:
 	UPROPERTY(EditAnywhere, Category = "RTS Camera")
 		float HeightFromTarget = 300; //An semi arbitrary height so we look down on the level
 
+	UPROPERTY(EditAnywhere, Category = "RTS Camera")
+		float MaxAngle = 270.0f;
+
+	UPROPERTY(EditAnywhere, Category = "RTS Camera")
+		float MinAngle = 0.0f;
+
 private:
 	float Ratio = HeightFromTarget / DistanceFromTarget;
 

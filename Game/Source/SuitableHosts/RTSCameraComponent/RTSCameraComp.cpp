@@ -27,12 +27,14 @@ void URTSCameraComp::SmoothRotateRight(float val)
 void URTSCameraComp::JumpRotateRight()
 {
 	CurrentAngle += -JumpAngle;
+	CurrentAngle = FMath::Clamp<float>(CurrentAngle, MinAngle, MaxAngle);
 
 	bNeedsChange = true;
 }
 void URTSCameraComp::JumpRotateLeft()
 {
 	CurrentAngle -= -JumpAngle;
+	CurrentAngle = FMath::Clamp<float>(CurrentAngle, MinAngle, MaxAngle);
 
 	bNeedsChange = true;
 }

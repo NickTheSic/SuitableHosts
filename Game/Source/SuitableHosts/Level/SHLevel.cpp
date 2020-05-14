@@ -79,7 +79,6 @@ void ASHLevel::BeginPlay()
 				nIndex++;
 			}
 		}
-		//Regions.Add(region);
 		Regions.Insert(region, nIndex);
 		//Reset it for the next value
 		nIndex = 0;
