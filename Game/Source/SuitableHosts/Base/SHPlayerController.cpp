@@ -38,15 +38,16 @@ void ASHPlayerController::MouseClick()
     //Do stuff you need with the result
 	if (result.GetActor() != nullptr)
 	{
-		//GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Blue, "You clicked - " + result.Actor->GetActorLabel());
-
-		if (ASHPlayerPawn* pawn = Cast<ASHPlayerPawn>(GetPawn()))
-		{
-			pawn->SetCameraViewTarget(result.GetActor());
-		}
+		GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Blue, "You clicked - " + result.Actor->GetActorLabel());
 
 		if (ARegion* reg = Cast<ARegion>(result.GetActor()))
 		{
+			//We only want to focus on a Region
+			if (ASHPlayerPawn* pawn = Cast<ASHPlayerPawn>(GetPawn()))
+			{
+				pawn->SetCameraViewTarget(result.GetActor());
+			}
+
 			//Make sure the old one is closed before opening a new one
 			if (RegionWidget)
 			{
