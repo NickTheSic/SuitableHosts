@@ -32,6 +32,9 @@ ASHGameStateBase* ASHPlayerController::GetSHGameState()
 
 void ASHPlayerController::MouseClick()
 {
+	if (RegionWidget->IsInViewport()) 
+		return;
+
     FHitResult result;
     GetHitResultUnderCursor(ECollisionChannel::ECC_Visibility, false, result);
 

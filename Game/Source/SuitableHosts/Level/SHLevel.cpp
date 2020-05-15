@@ -289,7 +289,10 @@ void ASHLevel::SetupRegions()
 			int nyPos = (yp * RegionPlacedSize) + (CoreY * RegionPlacedSize);
 			int nxPos = (xp * RegionPlacedSize) + (CoreX * RegionPlacedSize);
 
-			FVector newLocation(nxPos%nXMod, nyPos%nYMod, 0);
+			//TODO REmove this, it's purpose is seeing where the Core is
+			int ZPos = (xp == CoreX && yp == CoreY) ? 1000 : 0;
+
+			FVector newLocation(nxPos%nXMod, nyPos%nYMod, ZPos);
 
 			if (Regions[yp*LevelSizeX + xp] == nullptr)
 				continue;
