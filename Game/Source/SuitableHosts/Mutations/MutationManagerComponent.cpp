@@ -61,6 +61,7 @@ void UMutationManagerComponent::BeginPlay()
 		UMutationComponent* mutation = NewObject<UMutationComponent>(this, mutation_bp);
 		if (mutation != nullptr) {
 			mutation->RegisterComponent();
+			mutation->OwningComponent = this;
 			Mutations.Add(mutation);
 		}
 	}

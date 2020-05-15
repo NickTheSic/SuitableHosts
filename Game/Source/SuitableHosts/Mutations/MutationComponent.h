@@ -29,8 +29,6 @@ public:
     UMutationComponent();
     virtual ~UMutationComponent();
 
-    // The purpose of this function is to enable mutation at the beginning of play. This should be inaccessible to the editor.
-    void InitialEnable();
 
     UFUNCTION(BlueprintCallable, Category = "Mutation Functions|Events")
         virtual void StartEnable();

@@ -28,6 +28,18 @@ ARegion::ARegion()
 
 }
 
+int ARegion::GetTotalSymbioteCount()
+{
+	int total = 0;
+
+	for (auto human : Humans) {
+		total += human->GetSymbiotes().Num();
+	}
+
+	return total;
+
+}
+
 int ARegion::GetDisposableSymbioteCount()
 {
 	// Default to zero
@@ -100,6 +112,19 @@ TArray<USymbiote*> ARegion::GetAvailableSymbiotes(int count)
 	return available_symbiotes;
 }
 
+TArray<USymbiote*> ARegion::GetAllSymbiotes()
+{
+	TArray<USymbiote*> total_symbiotes;
+
+	// For every human, we add its array of symbiotes to the list 
+	for (auto human : Humans) {
+		//NB:  This operator overloading is equivalent to TArray::Append()
+		total_symbiotes += human->GetSymbiotes();
+	}
+
+	return total_symbiotes;
+}
+
 uint8 ARegion::GetRegionType()
 {
 	//Let's hope that this converts it to a uint8 val we can use
@@ -134,6 +159,11 @@ void ARegion::Assess(USpeciesComponent* assessing_species)
 	FMath::Clamp<float>(AssessmentPercentage, 0.0f, 1.0f);
 }
 
+void ARegion::Examine(USpeciesComponent* examining_species)
+{
+	//TODO: Similar to Assess.
+}
+
 void ARegion::Infest(TArray<USymbiote*> InfestingSymbiotes)
 {
 	// get the array of all humans in the region
@@ -153,6 +183,16 @@ void ARegion::Infest(TArray<USymbiote*> InfestingSymbiotes)
 				break;
 			}
 		}
+	}
+}
+
+void ARegion::Absorb(USpeciesComponent* absorbing_species)
+{
+	//TODO: whatever this work is
+	TArray<USymbiote*> syms = GetAllSymbiotes();
+
+	for (auto s : syms) {
+		s->SetControllingSpecies(absorbing_species);
 	}
 }
 

@@ -66,11 +66,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Region Functions")
 		TArray<UHuman*> GetHumans() { return Humans; }
 	UFUNCTION(BlueprintCallable, Category = "Region Functions")
+		int GetTotalSymbioteCount();
+	UFUNCTION(BlueprintCallable, Category = "Region Functions")
 		int GetDisposableSymbioteCount();
 	UFUNCTION(BlueprintCallable, Category = "Region Functins")
 		float GetAssessmentPercentage() { return AssessmentPercentage; }
 
 	TArray<USymbiote*> GetAvailableSymbiotes(int count = 0);
+	TArray<USymbiote*> GetAllSymbiotes();
 
 	int32 GetHumanNum() { return Humans.Num(); }
 	UHuman* GetHumanAtIndex(int32 index) { if (index > 0 && index < Humans.Num()) return Humans[index]; return Humans[0]; }
@@ -81,7 +84,11 @@ public:
 
 	void Assess(USpeciesComponent* assessing_species);
 
+	void Examine(USpeciesComponent* examining_species);
+
 	void Infest(TArray<USymbiote*> InfestingSymbiotes);
+
+	void Absorb(USpeciesComponent* absorbing_species);
 
 protected:
 	// Called when the game starts or when spawned

@@ -8,6 +8,8 @@
 #include "../Base/SHPlayerController.h"
 #include "../Base/SHPlayerPawn.h"
 #include "../Level/Human.h"
+#include "../Mutations/MutationComponent.h"
+#include "../Mutations/MutationManagerComponent.h"
 #include "../Species/Symbiote.h"
 #include "../Species/SpeciesComponent.h"
 
@@ -117,7 +119,22 @@ void ASHLevel::BeginPlay()
 		// Create a pawn and add it to the list of opponents
 		ASHPlayerPawn* enemypawn = GetWorld()->SpawnActor<ASHPlayerPawn>(ASHPlayerPawn::StaticClass());
 		enemypawn->Species->SpeciesName = "Opponent Species";
-		enemypawn->Species->BirthRate = 3.0f; // TODO: change this later. This just keeps the species from overflowing
+		enemypawn->Species->BirthRate = 3.0f; // TODO: change this later. This just keeps the species from overflowing since there's no real ai
+
+		// enable random mutations for the ai
+		
+		for (int j = 0; j < enemypawn->MutationManagerComponent->Mutations.Num(); j++) {
+			UMutationComponent* mutation = enemypawn->MutationManagerComponent->Mutations[j];
+			//TODO: remove these for actual play. Again, this is just for testing.
+			if (mutation->MutationName != "Longevity I" && mutation->MutationName != "Growth Rate I") {
+				float rand_mutation_chance = GameState->Randomizer.FRandRange(0.0f, 1.0f);
+				if (rand_mutation_chance > 0.5) {
+					mutation->FinishEnable();
+					// Set the weight of this compatibility in Absorption Compatibility tests
+					mutation->CompatibilityWeight = GameState->Randomizer.FRandRange(0.8f, 1.2f);
+				}
+			}
+		}
 
 		OpponentPawns.Add(enemypawn);
 
@@ -176,6 +193,8 @@ void ASHLevel::Tick(float DeltaTime)
 
 void ASHLevel::Step(float StepTime)
 {
+	//TODO: Set up a command queue to process commands.
+
 	for (auto region : Regions) {
 		region->Step(StepTime);
 	}

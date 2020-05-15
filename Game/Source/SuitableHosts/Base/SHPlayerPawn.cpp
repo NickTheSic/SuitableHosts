@@ -18,6 +18,7 @@
 // Commands
 #include "../Commands/AbsorbCommand.h"
 #include "../Commands/AssessCommand.h"
+#include "../Commands/ExamineCommand.h"
 #include "../Commands/InfestCommand.h"
 #include "../Commands/StartEnableMutationCommand.h"
 #include "../Commands/StartDisableMutationCommand.h"
@@ -105,6 +106,8 @@ void ASHPlayerPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
+	PlayerInputComponent->BindAction("Toggle Pause Game", IE_Pressed, GetWorld()->GetGameState<ASHGameStateBase>(), &ASHGameStateBase::TogglePausePlay);
+
 	CameraComp->SetupPlayerInputComponent(PlayerInputComponent);
 }
 
@@ -139,7 +142,76 @@ void ASHPlayerPawn::Absorb(ARegion* source_region, ARegion* target_region)
 
 void ASHPlayerPawn::PerformAbsorb(ARegion* source_region, ARegion* target_region)
 {
+	USpeciesComponent* species_to_absorb = target_region->ControllingSpecies;
 
+	if (species_to_absorb != nullptr) {
+
+		ASHPlayerPawn* target_species_owner = Cast<ASHPlayerPawn>(species_to_absorb->GetOwner());
+
+		// NB: The initial compatibility tests should _NOT_ have any randomization.
+
+
+		// the result we intend to return
+		float FinalCompatibility = 0.0f;
+
+		// gives me a base fraction: the default weight of each Mutation for Compatibility.	
+		float BaseCompatibilityWeight = 1.0f / target_species_owner->MutationManagerComponent->Mutations.Num();
+		
+		// loop through each mutation and figure out if our states match; if so, add to our Final Compatibility
+		for (auto m : MutationManagerComponent->Mutations) {
+			UMutationComponent* target_species_m = target_species_owner->MutationManagerComponent->GetMutationByName(m->MutationName);
+			// if opponent has a matching mutation (GetMutationByName()->IsEnabled()) for both:
+			if (target_species_m->bIsEnabled == m->bIsEnabled) {
+				// Both are enabled.
+
+				// Adjust the compatibility by its weight
+				float compatibility_adjustment = BaseCompatibilityWeight * target_species_m->CompatibilityWeight;
+
+				// add it to the final compatibility
+				FinalCompatibility += compatibility_adjustment;
+			}
+		}
+
+		// Check to see if we've reached the Compatibility Minimum.
+		if (FinalCompatibility > Species->CompatibilityMinimum) {
+			// finish the absorption
+			target_region->Absorb(Species);
+			return;
+		}
+
+		///
+		// If we're still here, compare the symbiote counts
+		///
+		FinalCompatibility += (source_region->GetTotalSymbioteCount() / target_region->GetTotalSymbioteCount()) - 1.0f;
+		// the anything over 1 helps the Source
+
+		if (FinalCompatibility > Species->CompatibilityMinimum) {
+			target_region->Absorb(Species);
+			return;
+		}
+
+		///
+		// If we're STILL still here, compare efficiencies.
+		///
+		FinalCompatibility += source_region->ControllingSpecies->GetEfficiency() - target_region->ControllingSpecies->GetEfficiency();
+
+		if (FinalCompatibility > Species->CompatibilityMinimum) {
+			target_region->Absorb(Species);
+			return;
+		}
+
+		// One last shot
+		FinalCompatibility += GetWorld()->GetGameState<ASHGameStateBase>()->Randomizer.FRandRange(-0.1f, 0.1f);
+
+		if (FinalCompatibility > Species->CompatibilityMinimum) {
+			target_region->Absorb(Species);
+			return;
+		}
+
+		//TODO: Tell the player the assess has failed.
+		// WHAT ARE THE CONSEQUENCES OF FAILURE.
+
+	} // END (species_to_absorb != nullptr)
 }
 
 void ASHPlayerPawn::Assess(ARegion* region)
@@ -164,10 +236,21 @@ void ASHPlayerPawn::Infest(ARegion* source_region, ARegion* target_region, int c
 
 void ASHPlayerPawn::PerformInfest(ARegion* source_region, ARegion* target_region, int count)
 {
-	// int avail_sym_count = source_region->GetDisposableSymbioteCount();
-
 	// TODO: check to make sure that the region is uncontrolled before infesting! Otherwise, we
 	// need to implement some sort of 'failure' command
 	target_region->Infest(source_region->GetAvailableSymbiotes(count));
 	target_region->ControllingSpecies = Species;
+}
+
+void ASHPlayerPawn::Examine(ARegion* region)
+{
+	Command* command = new ExamineCommand(region);
+	command->execute(this, GetController<ASHPlayerController>()->GetSHGameState()->GetGameTick());
+}
+
+// TODO: Similar to Assess: Get rid of this function and tell the command to perform this action directly?
+// would mean converting ExecutingObject from a UObject to a PlayerPawn.
+void ASHPlayerPawn::PerformExamine(ARegion* region)
+{
+	region->Examine(Species);
 }

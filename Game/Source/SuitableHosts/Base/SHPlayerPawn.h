@@ -81,4 +81,9 @@ public:
 	// The actual execution of Infest, to be called by the InfestCommand
 	void PerformInfest(ARegion* source_region, ARegion* target_region, int count = 0);
 
+	void Examine(ARegion* region);
+
+	// The actual execution of Examine, to be called by the ExamineCommand
+	void PerformExamine(ARegion* region);
+
 };

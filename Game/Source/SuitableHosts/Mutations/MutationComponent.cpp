@@ -24,11 +24,6 @@ UMutationComponent::~UMutationComponent()
 {
 }
 
-void UMutationComponent::InitialEnable()
-{
-    bIsEnabled = true;
-}
-
 void UMutationComponent::StartEnable()
 {
     State = EMutationState::Enabling;
@@ -48,7 +43,9 @@ void UMutationComponent::FinishEnable()
 {
     State = EMutationState::Enabled;
     bIsEnabled = true;
-    OwningComponent->bCanMutate = true;
+    if (OwningComponent != nullptr) {
+        OwningComponent->bCanMutate = true;
+    }
     GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Green, "Enable Mutation complete.");
 }
 
@@ -56,7 +53,9 @@ void UMutationComponent::FinishDisable()
 {
     State = EMutationState::Disabled;
     bIsEnabled = false;
-    OwningComponent->bCanMutate = true;
+    if (OwningComponent != nullptr) {
+        OwningComponent->bCanMutate = true;
+    }
     GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Green, "Disable Mutation complete.");
 }
 
