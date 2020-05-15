@@ -247,24 +247,24 @@ void ASHLevel::SetupRegions()
 {
 	if (Regions.Num() == 0) return;
 
-	bool* isTaken = new bool[LevelSizeX*LevelSizeY]{};
-
-	int numPlaced = 0;
-
 	int CoreY = GameState->Randomizer.RandRange(0, LevelSizeY);
 	int CoreX = GameState->Randomizer.RandRange(0, LevelSizeX);
 
-	for (int reg = 0; reg < Regions.Num(); reg++)
+	for (unsigned int xp = 0; xp < LevelSizeX; xp++)
 	{
-		FVector newLocation(CoreX, CoreY, 0); //Start at the Core Location
+		for (unsigned int yp = 0; yp < LevelSizeY; yp++)
+		{
+			//Place at the x and y pos, then add the core. 
+			int nXMod = LevelSizeX * RegionPlacedSize;
+			int nYMod = LevelSizeY * RegionPlacedSize;
+			int nyPos = (yp * RegionPlacedSize) + (CoreY * RegionPlacedSize);
+			int nxPos = (xp * RegionPlacedSize) + (CoreX * RegionPlacedSize);
+			FVector newLocation(nxPos%nXMod, nxPos%nXMod, 0);
 
+			if (Regions[yp*LevelSizeX + xp] == nullptr)
+				continue;
 
-
-		if (Regions[reg] == nullptr) continue;
-
-		Regions[reg]->SetActorLocation(newLocation);
-		numPlaced++;
+			Regions[yp*LevelSizeX + xp]->SetActorLocation(newLocation);
+		}
 	}
-
-	delete[] isTaken;
 }

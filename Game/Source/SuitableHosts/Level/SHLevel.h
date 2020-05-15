@@ -49,6 +49,8 @@ public:
 		unsigned int LevelSizeX;
 	UPROPERTY(EditAnywhere, Category = "Level Properties|Level Size")
 		unsigned int LevelSizeY;
+	UPROPERTY(EditAnywhere, Category = "Level Properties")
+		float RegionPlacedSize = 1000.0f;
 	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
 		TArray<ASHPlayerPawn*> OpponentPawns;
 
