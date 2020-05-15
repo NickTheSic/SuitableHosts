@@ -6,15 +6,20 @@
 #include "Region.h"
 #include "SHLevel.h"
 
+
+#include "Components/StaticMeshComponent.h"
+
 // Sets default values for this component's properties
 URegionTypeComponent::URegionTypeComponent()
 {
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
-	PrimaryComponentTick.bCanEverTick = true;
+	PrimaryComponentTick.bCanEverTick = false;
 
-	// TODO: Each region should have a mesh for each season that the RegionType can cycle through.
-
+	// Each region should have a mesh for each season that the RegionType can cycle through.
+	SummerMesh = CreateDefaultSubobject<UStaticMeshComponent>("Summer Mesh");
+	FallMesh = CreateDefaultSubobject<UStaticMeshComponent>("Fall Mesh");
+	WinterMesh = CreateDefaultSubobject<UStaticMeshComponent>("Winter Mesh");
 }
 
 
@@ -65,13 +70,3 @@ void URegionTypeComponent::BeginPlay()
 	// ...
 	
 }
-
-
-// Called every frame
-void URegionTypeComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
-{
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-
-	// ...
-}
-

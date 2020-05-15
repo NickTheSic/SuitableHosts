@@ -9,6 +9,8 @@
 
 #include "RegionTypeComponent.generated.h"
 
+class UStaticMeshComponent;
+
 UENUM(BlueprintType)
 enum class ERegionType : uint8 {
 	Suburbs UMETA(DisplayName = "Suburbs"),
@@ -28,11 +30,11 @@ public:
 	URegionTypeComponent();
 
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties|Meshes")
-		class UStaticMeshComponent* SummerMesh;
+		UStaticMeshComponent* SummerMesh;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties|Meshes")
-		class UStaticMeshComponent* FallMesh;
+		UStaticMeshComponent* FallMesh;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties|Meshes")
-		class UStaticMeshComponent* WinterMesh;
+		UStaticMeshComponent* WinterMesh;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties")
 		ERegionType RegionType;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta =(ClampMin = "1", ClampMax = "99"))
@@ -60,8 +62,4 @@ protected:
 	virtual void BeginPlay() override;
 
 public:	
-	// Called every frame
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
-
-		
 };
