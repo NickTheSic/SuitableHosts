@@ -23,7 +23,9 @@ ASHLevel::ASHLevel()
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
-
+	//TODO: Turn these on once we're done testing.
+	//LevelSizeX = GetGameInstance<USHGameInstance>()->LevelSizeX;
+	//LevelSizeY = GetGameInstance<USHGameInstance>()->LevelSizeY;
 }
 
 ESeason ASHLevel::GetSeason()

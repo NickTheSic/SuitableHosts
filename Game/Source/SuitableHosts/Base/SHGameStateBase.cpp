@@ -3,6 +3,10 @@
 
 #include "SHGameStateBase.h"
 
+#include "SHGameInstance.h"
+
+#include "Engine/GameInstance.h" 
+
 void ASHGameStateBase::BeginPlay() {
     Super::BeginPlay();
     PlayState = EPlayState::Playing;
@@ -13,7 +17,8 @@ void ASHGameStateBase::BeginPlay() {
 void ASHGameStateBase::PostInitializeComponents()
 {
     Super::PostInitializeComponents();
-    Randomizer = FRandomStream(RandomSeed);
+    Randomizer = FRandomStream(GetGameInstance<USHGameInstance>()->RandomSeed);
+    OpponentCount = GetGameInstance<USHGameInstance>()->OpponentCount;
 }
 
 void ASHGameStateBase::IncreaseGameSpeed()

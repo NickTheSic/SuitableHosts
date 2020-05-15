@@ -29,6 +29,9 @@ public:
     UMutationComponent();
     virtual ~UMutationComponent();
 
+    // The purpose of this function is to enable mutation at the beginning of play. This should be inaccessible to the editor.
+    void InitialEnable();
+
     UFUNCTION(BlueprintCallable, Category = "Mutation Functions|Events")
         virtual void StartEnable();
     UFUNCTION(BlueprintCallable, Category = "Mutation Functions|Events")
@@ -69,6 +72,8 @@ public:
         float EnableTimeCurrent = 0.0f;
     UPROPERTY(VisibleAnywhere, Category = "Mutation Properties|Costs")
         float DisableTimeCurrent = 0.0f;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties", meta = (ClampMin = "0.0", Tooltip = "A weight of 1 is standard. 2 is double, 0.5 is half."))
+        float CompatibilityWeight = 1.0f;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mutation Properties")
         bool bIsEnabled = false;

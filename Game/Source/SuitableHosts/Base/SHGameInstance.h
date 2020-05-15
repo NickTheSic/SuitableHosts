@@ -14,8 +14,8 @@ class SUITABLEHOSTS_API USHGameInstance : public UGameInstance
 {
 	GENERATED_BODY()
 public:
-    int32 RandomSeed;
-    int32 OpponentCount;
-    int32 LevelWidth;
-    int32 LevelHeight;
+    int32 RandomSeed = 0;
+    int32 OpponentCount = 1;
+    int32 LevelWidth = 2;
+    int32 LevelHeight = 2;
 };

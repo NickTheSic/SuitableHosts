@@ -24,6 +24,11 @@ UMutationComponent::~UMutationComponent()
 {
 }
 
+void UMutationComponent::InitialEnable()
+{
+    bIsEnabled = true;
+}
+
 void UMutationComponent::StartEnable()
 {
     State = EMutationState::Enabling;

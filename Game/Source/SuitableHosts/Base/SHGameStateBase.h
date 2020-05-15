@@ -10,6 +10,8 @@
  * 
  */
 
+class ASHLevel;
+
 UENUM(BlueprintType)
 enum class EPlayState : uint8 {
     Playing UMETA(DisplayName = "Playing"),
@@ -42,7 +44,7 @@ public:
     
     const float BaseStepLength = 1.0f / 30.0f; // A step is 1/30th of a second (which is currently half the frame rate
     
-    class ASHLevel* ActiveLevel;
+    ASHLevel* ActiveLevel;
     
     UPROPERTY(VisibleAnywhere, Category = "Gameplay Properties")
         EPlayState PlayState;
@@ -52,8 +54,7 @@ public:
     UFUNCTION(BlueprintCallable, Category = "Level Functions")
         ASHLevel* GetActiveLevel() { return ActiveLevel; }
 
-    //UFUNCTION(BlueprintCallable, Category = "Level Functions")
-        unsigned int GetGameTick() { return GameTick; }
+    unsigned int GetGameTick() { return GameTick; }
 
     UFUNCTION(BlueprintCallable, Category = "Level Functions")
         float GetGameTime() { return GameTime; }

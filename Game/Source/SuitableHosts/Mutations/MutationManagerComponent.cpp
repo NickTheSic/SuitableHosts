@@ -55,11 +55,14 @@ void UMutationManagerComponent::BeginPlay()
 	Super::BeginPlay();
 	// GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Red, "Begin");
 
-	// Create all of our mutations here?
+	// For each blueprint that's been added to the list in the editor, 
+	// create a Mutation instance from it and register it to this component.
 	for (auto mutation_bp : MutationBlueprints) {
 		UMutationComponent* mutation = NewObject<UMutationComponent>(this, mutation_bp);
-		mutation->RegisterComponent();
-		Mutations.Add(mutation);
+		if (mutation != nullptr) {
+			mutation->RegisterComponent();
+			Mutations.Add(mutation);
+		}
 	}
 }
 
