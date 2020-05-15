@@ -5,6 +5,13 @@
 #include "GameFramework/Actor.h"
 #include "Components/InputComponent.h"
 
+void URTSCameraComp::BeginPlay()
+{
+	Super::BeginPlay();
+
+	CurrentAngle = (MinAngle + MaxAngle) * 0.5f;
+}
+
 void URTSCameraComp::Zoom(float val)
 {
 	if (val == 0) return;

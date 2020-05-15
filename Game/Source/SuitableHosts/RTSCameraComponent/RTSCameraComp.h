@@ -18,19 +18,21 @@ public:
 	//Variables
 	UPROPERTY(EditAnywhere, Category = "RTS Camera")
 		FVector LookOffset = FVector(0, 0, 0);
-	UPROPERTY(EditAnywhere, Category = "RTS Camera")
-		float JumpAngle = 45; //The value that we want to move around by
-	UPROPERTY(EditAnywhere, Category = "RTS Camera")
-		float SpeedModifier = 10;
 
 	UPROPERTY(EditAnywhere, Category = "RTS Camera")
-		float DistanceFromTarget = 1440; //Distance from the "Center" of the look area
+		float JumpAngle = 45; //The value that we want to move around by
+
+	UPROPERTY(EditAnywhere, Category = "RTS Camera")
+		float SpeedModifier = 50;
+
+	UPROPERTY(EditAnywhere, Category = "RTS Camera")
+		float DistanceFromTarget = 2880; //Distance from the "Center" of the look area
 
 	UPROPERTY(EditAnywhere, Category = "RTS Camera")
 		float CurrentAngle = 0;
 
 	UPROPERTY(EditAnywhere, Category = "RTS Camera")
-		float HeightFromTarget = 600; //An semi arbitrary height so we look down on the level
+		float HeightFromTarget = 1200; //An semi arbitrary height so we look down on the level
 
 	UPROPERTY(EditAnywhere, Category = "RTS Camera")
 		float MaxAngle = 270.0f;
@@ -42,6 +44,9 @@ private:
 	float Ratio = HeightFromTarget / DistanceFromTarget;
 
 	bool bNeedsChange = true;
+
+protected:
+	void BeginPlay() override;
 
 public:
 	//Control Methods
