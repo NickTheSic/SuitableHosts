@@ -7,6 +7,7 @@
 #include "Human.h"
 
 #include "../Base/SHGameStateBase.h"
+#include "../Species/SpeciesComponent.h"
 #include "../Species/Symbiote.h"
 
 #include "Components/StaticMeshComponent.h"
@@ -161,7 +162,34 @@ void ARegion::Assess(USpeciesComponent* assessing_species)
 
 void ARegion::Examine(USpeciesComponent* examining_species)
 {
-	//TODO: Similar to Assess.
+	// If the effort has been made to examine this region, we instantly mark it as true.
+	bHasBeenExamined = true;
+
+	// check to see if the species has been examined by the examining species in the past
+	bool preexamined = false;
+
+	// check for oldData, if preexamined is TRUE. This is a pointer to the old data
+	FExaminationData* oldData = nullptr;
+
+	for (auto data : examining_species->ExaminationData) {
+		if (data.SpeciesReference == ControllingSpecies) {
+			preexamined = true;
+			oldData = &data;
+			break;
+		}
+	}
+
+	// We call Examine on the target species, return examination data, and store that data inside the examining_species
+	FExaminationData examinationData = ControllingSpecies->Examine(examining_species, oldData);
+
+	if (preexamined == false) {
+		examining_species->ExaminationData.Add(examinationData);
+	}
+	else {
+		// dereference the data so we can change it???
+		*oldData = examinationData;
+	}
+
 }
 
 void ARegion::Infest(TArray<USymbiote*> InfestingSymbiotes)
@@ -188,9 +216,12 @@ void ARegion::Infest(TArray<USymbiote*> InfestingSymbiotes)
 
 void ARegion::Absorb(USpeciesComponent* absorbing_species)
 {
-	//TODO: whatever this work is
+	// This region's Symbiotes are getting absorbed by the absorbing_species
+
+	// Get all the symbiotes in this region
 	TArray<USymbiote*> syms = GetAllSymbiotes();
 
+	// for each symbiote, set their controlling species to the new species
 	for (auto s : syms) {
 		s->SetControllingSpecies(absorbing_species);
 	}
@@ -212,12 +243,11 @@ void ARegion::BeginPlay()
 	for (int i = 0; i < HumanPopulation; i++) {
 		// Create a bunch of new Humans.
 		UHuman* human = NewObject<UHuman>();
+		//TODO: configure the initialization to match the properties of this region
+		//A struct of Initialization Properties?
 		human->InitializeHuman(GameState);
 		human->SetRegion(this);
 		//GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Orange, human->GetPersonName());
-
-		//TODO: make sure humans spawned have parameters that are more in line with their Region.
-		// Essentially, an init.
 
 		// Add the human to the Region.
 		Humans.Add(human);

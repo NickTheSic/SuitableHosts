@@ -38,7 +38,7 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
 		class URegionTypeComponent* RegionTypeComponent;
 
-	// the mesh associated with this region; should be determined at construction
+	// the mesh associated with this region; should be determined at startup
 	// and based on the RegionType and season.
 	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
 		class UStaticMeshComponent* RegionMesh;

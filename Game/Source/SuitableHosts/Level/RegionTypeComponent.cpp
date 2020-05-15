@@ -13,8 +13,7 @@ URegionTypeComponent::URegionTypeComponent()
 	// off to improve performance if you don't need them.
 	PrimaryComponentTick.bCanEverTick = true;
 
-	// TODO:
-	// Each region should have a mesh for each season that the RegionType can cycle through.
+	// TODO: Each region should have a mesh for each season that the RegionType can cycle through.
 
 }
 
@@ -30,13 +29,26 @@ UStaticMeshComponent* URegionTypeComponent::GetSeasonalMesh(ESeason season)
 
 			switch (season) {
 			case ESeason::Winter:
-				return WinterMesh;
+				if (WinterMesh != nullptr) {
+					return WinterMesh;
+				}
 			case ESeason::Summer:
-				return SummerMesh;
+				if (SummerMesh != nullptr) {
+					return SummerMesh;
+				}
 			case ESeason::Fall:
-				return FallMesh;
-			default: // we shouldn't get here, but just in case, it's always summer!
-				return SummerMesh;
+				if (FallMesh != nullptr) {
+					return FallMesh;
+				}
+			default:
+				// If no other mesh is assigned, double-check the summermesh, which should be defaulted
+				if (SummerMesh != nullptr) {
+					return SummerMesh;
+				}
+				else {
+					// and if all else fails, return a null pointer
+					return nullptr;
+				}
 			}
 		}
 	}

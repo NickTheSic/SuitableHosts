@@ -56,8 +56,8 @@ public:
         FString Description;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|UI Elements")
         UTexture* Icon;
-    //TODO: UProperty?
-    EMutationState State = EMutationState::Disabled;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Mutation Properties|Mutation State")
+        EMutationState State = EMutationState::Disabled;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|Costs", meta = (ClampMin = "0"))
         int32 EnableCost;
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Mutation Properties|Costs", meta = (ClampMin = "0"))

@@ -7,6 +7,43 @@
 #include "SpeciesComponent.generated.h"
 
 USTRUCT(BlueprintType)
+struct SUITABLEHOSTS_API FExaminationData {
+	GENERATED_BODY()
+
+	FExaminationData() {};
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Examination Data")
+		USpeciesComponent* SpeciesReference;
+
+	// Simple collection of bools.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Examination Data")
+		bool bIdentified;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Examination Data")
+		bool bCanObserveChanges; // Whether or not we can 'watch' the species live.
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Examination Data")
+		bool bHealthExamined;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Examination Data")
+		bool bGrowthRateExamined;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Examination Data")
+		bool bLifespanExamined;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Examination Data")
+		bool bCompatibilityMinimumExamined;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Examination Data")
+		bool bAggressionExamined;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Examination Data")
+		bool bToxicityExamined;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Examination Data")
+		bool bDormancyExamined;
+
+	// More complicated data points
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Examination Data") //TODO: Convert this to a TMap with the String as the Key and the weight as the Value!
+		TArray<FString> KnownMutations;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Examination Data")
+		TArray<ARegion*> KnownRegionsControlled;
+
+}; // end FExaminationData
+
+USTRUCT(BlueprintType)
 struct SUITABLEHOSTS_API FEnvironmentAffect {
 	GENERATED_BODY()
 
@@ -27,7 +64,12 @@ struct SUITABLEHOSTS_API FEnvironmentAffect {
 		float LowerLimit = 1.0f;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Environment Affect Properties")
 		float Sensitivity = 0.5f;
-};
+}; //  end FEnvironmentAffect
+
+
+///
+/// Class definition
+///
 
 UCLASS( Blueprintable, ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class SUITABLEHOSTS_API USpeciesComponent : public UActorComponent
@@ -48,6 +90,9 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Species Properties")
 		TArray<FEnvironmentAffect> EnvironmentAffects;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Species Properties|Known Opponent Data", meta = (Tooltop = "This contains all the information this species knows about other species."))
+		TArray<FExaminationData> ExaminationData;
 
 	UPROPERTY(EditAnywhere, Category = "Species Properites")
 		float Health = 1.0f;
@@ -97,6 +142,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Species Functions")
 		void SetBirthRate(float value);
 
+	// Examine might be more appropriately named BeExamined; the Species performing this method is actually the subject of examination.
+	// Which is weird, I guess, but not entirely outlandish.
+	FExaminationData Examine(USpeciesComponent* examining_species, FExaminationData* old_data);
 
 	void AddSymbioteToPopulation(USymbiote* symbiote) { SymbiotePopulation.Add(symbiote); }
 	void RemoveSymbioteFromPopulation(USymbiote* symbiote) { SymbiotePopulation.Remove(symbiote); }
@@ -105,9 +153,5 @@ protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 
-public:	
-	// Called every frame
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
-
-		
+public:
 };

@@ -14,13 +14,6 @@ UMutationManagerComponent::UMutationManagerComponent()
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
 	PrimaryComponentTick.bCanEverTick = false;
-
-	//TODO: Initialize our array of Mutations here, I guess?
-	//for (auto mutation_bp : MutationBlueprints) {
-	//	UMutationComponent* mutation = NewObject<UMutationComponent>(this, mutation_bp->StaticClass(), NAME_None, RF_NoFlags, mutation_bp);
-	//	mutation->RegisterComponent();
-	//	Mutations.Add(mutation);
-	//}
 }
 
 

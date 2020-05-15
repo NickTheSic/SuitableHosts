@@ -3,6 +3,11 @@
 
 #include "SpeciesComponent.h"
 
+#include "../Base/SHGameStateBase.h"
+#include "../Base/SHPlayerPawn.h"
+#include "../Mutations/MutationComponent.h"
+#include "../Mutations/MutationManagerComponent.h"
+
 #include "UObject/ConstructorHelpers.h"
 #include "GameFramework/Actor.h"
 
@@ -11,7 +16,7 @@ USpeciesComponent::USpeciesComponent()
 {
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
-	PrimaryComponentTick.bCanEverTick = true;
+	PrimaryComponentTick.bCanEverTick = false;
 
 	//// Get the MutationManagerComponent blueprint that we'll be using.
 	//static ConstructorHelpers::FClassFinder<UMutationManagerComponent> MutationBPClass(TEXT("/Game/Blueprints/Mutations/BP_MutationManagerComponent"));
@@ -87,19 +92,87 @@ void USpeciesComponent::SetBirthRate(float value)
 	BirthRate = value;
 }
 
+FExaminationData USpeciesComponent::Examine(USpeciesComponent* examining_species, FExaminationData* old_data)
+{
+	// our output
+	FExaminationData returned_data;
+
+	// get our gamestate
+	ASHGameStateBase* gs = GetWorld()->GetGameState<ASHGameStateBase>();
+
+
+	// If we have old data, dereference it and get us a copy
+	if (old_data != nullptr) {
+		returned_data = *old_data;
+	}
+	else {
+		// Otherwise, construct an empty data set.
+		returned_data = FExaminationData();
+	}
+
+	// These should always be true
+	returned_data.SpeciesReference = this;
+	returned_data.bIdentified = true;
+
+	// TODO: oops, need to pass region reference as a parameter to this function to finish this little bit!
+	//for (auto region : returned_data.KnownRegionsControlled) {
+	//	if (region == target_region) {
+	//		break;
+	//	}
+	//	returned_data.KnownRegionsControlled.Add(this);
+	//}
+
+
+	// the ratio of efficiency is used multiplied against the randomization.
+	float examination_efficiency = examining_species->GetEfficiency() / GetEfficiency();
+
+
+
+	//
+	// Go through each data point and conduct the examination
+	//
+
+	// Start with the bools
+	if(returned_data.bCanObserveChanges == false)
+		returned_data.bCanObserveChanges = (gs->Randomizer.FRandRange(0.0f, 1.0f) * examination_efficiency) > 0.8f; // this one is important, so it should be hard to achieve
+	if (returned_data.bHealthExamined == false)
+		returned_data.bHealthExamined = (gs->Randomizer.FRandRange(0.0f, 1.0f) * examination_efficiency) > 0.5f;
+	if (returned_data.bGrowthRateExamined == false)
+		returned_data.bGrowthRateExamined = (gs->Randomizer.FRandRange(0.0f, 1.0f) * examination_efficiency) > 0.5f;
+	if (returned_data.bLifespanExamined == false)
+		returned_data.bLifespanExamined = (gs->Randomizer.FRandRange(0.0f, 1.0f) * examination_efficiency) > 0.5f;
+	if (returned_data.bCompatibilityMinimumExamined == false)
+		returned_data.bCompatibilityMinimumExamined = (gs->Randomizer.FRandRange(0.0f, 1.0f) * examination_efficiency) > 0.5f;
+	if (returned_data.bAggressionExamined == false)
+		returned_data.bAggressionExamined = (gs->Randomizer.FRandRange(0.0f, 1.0f) * examination_efficiency) > 0.5f;
+	if (returned_data.bToxicityExamined == false)
+		returned_data.bToxicityExamined = (gs->Randomizer.FRandRange(0.0f, 1.0f) * examination_efficiency) > 0.5f;
+	if (returned_data.bDormancyExamined == false)
+		returned_data.bDormancyExamined = (gs->Randomizer.FRandRange(0.0f, 1.0f) * examination_efficiency) > 0.5f;
+
+	// process the mutations
+	TArray<FString> KnownMutations = returned_data.KnownMutations;
+
+	for (auto m : Cast<ASHPlayerPawn>(GetOwner())->MutationManagerComponent->Mutations) {
+		// check to see if we know the mutations already.
+		if (KnownMutations.Contains<FString>(m->MutationName) == false) {
+
+			// if not test them against efficiency.
+			if ( ( gs->Randomizer.FRandRange(0.0f, 1.0f) * examination_efficiency ) > 0.5f ) {
+				// if we win, then add the mutation to the list of known mutations.
+				KnownMutations.Add(m->MutationName);
+			}
+		}
+	}
+
+
+	// return the result
+	return returned_data;
+} // END Examine()
+
 // Called when the game starts
 void USpeciesComponent::BeginPlay()
 {
 	Super::BeginPlay();
 
 }
-
-
-// Called every frame
-void USpeciesComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
-{
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-
-	// ...
-}
-

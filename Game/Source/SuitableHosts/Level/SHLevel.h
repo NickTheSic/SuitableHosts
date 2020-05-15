@@ -27,24 +27,19 @@ public:
 
 	ASHGameStateBase* GameState;
 
-
-
-	//TODO: Time of Day?
-
-
-	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
+		UPROPERTY(VisibleAnywhere, Category = "Level Properties")
 		TArray<class ARegion*> Regions;
 	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
 		class UObjectPool* SymbiotePool;
 	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
 		UObjectPool* SymbioteDeathPool;
-	UPROPERTY(VisibleAnywhere, Category = "Level Properties")
-		unsigned int Day;
-	UPROPERTY(VisibleAnywhere, Category = "Level Properties|Environmental")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Level Properties")
+		int32 Day;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Level Properties|Environmental")
 		ESeason Season;
-	UPROPERTY(VisibleAnywhere, Category = "Level Properties|Environmental")
-		unsigned int Temperature;
-	UPROPERTY(VisibleAnywhere, Category = "Level Properties|Environmental")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Level Properties|Environmental")
+		float Temperature;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Level Properties|Environmental")
 		float SolarRadiation;
 	UPROPERTY(VisibleAnywhere, Category = "Level Properties|Environmental")
 		float BaseAirQuality;
@@ -62,6 +57,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Level Functions")
 		ESeason GetSeason();
 
+	void GoToNextSeason();
 
 protected:
 	// Called when the game starts or when spawned
@@ -76,5 +72,8 @@ public:
 
 private:
 	void FlushDeadSymbiotes();
+
+	float DayLength = 60.0f; // A day is 60 seconds of real time in length
+	int MonthLength = 30; // A month is 30 game days long.
 
 };

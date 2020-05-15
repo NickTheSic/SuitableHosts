@@ -14,7 +14,6 @@ void UGrowthRateMutationComponent::FinishEnable()
     ASHPlayerPawn* player = Cast<ASHPlayerPawn>(OwningComponent->GetOwner());
     USpeciesComponent* species = player->GetSpecies();
 
-	//TODO: Growth Rate!
     species->SetBirthRate(species->GetBirthRate() + GrowthRateChange);
 }
 
@@ -25,6 +24,5 @@ void UGrowthRateMutationComponent::FinishDisable()
     ASHPlayerPawn* player = Cast<ASHPlayerPawn>(OwningComponent->GetOwner());
     USpeciesComponent* species = player->GetSpecies();
 
-	//TODO: Growth Rate!
     species->SetBirthRate(species->GetBirthRate() - GrowthRateChange);
 }

@@ -69,6 +69,7 @@ protected:
     bool bPrioritizeInfestation = false;
     ARegion* Region;
 
+    //TODO: Make sure this is better in multiplayer.
     FHumanAssessmentData AssessmentData; // This is sufficient for single player, but not beyond that...
 
     // in "thousands"

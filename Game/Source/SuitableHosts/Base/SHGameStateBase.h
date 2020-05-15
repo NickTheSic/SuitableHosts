@@ -76,6 +76,5 @@ public:
     UFUNCTION(BlueprintCallable, Category = "Level Functions|Randomization")
         void SetRandomSeed(int32 value) { RandomSeed = value; }
 
-    //TODO: Pointer? So I can pass this around.
     FRandomStream Randomizer;
 };

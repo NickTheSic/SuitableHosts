@@ -12,9 +12,8 @@
 UENUM(BlueprintType)
 enum class ERegionType : uint8 {
 	Suburbs UMETA(DisplayName = "Suburbs"),
-	Farmland UMETA(DisplayName = "Farmland"),
 	Rural UMETA(DisplayName = "Rural"),
-	Business UMETA(DisplayName = "Business"),
+	Business UMETA(DisplayName = "City"),
 	Government UMETA(DisplayName = "Government"),
 };
 
@@ -35,25 +34,23 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties|Meshes")
 		class UStaticMeshComponent* WinterMesh;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties")
-		FString TypeName;
-	UPROPERTY(EditAnywhere, Category = "Region Type Properties")
 		ERegionType RegionType;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta =(ClampMin = "1", ClampMax = "99"))
-		int32 PopulationMinimum;
+		int32 PopulationMinimum = 1;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta = (ClampMin = "100", ClampMax = "500"))
-		int32 PopulationMaximum;
+		int32 PopulationMaximum = 500;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta = (ClampMin = "1", ClampMax = "1000"))
-		int32 AssessmentCost;
+		int32 AssessmentCost = 50;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta = (ClampMin = "1", ClampMax = "1000"))
-		int32 ExaminationCost;
-	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta=( ClampMin = "0.0", ClampMax = "1.0"))
-		float AirQualityOffset;
-	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta=( ClampMin = "0.0", ClampMax = "1.0"))
-		float WaterQualityOffset;
-	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta = (ClampMin = "0.0", ClampMax = "1.0"))
-		float AirArgonOffset;
+		int32 ExaminationCost = 100;
+	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta=( ClampMin = "-1.0", ClampMax = "1.0"))
+		float AirQualityOffset = 0.0f;
+	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta=( ClampMin = "-1.0", ClampMax = "1.0"))
+		float WaterQualityOffset = 0.0f;
+	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta = (ClampMin = "-1.0", ClampMax = "1.0"))
+		float AirArgonOffset = 0.0f;
 	UPROPERTY(EditAnywhere, Category = "Region Type Properties", meta = (ClampMin = "-3.0", ClampMax = "3.0"))
-		float TemperatureOffset;
+		float TemperatureOffset = 0.0f;
 
 
 	UStaticMeshComponent* GetSeasonalMesh(ESeason season);

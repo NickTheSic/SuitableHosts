@@ -35,6 +35,24 @@ ESeason ASHLevel::GetSeason()
 	return Season;
 }
 
+void ASHLevel::GoToNextSeason()
+{
+	//TODO: for each season, be sure to update the region's mesh accordingly
+	switch (Season) {
+	case ESeason::Summer:
+		Season = ESeason::Fall;
+		break;
+	case ESeason::Fall:
+		Season = ESeason::Winter;
+		break;
+	case ESeason::Winter:
+		Season = ESeason::Summer;
+		break;
+	default:
+		Season = ESeason::Summer;
+	}
+}
+
 // Called when the game starts or when spawned
 void ASHLevel::BeginPlay()
 {
@@ -193,7 +211,7 @@ void ASHLevel::Tick(float DeltaTime)
 
 void ASHLevel::Step(float StepTime)
 {
-	//TODO: Set up a command queue to process commands.
+	//TODO: Set up a command queue to process commands? This might not be necessary. Depends on how smooth certain operations are.
 
 	for (auto region : Regions) {
 		region->Step(StepTime);

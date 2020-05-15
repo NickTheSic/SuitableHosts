@@ -206,6 +206,7 @@ float UHuman::Assess(USpeciesComponent* assessing_species)
     return assessment_percentage;
 } // END Assess()
 
+
 void UHuman::Infest(USymbiote* symbiote)
 {
     // check to see if the human is already infested

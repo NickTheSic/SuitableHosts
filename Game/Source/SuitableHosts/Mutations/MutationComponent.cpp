@@ -33,7 +33,6 @@ void UMutationComponent::StartEnable()
 
 void UMutationComponent::StartDisable()
 {
-    //TODO: affiliate with a command.
     State = EMutationState::Disabling;
     OwningComponent->bCanMutate = false;
     DisableTimeCurrent = 0;
