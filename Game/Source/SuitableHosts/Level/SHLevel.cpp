@@ -288,7 +288,8 @@ void ASHLevel::SetupRegions()
 			int nYMod = LevelSizeY * RegionPlacedSize;
 			int nyPos = (yp * RegionPlacedSize) + (CoreY * RegionPlacedSize);
 			int nxPos = (xp * RegionPlacedSize) + (CoreX * RegionPlacedSize);
-			FVector newLocation(nxPos%nXMod, nxPos%nXMod, 0);
+
+			FVector newLocation(nxPos%nXMod, nyPos%nYMod, 0);
 
 			if (Regions[yp*LevelSizeX + xp] == nullptr)
 				continue;
