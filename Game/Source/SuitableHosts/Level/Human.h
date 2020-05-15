@@ -58,7 +58,7 @@ protected:
     // But for some reason that I can't conceive of yet, we may want subclasses of AHuman, so protected is a good choice.
 
 	FString PersonName; // Arguably, this could be of type FName, just to make it a little faster, yeah?
-    class UTexture* Portrait;
+    class UTexture2D* Portrait;
     TArray<class USymbiote*> Symbiotes;
     EJob Job;
     float Health;
@@ -80,7 +80,7 @@ public:
     UFUNCTION(BlueprintCallable)
         FString GetPersonName() { return PersonName; }
     UFUNCTION(BlueprintCallable)
-        UTexture* GetPortrait() { return Portrait; }
+		UTexture2D* GetPortrait() { return Portrait; }
     UFUNCTION(BlueprintCallable)
         TArray<USymbiote*> GetSymbiotes() { return Symbiotes; }
     UFUNCTION(BlueprintCallable)
@@ -114,6 +114,7 @@ public:
 
 private:
     bool bIsDead;
+	UTexture2D* GetSpritePortrait(ASHGameStateBase* GameState);
     FString GenerateName();
     TArray<USymbiote*> SpawnedSymbiotes;
     TArray<USymbiote*> DeadSymbiotes;

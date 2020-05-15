@@ -10,6 +10,9 @@
 #include "../Species/Symbiote.h"
 #include "../Base/SHGameStateBase.h"
 #include "Engine/Engine.h"
+#include "UObject/ConstructorHelpers.h"
+#include "StaticNamesList.h"
+#include "Engine/Texture2D.h"
 
 UHuman::UHuman()
 {
@@ -22,7 +25,9 @@ UHuman::~UHuman()
 void UHuman::InitializeHuman(ASHGameStateBase* GameState)
 {
     PersonName = GenerateName();
-    Portrait = nullptr;
+
+	Portrait = GetSpritePortrait(GameState);
+
     Job = EJob::Misc;
     Health = GameState->Randomizer.FRandRange(0.6f, 1.0f);
     Suspicion = GameState->Randomizer.FRandRange(0.0f, 0.8f);
@@ -244,6 +249,22 @@ void UHuman::Infest(USymbiote* symbiote)
     }
 
     return;
+}
+
+UTexture2D * UHuman::GetSpritePortrait(ASHGameStateBase* GameState)
+{
+	FString filename = "Texture2D'/Game/HUD_Elements/HumanProfiles/PNGs/";
+	const char* randomFile = ART_NAMES[(int)GameState->Randomizer.FRandRange(0, ARTSIZE)];
+	unsigned int Number = (int)GameState->Randomizer.FRandRange(1, 3.9f);
+	filename.Append(randomFile);
+	filename.Append(FString::FromInt(Number));
+	filename.Append(".");
+	filename.Append(randomFile); //Needed since this makes the full filename
+	filename.Append(FString::FromInt(Number));
+	filename.Append("'");
+	UTexture2D* sprite = Cast< UTexture2D>(StaticLoadObject(UTexture2D::StaticClass(), NULL, *filename));
+
+	return sprite;
 }
 
 FString UHuman::GenerateName()

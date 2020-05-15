@@ -6,20 +6,36 @@
 #include "Components/Button.h"
 #include "Components/TextBlock.h"
 #include "Components/Image.h"
+#include "Styling/SlateBrush.h"
 
 
 void UHumanView::Show(UHuman* human)
 {
-	if (Name)
-		Name->SetText(FText::FromString(human->GetPersonName()));
+	FHumanAssessmentData nHAD = human->GetAssessmentData();
 
-	if (Job)
+	if (nHAD.bIsAssessed)
+	{
+		Name->SetText(FText::FromString(human->GetPersonName()));
+	}
+	else
+	{
+		Name->SetText(FText::FromString("Unknown"));
+	}
+
+	if (nHAD.bJobAssessed)
+	{
 		Job->SetText(FText::FromString(human->GetJobString()));
+	}
+	else 
+	{
+		Job->SetText(FText::FromString("Unknown"));
+	}
 
 	if (Image)
-		//TODO Set Image
-
-		//Set other information here
+	{
+		if (UTexture2D* port = human->GetPortrait())
+			Image->SetBrushFromTexture(port);
+	}
 
 	AddToViewport();
 }

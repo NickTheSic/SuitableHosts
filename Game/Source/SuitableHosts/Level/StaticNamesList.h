@@ -2,6 +2,24 @@
 
 #include "CoreMinimal.h"
 
+static const int ARTSIZE = 12;
+static const char* ART_NAMES[ARTSIZE] = {
+	"Human_Woman_Old0",
+	"Human_Male0",
+	"Human_Male_Bald0",
+	"Human_Woman0",
+	"Human_Trans0",
+
+	"Human_Male_Greaser0",
+	"Human_Male_Homeless0",
+	"Human_Male_Nerd0",
+	"Human_Male_Old0",
+	"Human_Male_Urban",
+
+	"Human_Male_Rural0",
+	"Human_Woman_Urban0",
+};
+
 static const int FIRSTSIZE = 5494;
 static const char* FIRST_NAMES[FIRSTSIZE] = {
 "Mary", 
