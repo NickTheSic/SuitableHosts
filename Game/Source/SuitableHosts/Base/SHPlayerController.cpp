@@ -38,6 +38,7 @@ void ASHPlayerController::MouseClick()
     //Do stuff you need with the result
 	if (result.GetActor() != nullptr)
 	{
+		// TODO: Remove this line from release build. If memory serves, this is crashy.
 		GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Blue, "You clicked - " + result.Actor->GetActorLabel());
 
 		if (ARegion* reg = Cast<ARegion>(result.GetActor()))

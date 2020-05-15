@@ -15,6 +15,7 @@
 
 #include "../Base/SuitableHostsGameModeBase.h"
 #include "../Base/SHGameStateBase.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/World.h" 
 #include "Engine/Engine.h"
 
@@ -87,9 +88,37 @@ void ASHLevel::BeginPlay()
 
 		if (region == nullptr) continue;
 
-		region->DetermineRegionType();
-		region->SetOwner(this);
+		// set the owning level right away
 		region->OwningLevel = this;
+		region->SetOwner(this);
+
+		// determine the region randomly
+		int rt_int = GameState->Randomizer.RandRange(0, 3);
+		ERegionType rt_e = ERegionType::Suburbs;
+		switch (rt_int) {
+		case 0:
+			rt_e = ERegionType::City;
+			break;
+		case 1:
+			rt_e = ERegionType::Government;
+			break;
+		case 2:
+			rt_e = ERegionType::Rural;
+			break;
+		case 3:
+			rt_e = ERegionType::Suburbs;
+			break;
+		default:
+			rt_e = ERegionType::Suburbs;
+			break;
+		}
+		region->DetermineRegionType(rt_e);
+
+		UStaticMeshComponent* meshcomp = region->RegionTypeComponent->GetSeasonalMesh(Season);
+
+		UStaticMesh* mesh = meshcomp->GetStaticMesh();
+
+		region->RegionMesh->SetStaticMesh(mesh);
 
 		//Sorting in this loop-Might as well
 		for (unsigned int s = 0; s < i; s++)

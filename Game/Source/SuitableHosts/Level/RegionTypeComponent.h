@@ -15,7 +15,7 @@ UENUM(BlueprintType)
 enum class ERegionType : uint8 {
 	Suburbs UMETA(DisplayName = "Suburbs"),
 	Rural UMETA(DisplayName = "Rural"),
-	Business UMETA(DisplayName = "City"),
+	City UMETA(DisplayName = "City"),
 	Government UMETA(DisplayName = "Government"),
 };
 

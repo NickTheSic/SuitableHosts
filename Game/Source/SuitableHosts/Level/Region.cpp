@@ -11,10 +11,37 @@
 #include "../Species/Symbiote.h"
 
 #include "Components/StaticMeshComponent.h"
+#include "UObject/ConstructorHelpers.h"
 
 // Sets default values
 ARegion::ARegion()
 {
+	// Get all of our blueprinted types
+	static ConstructorHelpers::FClassFinder<URegionTypeComponent> CityRegionBPClass(TEXT("/Game/Blueprints/RegionTypes/BP_CityRegionTypeComponent"));
+	static ConstructorHelpers::FClassFinder<URegionTypeComponent> GovernmentRegionBPClass(TEXT("/Game/Blueprints/RegionTypes/BP_GovernmentRegionTypeComponent"));
+	static ConstructorHelpers::FClassFinder<URegionTypeComponent> RuralRegionBPClass(TEXT("/Game/Blueprints/RegionTypes/BP_RuralRegionTypeComponent"));
+	static ConstructorHelpers::FClassFinder<URegionTypeComponent> SuburbsRegionBPClass(TEXT("/Game/Blueprints/RegionTypes/BP_SuburbsRegionTypeComponent"));
+
+	// For each region type BP we find, add it to the list of possibilities
+	if (CityRegionBPClass.Succeeded() == true) {
+		RegionTypes.Add(CityRegionBPClass.Class);
+		CityType = CityRegionBPClass.Class;
+	}
+	if (GovernmentRegionBPClass.Succeeded() == true) {
+		RegionTypes.Add(GovernmentRegionBPClass.Class);
+		GovernmentType = GovernmentRegionBPClass.Class;
+	}
+	if (RuralRegionBPClass.Succeeded() == true) {
+		RegionTypes.Add(RuralRegionBPClass.Class);
+		RuralType = RuralRegionBPClass.Class;
+	}
+	if (SuburbsRegionBPClass.Succeeded() == true) {
+		RegionTypes.Add(SuburbsRegionBPClass.Class);
+		SuburbsType = SuburbsRegionBPClass.Class;
+	}
+
+
+
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
@@ -25,7 +52,8 @@ ARegion::ARegion()
 	RegionTypeComponent->PopulationMinimum = 10;
 	RegionTypeComponent->PopulationMaximum = 1000;
 
-	RegionMesh = CreateDefaultSubobject<UStaticMeshComponent>("Mesh");
+	RegionMesh = CreateDefaultSubobject<UStaticMeshComponent>("Mesh Component");
+	RootComponent = RegionMesh;
 
 }
 
@@ -128,6 +156,7 @@ TArray<USymbiote*> ARegion::GetAllSymbiotes()
 
 uint8 ARegion::GetRegionType()
 {
+	//TODO: Probably hafta change this
 	//Let's hope that this converts it to a uint8 val we can use
 	//if (RegionTypeComponent)
 		//return (uint8)(RegionTypeComponent->RegionType);
@@ -235,9 +264,10 @@ void ARegion::BeginPlay()
 	// Create an array for dead humans
 	DeadHumans = TArray<UHuman*>();
 
+	// Get the game state
 	ASHGameStateBase* GameState = GetWorld()->GetGameState<ASHGameStateBase>();
 	
-	// int HumanPopulation = FMath::RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
+	// Determine the size of the human population
 	int HumanPopulation = GameState->Randomizer.RandRange(RegionTypeComponent->PopulationMinimum, RegionTypeComponent->PopulationMaximum);
 
 	for (int i = 0; i < HumanPopulation; i++) {
@@ -271,10 +301,45 @@ void ARegion::Step(float StepTime)
 	FlushDeadHumans();
 }
 
-void ARegion::DetermineRegionType()
+void ARegion::DetermineRegionType(ERegionType type)
 {
+	// decide on which region type component to attach based on our region type enum
+	switch (type) {
+	case ERegionType::City:
+		if (CityType != nullptr) {
+			RegionTypeComponent = NewObject<URegionTypeComponent>(this, CityType, "Region Type Component");
+			RegionTypeComponent->RegisterComponent();
+		}
+		break;
+	case ERegionType::Government:
+		if (GovernmentType != nullptr) {
+			RegionTypeComponent = NewObject<URegionTypeComponent>(this, GovernmentType, "Region Type Component");
+			RegionTypeComponent->RegisterComponent();
+		}
+		break;
+	case ERegionType::Rural:
+		if (RuralType != nullptr) {
+			RegionTypeComponent = NewObject<URegionTypeComponent>(this, RuralType, "Region Type Component");
+			RegionTypeComponent->RegisterComponent();
+		}
+		break;
+	case ERegionType::Suburbs:
+		if (SuburbsType != nullptr) {
+			RegionTypeComponent = NewObject<URegionTypeComponent>(this, SuburbsType, "Region Type Component");
+			RegionTypeComponent->RegisterComponent();
+		}
+		break;
+	default:
+		if (SuburbsType != nullptr) {
+			RegionTypeComponent = NewObject<URegionTypeComponent>(this, SuburbsType, "Region Type Component");
+			RegionTypeComponent->RegisterComponent();
+		}
+		break;
+	}
+
+
 	//Giving it a default
-	RegionTypeComponent->RegionType = ERegionType::Suburbs;
+	// RegionTypeComponent->RegionType = ERegionType::Suburbs;
 }
 
 void ARegion::FlushDeadHumans()

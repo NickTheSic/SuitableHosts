@@ -36,7 +36,7 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Level Properties")
 		int32 Day;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Level Properties|Environmental")
-		ESeason Season;
+		ESeason Season = ESeason::Summer;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Level Properties|Environmental")
 		float Temperature;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Level Properties|Environmental")

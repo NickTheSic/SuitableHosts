@@ -22,13 +22,13 @@ URegionTypeComponent::URegionTypeComponent()
 	WinterMesh = CreateDefaultSubobject<UStaticMeshComponent>("Winter Mesh");
 }
 
-
+//TODO: Strip the season from this. Code internally figures out what season we're in!
 UStaticMeshComponent* URegionTypeComponent::GetSeasonalMesh(ESeason season)
 {
 	// Figure out what season it is and return the appropriate mesh.
 	ARegion* region = Cast<ARegion>(GetOwner());
 	if (region != nullptr) {
-		ASHLevel* level = Cast<ASHLevel>(region->GetOwner());
+		ASHLevel* level = Cast<ASHLevel>(region->OwningLevel);
 		if (level != nullptr) {
 			ESeason season = level->GetSeason();
 

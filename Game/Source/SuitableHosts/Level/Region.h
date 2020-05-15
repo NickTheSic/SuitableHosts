@@ -4,6 +4,9 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+
+#include "RegionTypeComponent.h"
+
 #include "Region.generated.h"
 
 class USymbiote;
@@ -100,10 +103,15 @@ public:
 
 	void Step(float StepTime);
 
-	void DetermineRegionType();
+	void DetermineRegionType(ERegionType type);
 
 private:
 	void FlushDeadHumans();
 	TArray<UHuman*> DeadHumans;
+	TArray<TSubclassOf<URegionTypeComponent>> RegionTypes;
+	TSubclassOf<URegionTypeComponent> CityType;
+	TSubclassOf<URegionTypeComponent> GovernmentType;
+	TSubclassOf<URegionTypeComponent> RuralType;
+	TSubclassOf<URegionTypeComponent> SuburbsType;
 
 };
