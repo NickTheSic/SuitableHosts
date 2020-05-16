@@ -32,6 +32,8 @@ ASHGameStateBase* ASHPlayerController::GetSHGameState()
 
 void ASHPlayerController::MouseClick()
 {
+	if (RegionWidget == nullptr) return;
+
 	if (RegionWidget->IsInViewport()) 
 		return;
 

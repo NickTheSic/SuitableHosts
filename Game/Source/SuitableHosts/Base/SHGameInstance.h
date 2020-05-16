@@ -14,8 +14,12 @@ class SUITABLEHOSTS_API USHGameInstance : public UGameInstance
 {
 	GENERATED_BODY()
 public:
-    int32 RandomSeed = 0;
-    int32 OpponentCount = 1;
-    int32 LevelWidth = 2;
-    int32 LevelHeight = 2;
+    UPROPERTY(BlueprintReadWrite, Category = "Gameplay Settings")
+        int32 RandomSeed = 0;
+    UPROPERTY(BlueprintReadWrite, Category = "Gameplay Settings")
+        int32 OpponentCount = 1;
+    UPROPERTY(BlueprintReadWrite, Category = "Gameplay Settings")
+        int32 LevelWidth = 2;
+    UPROPERTY(BlueprintReadWrite, Category = "Gameplay Settings")
+        int32 LevelHeight = 2;
 };
