@@ -35,14 +35,28 @@ void ASHPlayerController::MouseClick()
 	if (RegionWidget->IsInViewport()) 
 		return;
 
-    FHitResult result;
-    GetHitResultUnderCursor(ECollisionChannel::ECC_Visibility, false, result);
+	if (SelectingAltFlag == false)
+		RegularClick();
+	else
+		AltMouseClick();
+  
+}
 
-    //Do stuff you need with the result
+void ASHPlayerController::RegularClick()
+{
+	if (RegionWidget->IsInViewport())
+		return;
+
+	FHitResult result;
+	GetHitResultUnderCursor(ECollisionChannel::ECC_Visibility, false, result);
+
+	//Do stuff you need with the result
 	if (result.GetActor() != nullptr)
 	{
 		// TODO: Remove this line from release build. If memory serves, this is crashy.
-		GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Blue, "You clicked - " + result.Actor->GetActorLabel());
+#if WITH_EDITOR
+		GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Blue, "You Regular clicked - " + result.Actor->GetActorLabel());
+#endif
 
 		if (ARegion* reg = Cast<ARegion>(result.GetActor()))
 		{
@@ -56,7 +70,6 @@ void ASHPlayerController::MouseClick()
 			if (RegionWidget)
 			{
 				RegionWidget->Hide();
-
 				RegionWidget->ShowRegionInfo(reg);
 			}
 		}
@@ -65,25 +78,26 @@ void ASHPlayerController::MouseClick()
 
 void ASHPlayerController::AltMouseClick()
 {
+	if (RegionWidget->IsInViewport())
+		return;
+#if WITH_EDITOR
+	GEngine->AddOnScreenDebugMessage(1, 2, FColor::Green, "Alt Clicked");
+#endif
 	FHitResult result;
 	GetHitResultUnderCursor(ECollisionChannel::ECC_Visibility, false, result);
 
 	//Do stuff you need with the result
 	if (result.GetActor() != nullptr)
 	{
-
-		if (ASHPlayerPawn* pawn = Cast<ASHPlayerPawn>(GetPawn()))
-		{
-			pawn->SetCameraViewTarget(result.GetActor());
-		}
-
 		if (ARegion* reg = Cast<ARegion>(result.GetActor()))
 		{
 			//Make sure the old one is closed before opening a new one
 			if (RegionWidget)
 			{
-
 				RegionWidget->SetTargetRegion(reg);
+				RegionWidget->AddToViewport();
+				RegionWidget->CallLastClickedFunction();
+				RegionWidget->SetTargetRegion(nullptr);
 			}
 		}
 	}
@@ -104,7 +118,7 @@ void ASHPlayerController::SetupInputComponent()
 	Super::SetupInputComponent();
 
 	InputComponent->BindAction("MouseClick", IE_Pressed, this, &ASHPlayerController::MouseClick);
-	InputComponent->BindAction("AltMouseClick", IE_Pressed, this, &ASHPlayerController::AltMouseClick);
+	//InputComponent->BindAction("AltMouseClick", IE_Pressed, this, &ASHPlayerController::AltMouseClick);
 	//InputComponent->BindAction("Mutate", IE_Pressed, this, &ASHPlayerController::DummyMutation);
 }
 

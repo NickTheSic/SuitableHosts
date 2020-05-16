@@ -21,6 +21,7 @@ public:
     ASHPlayerController();
 
     void MouseClick();
+	void RegularClick();
 	void AltMouseClick();
 
 
@@ -36,10 +37,14 @@ public:
 
     ASHGameStateBase* GetSHGameState();
 
+	void SetSelectingAltTarget(bool alt) { SelectingAltFlag = alt; }
 
 protected:
 	void SetupInputComponent() override;
 	virtual void BeginPlay() override;
 
+	bool SelectingAltFlag = false;
+
 private:
+
 };

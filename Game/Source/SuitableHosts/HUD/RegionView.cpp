@@ -9,6 +9,7 @@
 #include "../Base/SHPlayerController.h"
 #include "../Base/SHPlayerPawn.h"
 #include "Kismet/GameplayStatics.h"
+#include "Engine/Engine.h"
 
 void URegionView::ShowRegionInfo(ARegion * region)
 {
@@ -42,6 +43,7 @@ void URegionView::ShowPopulation()
 
 void URegionView::Assess()
 {
+	lastClickedFunction = 3;
 	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(),0) ))
 	{
 		if (CurrentRegion)
@@ -51,24 +53,43 @@ void URegionView::Assess()
 
 void URegionView::Infest()
 {
+	lastClickedFunction = 2;
 	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(),0)))
 	{
-		if (CurrentRegion && TargetRegion)
-			shpc->GetPawn<ASHPlayerPawn>()->Infest(CurrentRegion, TargetRegion);
+		if (SelectTargetRegion(shpc))
+		{
+			if (CurrentRegion && TargetRegion)
+			{
+				//shpc->GetPawn<ASHPlayerPawn>()->Infest(CurrentRegion, TargetRegion);
+				GEngine->AddOnScreenDebugMessage(1, 2, FColor::Green, "NOT Infesting, commented out line");
+			}
+			shpc->SetSelectingAltTarget(false);
+			lastClickedFunction = 0;
+		}
 	}
 }
 
 void URegionView::Absorb()
 {
+	lastClickedFunction = 1;
 	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(),0)))
 	{
-		if (CurrentRegion && TargetRegion)
-			shpc->GetPawn<ASHPlayerPawn>()->Absorb(CurrentRegion, TargetRegion);
+		if (SelectTargetRegion(shpc))
+		{
+			if (CurrentRegion && TargetRegion)
+			{
+				shpc->GetPawn<ASHPlayerPawn>()->Absorb(CurrentRegion, TargetRegion);
+				GEngine->AddOnScreenDebugMessage(1, 2, FColor::Green, "Absorbing");
+			}
+			shpc->SetSelectingAltTarget(false);
+			lastClickedFunction = 0;
+		}
 	}
 }
 
 void URegionView::Examine()
 {
+	lastClickedFunction = 4;
 	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(), 0)))
 	{
 		if (CurrentRegion)
@@ -76,9 +97,16 @@ void URegionView::Examine()
 	}
 }
 
-void URegionView::SelectTargetRegion()
+bool URegionView::SelectTargetRegion(ASHPlayerController* shpc)
 {
 	//Some how get a mouse click from the player controller
+	if (TargetRegion == nullptr)
+	{
+		shpc->SetSelectingAltTarget(true);
+		RemoveFromViewport();
+		return false;
+	}
+	return true;
 }
 
 void URegionView::Hide()
@@ -87,6 +115,12 @@ void URegionView::Hide()
 		PopulationViewWidget->DeactivateRegion();
 
 	CurrentRegion = nullptr;
+
+	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(), 0)))
+	{
+		//We want to stop selecting an alt target when we aren't in the menu
+		shpc->SetSelectingAltTarget(false);
+	}
 
 	if (IsInViewport())
 		RemoveFromViewport();
@@ -121,5 +155,12 @@ void URegionView::NativeOnInitialized()
 		PopulationViewWidget->RemoveFromParent();
 		PopulationViewWidget->RemoveFromViewport();
 	}
+}
 
+void URegionView::CallLastClickedFunction()
+{
+	if (lastClickedFunction == 0) return;
+	else if (lastClickedFunction == 1) Absorb();
+	else if (lastClickedFunction == 2) Infest();
+	else return;
 }
