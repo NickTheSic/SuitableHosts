@@ -19,38 +19,49 @@ void UHumanDataWidget::Activate(UHuman* newHuman)
 
 	if (nHAD.bIsAssessed)
 	{
-		Name->SetText(FText::FromString(newHuman->GetPersonName()));
-		Health->SetPercent(newHuman->GetHealth());
+		if (Name != nullptr)
+			Name->SetText(FText::FromString(newHuman->GetPersonName()));
+		if (Health != nullptr)
+			Health->SetPercent(newHuman->GetHealth());
 	}
 	else
 	{
-		Name->SetText(FText::FromString("Unknown"));
-		Health->SetPercent(0.0f);
+		if (Name != nullptr)
+			Name->SetText(FText::FromString("Unknown"));
+		if (Health != nullptr)
+			Health->SetPercent(0.0f);
 	}
 
 	if (nHAD.bJobAssessed)
 	{
-		Job->SetText(FText::FromString(newHuman->GetJobString()));
+		if (Job)
+			Job->SetText(FText::FromString(newHuman->GetJobString()));
 	}
-	else { 
+	else 
+	{ 
+		if (Job)
 		Job->SetText(FText::FromString("Unknown")); 
 	}
 
 	if (nHAD.bSuspicionAssessed)
 	{
+		if (Suspicion != nullptr)
 		Suspicion->SetPercent(newHuman->GetSuspicion());
 	}
 	else
 	{
+		if (Suspicion != nullptr)
 		Suspicion->SetPercent(0.0f);
 	}
 
 	if (nHAD.bSusceptibilityAssessed)
 	{
+		if (Susceptibility != nullptr)
 		Susceptibility->SetPercent(newHuman->GetSusceptibility());
 	}
 	else
 	{
+		if (Susceptibility != nullptr)
 		Susceptibility->SetPercent(0.0f);
 	}
 }
@@ -68,14 +79,12 @@ void UHumanDataWidget::DisplayHuman()
 	}
 }
 
-bool UHumanDataWidget::Initialize()
+void UHumanDataWidget::NativeOnInitialized()
 {
-	Super::Initialize();
+	Super::NativeOnInitialized();
 
 	if (btn_DisplayHuman)
 	{
 		btn_DisplayHuman->OnClicked.AddDynamic(this, &UHumanDataWidget::DisplayHuman);
 	}
-
-	return true;
 }

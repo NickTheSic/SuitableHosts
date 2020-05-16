@@ -44,7 +44,7 @@ public:
 		class UProgressBar* Susceptibility = nullptr;
 
 protected:
-	virtual bool Initialize() override;
+	void NativeOnInitialized() override;
 
 	UHuman* CurrentHuman = nullptr;
 };

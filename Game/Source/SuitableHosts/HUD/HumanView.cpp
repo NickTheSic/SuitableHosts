@@ -11,24 +11,30 @@
 
 void UHumanView::Show(UHuman* human)
 {
+	if (human == nullptr) return;
+
 	FHumanAssessmentData nHAD = human->GetAssessmentData();
 
 	if (nHAD.bIsAssessed)
 	{
-		Name->SetText(FText::FromString(human->GetPersonName()));
+		if (Name != nullptr)
+			Name->SetText(FText::FromString(human->GetPersonName()));
 	}
 	else
 	{
-		Name->SetText(FText::FromString("Unknown"));
+		if (Name != nullptr)
+			Name->SetText(FText::FromString("Unknown"));
 	}
 
 	if (nHAD.bJobAssessed)
 	{
-		Job->SetText(FText::FromString(human->GetJobString()));
+		if (Job != nullptr)
+			Job->SetText(FText::FromString(human->GetJobString()));
 	}
 	else 
 	{
-		Job->SetText(FText::FromString("Unknown"));
+		if (Job != nullptr)
+			Job->SetText(FText::FromString("Unknown"));
 	}
 
 	if (Image)

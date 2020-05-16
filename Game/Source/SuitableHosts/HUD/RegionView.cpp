@@ -122,6 +122,8 @@ void URegionView::Hide()
 		shpc->SetSelectingAltTarget(false);
 	}
 
+	lastClickedFunction = 0;
+
 	if (IsInViewport())
 		RemoveFromViewport();
 }

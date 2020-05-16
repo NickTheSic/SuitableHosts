@@ -71,8 +71,8 @@ void URTSCameraComp::Reset()
 {
 	LookOffset = FVector(0, 0, 0);
 	CurrentAngle = 0.0f;
-	DistanceFromTarget = 720.0f; //Should make a const
-	HeightFromTarget = 300.0f; //Should make Const
+	DistanceFromTarget = 2880.0f; //Should make a const
+	HeightFromTarget = 1200.0f; //Should make Const
 
 	bNeedsChange = true;
 }
