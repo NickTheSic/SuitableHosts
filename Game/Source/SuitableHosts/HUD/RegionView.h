@@ -46,12 +46,19 @@ protected:
 	UPROPERTY(meta = (BindWidget))
 		class UButton* AbsorbBtn = nullptr;
 
+	UPROPERTY(meta = (BindWidget))
+		class UButton* ExamineBtn = nullptr;
+
 	UFUNCTION()
 		void Assess();
 	UFUNCTION()
 		void Infest();
 	UFUNCTION()
 		void Absorb();
+	UFUNCTION()
+		void Examine();
+
+	void SelectTargetRegion();
 
 	UPROPERTY(meta = (BindWidget))
 		class UTextBlock* PopulationValue = nullptr;

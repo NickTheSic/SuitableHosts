@@ -44,7 +44,8 @@ void URegionView::Assess()
 {
 	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(),0) ))
 	{
-		shpc->GetPawn<ASHPlayerPawn>()->Assess(CurrentRegion);
+		if (CurrentRegion)
+			shpc->GetPawn<ASHPlayerPawn>()->Assess(CurrentRegion);
 	}
 }
 
@@ -52,7 +53,8 @@ void URegionView::Infest()
 {
 	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(),0)))
 	{
-		shpc->GetPawn<ASHPlayerPawn>()->Infest(CurrentRegion, TargetRegion);
+		if (CurrentRegion && TargetRegion)
+			shpc->GetPawn<ASHPlayerPawn>()->Infest(CurrentRegion, TargetRegion);
 	}
 }
 
@@ -60,8 +62,23 @@ void URegionView::Absorb()
 {
 	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(),0)))
 	{
-		shpc->GetPawn<ASHPlayerPawn>()->Absorb(CurrentRegion, TargetRegion);
+		if (CurrentRegion && TargetRegion)
+			shpc->GetPawn<ASHPlayerPawn>()->Absorb(CurrentRegion, TargetRegion);
 	}
+}
+
+void URegionView::Examine()
+{
+	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(), 0)))
+	{
+		if (CurrentRegion)
+			shpc->GetPawn<ASHPlayerPawn>()->Examine( CurrentRegion );
+	}
+}
+
+void URegionView::SelectTargetRegion()
+{
+	//Some how get a mouse click from the player controller
 }
 
 void URegionView::Hide()
@@ -95,6 +112,9 @@ void URegionView::NativeOnInitialized()
 
 	if (AbsorbBtn)	
 		AbsorbBtn->OnClicked.AddDynamic(this, &URegionView::Absorb);
+
+	if (ExamineBtn)
+		ExamineBtn->OnClicked.AddDynamic(this, &URegionView::Examine);
 
 	if (PopulationViewWidget)
 	{
