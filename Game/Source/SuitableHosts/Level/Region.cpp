@@ -226,9 +226,10 @@ void ARegion::Infest(TArray<USymbiote*> InfestingSymbiotes)
 	// get the array of all humans in the region
 	TArray<UHuman*> humans = GetHumans();
 
+	//TODO: Fix this big dumb logic which is definitely bad.
 	while (InfestingSymbiotes.Num() != 0) {
 
-		// iterate through the collectin of humans
+		// iterate through the collection of humans
 		for (auto human : humans) {
 
 			// doublecheck that we actually have any symbiotes left
