@@ -8,38 +8,49 @@
 
 class UButton;
 class UHorizontalBox;
+class UImage;
 class UTextBlock;
 class UVerticalBox;
+
 class UMutationComponent;
 
 /**
  * 
  */
-UCLASS()
+UCLASS(Blueprintable, BlueprintType)
 class SUITABLEHOSTS_API UMutationInfoWidget : public UUserWidget
 {
 	GENERATED_BODY()
 public:
 
+    UMutationInfoWidget(const FObjectInitializer& ObjectInitializer);
+
+    virtual void NativeConstruct() override;
+
+    virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
+
+    UFUNCTION(BlueprintCallable)
+        void ChangeDisplayedMutation(UMutationComponent* mutation);
+
+    void NativeOnInitialized();
+
+    UFUNCTION()
+    void Mutate();
 
 
-    // Tabbed to indicate the heierarchy
-    UVerticalBox* TopBox;
-        UHorizontalBox* OverviewBox;
-            UTexture* MutationIcon;
-            UTextBlock* MutationName;
-        UHorizontalBox* DetailsBox;
-            UVerticalBox* DescriptionBox;
-                UTextBlock* DescriptionHeaderText;
-                UTextBlock* DescriptionContentText;
-            UVerticalBox* EffectsBox;
-                UTextBlock* EffectsHeaderText;
-                UTextBlock* EffectsContentText;
-        UHorizontalBox* CostActionBox;
-            UTextBlock* CostDescription;
-            UButton* MutateButton;
-                UTextBlock* MutateButtonText;
+    // Tabbed to indicate the hierarchy
 
+        UVerticalBox* TopBox = nullptr;
+            UPROPERTY(meta = (BindWidget))
+            UTextBlock* MutationName = nullptr;
+            UPROPERTY(meta = (BindWidget))
+            UTextBlock* DescriptionText = nullptr;
+            UPROPERTY(meta = (BindWidget))
+            UTextBlock* CostDescription = nullptr;
+            UPROPERTY(meta = (BindWidget))
+            UButton* MutateButton = nullptr;
+            UPROPERTY(meta = (BindWidget))
+                UTextBlock* MutateButtonText = nullptr;
 
     // The mutation this component will be using
     UMutationComponent* AssociatedMutation;

@@ -14,7 +14,10 @@ void ASuitableHostsGameModeBase::PostLogin(APlayerController* NewPlayer) {
 
     // Get the pawn owned by the player.
     ASHPlayerController* controller = Cast<ASHPlayerController>(NewPlayer);
-    ASHPlayerPawn* pawn = Cast<ASHPlayerPawn>(controller->GetPawn());
+
+    if (controller != nullptr) {
+        ASHPlayerPawn* pawn = Cast<ASHPlayerPawn>(controller->GetPawn());
+    }
 }
 
 ASHGameStateBase* ASuitableHostsGameModeBase::GetSHGameState() {
