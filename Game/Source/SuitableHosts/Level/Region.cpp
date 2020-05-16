@@ -43,7 +43,7 @@ ARegion::ARegion()
 
 
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bCanEverTick = false;
 
 	// TODO: Pick the correct region based on some passed in parameters, like its ERegionType.
 	// This will, unfortunately, require an init function.
@@ -286,17 +286,12 @@ void ARegion::BeginPlay()
 
 }
 
-// Called every frame
-void ARegion::Tick(float DeltaTime)
-{
-	Super::Tick(DeltaTime);
-
-}
-
 void ARegion::Step(float StepTime)
 {
 	for (auto human : Humans) {
-		human->Step(StepTime);
+		if (human != nullptr) {
+			human->Step(StepTime);
+		}
 	}
 
 	FlushDeadHumans();
@@ -341,6 +336,12 @@ void ARegion::DetermineRegionType(ERegionType type)
 
 	//Giving it a default
 	// RegionTypeComponent->RegionType = ERegionType::Suburbs;
+}
+
+void ARegion::SetStencil(bool value)
+{
+	// to toggle depending on whether or not the region has been selected
+	RegionMesh->SetRenderCustomDepth(value);
 }
 
 void ARegion::FlushDeadHumans()

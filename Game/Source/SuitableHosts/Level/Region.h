@@ -98,12 +98,12 @@ protected:
 	virtual void BeginPlay() override;
 
 public:	
-	// Called every frame
-	virtual void Tick(float DeltaTime) override;
 
 	void Step(float StepTime);
 
 	void DetermineRegionType(ERegionType type);
+
+	void SetStencil(bool value);
 
 private:
 	void FlushDeadHumans();

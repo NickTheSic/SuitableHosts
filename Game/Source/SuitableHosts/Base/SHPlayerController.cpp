@@ -55,7 +55,7 @@ void ASHPlayerController::RegularClick()
 	//Do stuff you need with the result
 	if (result.GetActor() != nullptr)
 	{
-		// TODO: Remove this line from release build. If memory serves, this is crashy.
+		// Macro for preventing this from entering release builds.
 #if WITH_EDITOR
 		GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Blue, "You Regular clicked - " + result.Actor->GetActorLabel());
 #endif

@@ -17,6 +17,9 @@ void URegionView::ShowRegionInfo(ARegion * region)
 
 	CurrentRegion = region;
 
+	// Show the outline stencil for the current region.
+	CurrentRegion->SetStencil(true);
+
 	if (PopulationValue)
 	{
 		PopulationValue->SetText(FText::FromString(FString::FromInt(region->GetHumanNum())));
@@ -113,6 +116,11 @@ void URegionView::Hide()
 {
 	if (PopulationViewWidget != nullptr)
 		PopulationViewWidget->DeactivateRegion();
+
+	// Clear the stencil for the current region.
+	if (CurrentRegion != nullptr) {
+		CurrentRegion->SetStencil(false);
+	}
 
 	CurrentRegion = nullptr;
 

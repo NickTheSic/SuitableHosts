@@ -45,7 +45,9 @@ void UHuman::Step(float StepTime)
 {
     // Process all living symbiotes
     for (auto sym : Symbiotes) {
-        sym->Step(StepTime);
+        if (sym != nullptr) {
+            sym->Step(StepTime);
+        }
     }
 
     // Remove all dead symbiotes

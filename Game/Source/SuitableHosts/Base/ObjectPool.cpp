@@ -15,7 +15,10 @@ UObject* UObjectPool::GetObjectFromPool()
 {
     if (Objs.Num() > 0) {
         UObject* obj = Objs.Pop(); // don't change the size.
-        return obj;
+
+        if (obj != nullptr) {
+            return obj;
+        }
     }
     // If things don't work out.
     return nullptr;
@@ -23,7 +26,10 @@ UObject* UObjectPool::GetObjectFromPool()
 
 void UObjectPool::ReturnObjectToPool(UObject* obj)
 {
-    Objs.Push(obj);
+    // only return it to the pool if it's not null
+    if (obj != nullptr) {
+        Objs.Push(obj);
+    }
 }
 
 int32 UObjectPool::Num()
