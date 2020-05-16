@@ -23,13 +23,18 @@ public:
 
 	void NativeOnInitialized() override;
 
+	void CallLastClickedFunction();
+
 protected:
+
+	uint8 lastClickedFunction = 0; //0 means no function
+									// 1 and 2 are already set, gets reset to 0 after sucessful click
 
 	UFUNCTION()
 	void ShowPopulation();
 	
-	class ARegion* CurrentRegion = nullptr;
-	class ARegion* TargetRegion = nullptr;
+	class ARegion* CurrentRegion = nullptr; //Active / Target
+	class ARegion* TargetRegion = nullptr; //Source / Attacking
 
 	UPROPERTY(meta = (BindWidget))
 		class UButton* PopulationBtn = nullptr;
@@ -46,12 +51,19 @@ protected:
 	UPROPERTY(meta = (BindWidget))
 		class UButton* AbsorbBtn = nullptr;
 
+	UPROPERTY(meta = (BindWidget))
+		class UButton* ExamineBtn = nullptr;
+
 	UFUNCTION()
 		void Assess();
 	UFUNCTION()
 		void Infest();
 	UFUNCTION()
 		void Absorb();
+	UFUNCTION()
+		void Examine();
+
+	bool SelectTargetRegion(class ASHPlayerController* shpc);
 
 	UPROPERTY(meta = (BindWidget))
 		class UTextBlock* PopulationValue = nullptr;
