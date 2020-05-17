@@ -114,8 +114,12 @@ public:
 
 	bool bIsDormant = false;
 
+	// This is such a hack method, but I'm running out of time.
+	UFUNCTION(BlueprintCallable, Category = "Species Functions")
+		FString GetSpeciesStatsAsString();
 
-
+	UFUNCTION(BlueprintCallable, Category = "Species Functions")
+		FString GetSpeciesName() { return SpeciesName; }
 	UFUNCTION(BlueprintCallable, Category = "Species Functions")
 		float GetHealth() { return Health; }
 	UFUNCTION(BlueprintCallable, Category = "Species Functions")

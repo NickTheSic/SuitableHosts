@@ -30,6 +30,10 @@ public:
 	// Sets default values for this actor's properties
 	ARegion();
 
+
+	UPROPERTY(VisibleAnywhere, Category = "Region Properties")
+		FString RegionName;
+
 	// this should only be a few degrees
 	UPROPERTY(VisibleAnywhere, Category = "Region Properties|Environmental")
 		float LocalTemperatureOffset;

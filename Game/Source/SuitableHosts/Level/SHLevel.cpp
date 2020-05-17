@@ -129,20 +129,28 @@ void ASHLevel::BeginPlay()
 		switch (rt_int) {
 		case 0:
 			rt_e = ERegionType::City;
+			region->RegionName = "City";
 			break;
 		case 1:
 			rt_e = ERegionType::Government;
+			region->RegionName = "Government";
 			break;
 		case 2:
 			rt_e = ERegionType::Rural;
+			region->RegionName = "Rural";
 			break;
 		case 3:
 			rt_e = ERegionType::Suburbs;
+			region->RegionName = "Suburbs";
 			break;
 		default:
 			rt_e = ERegionType::Suburbs;
+			region->RegionName = "Suburbs";
 			break;
 		}
+		region->RegionName.AppendInt(i);
+
+		// uses the type to register a component
 		region->DetermineRegionType(rt_e);
 
 		UStaticMeshComponent* meshcomp = region->RegionTypeComponent->GetSeasonalMesh(Season);
@@ -162,7 +170,9 @@ void ASHLevel::BeginPlay()
 		Regions.Insert(region, nIndex);
 		//Reset it for the next value
 		nIndex = 0;
-	}
+	} // End FOR loop creating Regions
+
+	// do some additional setup
 	SetupRegions();
 
 	// Once all Regions are created, decide which region the Player will own.
@@ -173,8 +183,11 @@ void ASHLevel::BeginPlay()
 	ASHPlayerPawn* pawn = controller->GetPawn<ASHPlayerPawn>();
 	USpeciesComponent* species = pawn->Species;
 
+	//TODO: Make this relationship less janky.
 	// Set the species controlling the given region
 	Regions[PlayerControlledRegion]->ControllingSpecies = species;
+	species->ActiveRegions.Add(Regions[PlayerControlledRegion]);
+	species->SpeciesName = "Player Species";
 
 	// For each human in that region, we add a symbiote just to get the ball rolling.
 	for (auto human : Regions[PlayerControlledRegion]->GetHumans()) {
@@ -199,6 +212,7 @@ void ASHLevel::BeginPlay()
 		// Create a pawn and add it to the list of opponents
 		ASHPlayerPawn* enemypawn = GetWorld()->SpawnActor<ASHPlayerPawn>(ASHPlayerPawn::StaticClass());
 		enemypawn->Species->SpeciesName = "Opponent Species";
+		enemypawn->Species->SpeciesName.AppendInt(i);
 		enemypawn->Species->BirthRate = 3.0f; // TODO: change this later. This just keeps the species from overflowing since there's no real ai
 
 		// enable random mutations for the ai
@@ -226,13 +240,16 @@ void ASHLevel::BeginPlay()
 			// if that region is uncontrolled, use it and leave the loop
 			if (Regions[AIControlledRegion]->ControllingSpecies == nullptr) {
 				Regions[AIControlledRegion]->ControllingSpecies = enemypawn->Species;
+				enemypawn->Species->ActiveRegions.Add(Regions[AIControlledRegion]);
 
 				//TODO: Hey look, it's code copy pasting! This should be functionalized.
 				// For each human in that region, we add a symbiote just to get the ball rolling.
 				for (auto human : Regions[AIControlledRegion]->GetHumans()) {
 					USymbiote* sym = Cast<USymbiote>(SymbiotePool->GetObjectFromPool());
-					sym->Init(species, human, species->GetSymbioteLifespan(), species->GetBirthRate(), species->GetHealth());
-					human->AddSymbiote(sym);
+					if (sym != nullptr) {
+						sym->Init(species, human, species->GetSymbioteLifespan(), species->GetBirthRate(), species->GetHealth());
+						human->AddSymbiote(sym);
+					}
 				}
 				break;
 			}

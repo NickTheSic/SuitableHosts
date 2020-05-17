@@ -216,6 +216,9 @@ float UHuman::Assess(USpeciesComponent* assessing_species)
 
 void UHuman::Infest(USymbiote* symbiote)
 {
+    if (bIsDead == true)
+        return;
+
     // check to see if the human is already infested
     // if so, add the symbiote without any effort
     if (Symbiotes.Num() != 0) {
@@ -230,7 +233,7 @@ void UHuman::Infest(USymbiote* symbiote)
     float resisterbonus = 0.15f;
 
     // get the game state
-    ASHGameStateBase* gs = GetWorld()->GetGameState<ASHGameStateBase>();
+    ASHGameStateBase* gs = Region->OwningLevel->GameState;
 
     // and if we get it, set up a random range
     if (gs != nullptr) {

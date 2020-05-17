@@ -5,6 +5,7 @@
 
 #include "../Base/SHGameStateBase.h"
 #include "../Base/SHPlayerPawn.h"
+#include "../Level/Region.h"
 #include "../Mutations/MutationComponent.h"
 #include "../Mutations/MutationManagerComponent.h"
 
@@ -43,6 +44,37 @@ USpeciesComponent::USpeciesComponent()
 void USpeciesComponent::Step(float StepTime)
 {
 	//MutationManagerComponent->Step(StepTime);
+}
+
+FString USpeciesComponent::GetSpeciesStatsAsString()
+{
+	FString outputstring = FString();
+
+	outputstring.Append(FString::Printf(TEXT("Lifespan: %.2f\n"), SymbioteLifespan));
+	outputstring.Append(FString::Printf(TEXT("Birth Rate: %.2f\n"), BirthRate));
+	outputstring.Append(FString::Printf(TEXT("Efficiency: %.1f%\n"), GetEfficiency()*100.0f));
+	outputstring.Append(FString::Printf(TEXT("Detectability: %.2f\n"), Detectability));
+	outputstring.Append(FString::Printf(TEXT("Aggression: %.2f\n"), Aggression));
+	outputstring.Append(FString::Printf(TEXT("Toxicity: %.2f\n"), Toxicity));
+
+	FString RegionList;
+
+	outputstring.Append("Controlled Regions: ");
+
+	for (int i = 0; i < ActiveRegions.Num(); i++) {
+		RegionList.Append(ActiveRegions[i]->RegionName);
+		if (i != ActiveRegions.Num() - 1) {
+			RegionList.Append(", ");
+		}
+		else {
+			RegionList.Append("\n");
+		}
+	}
+
+	outputstring.Append(RegionList);
+	
+
+	return outputstring;
 }
 
 float USpeciesComponent::GetEfficiency()
