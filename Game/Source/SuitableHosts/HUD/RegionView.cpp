@@ -101,8 +101,7 @@ void URegionView::Examine()
 		{
 			shpc->GetPawn<ASHPlayerPawn>()->Examine(CurrentRegion);
 
-			check(CurrentRegion->ControllingSpecies && "The controlling species is null");
-			if (CurrentRegion->ControllingSpecies != shpc->GetPlayerSpecies())
+			if (CurrentRegion->ControllingSpecies && CurrentRegion->ControllingSpecies != shpc->GetPlayerSpecies())
 			{
 				EnemyViewer->Show(CurrentRegion->ControllingSpecies);
 			}
