@@ -35,6 +35,7 @@ USpeciesComponent::USpeciesComponent()
 
 	EnvironmentAffects.Add(RadiationSensitivity);
 	EnvironmentAffects.Add(AirQualitySensitivity);
+	EnvironmentAffects.Add(TemperatureSensitivity);
 	EnvironmentAffects.Add(AirPressureSensitivity);
 	EnvironmentAffects.Add(ArgonSensitivity);
 }
@@ -101,6 +102,7 @@ FExaminationData USpeciesComponent::Examine(USpeciesComponent* examining_species
 	//I was getting a null error in this function so I added some checks
 
 	ASHGameStateBase* gs = nullptr;
+
 	// get our gamestate
 	if (UWorld* world = GetWorld())
 		gs = world->GetGameState<ASHGameStateBase>();
@@ -172,6 +174,7 @@ FExaminationData USpeciesComponent::Examine(USpeciesComponent* examining_species
 		}
 	}
 
+	returned_data.KnownMutations = KnownMutations;
 
 	// return the result
 	return returned_data;

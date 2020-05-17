@@ -52,6 +52,13 @@ FString ASHLevel::GetSeasonAsString()
 	}
 }
 
+FString ASHLevel::GetTemperatureAsString()
+{
+	FString workingstring = FString::Printf(TEXT("%.1f"), Temperature);
+
+	return workingstring + FString(L"°C");
+}
+
 void ASHLevel::GoToNextSeason()
 {
 	//TODO: for each season, be sure to update the region's mesh accordingly
@@ -85,7 +92,7 @@ void ASHLevel::BeginPlay()
 	// This is the pool that all dead symbiotes will enter. To be flushed at the end of Step!
 	SymbioteDeathPool = NewObject<UObjectPool>();
 
-	// Create a pool of a million Symbiotes (yup).
+	// Create a very large pool of a Symbiotes.
 	SymbiotePool = NewObject<UObjectPool>();
 	for (int i = 0; i < 500000; i++) {
 		USymbiote* s = NewObject<USymbiote>();
@@ -93,6 +100,9 @@ void ASHLevel::BeginPlay()
 		s->SetDeathPool(SymbioteDeathPool);
 		SymbiotePool->ReturnObjectToPool(s);
 	}
+
+	// Set the temperature
+	SetDailyTemperature();
 
 	// TODO: Flesh this out.
 	// And come up with some decent randomization.
@@ -169,8 +179,10 @@ void ASHLevel::BeginPlay()
 	// For each human in that region, we add a symbiote just to get the ball rolling.
 	for (auto human : Regions[PlayerControlledRegion]->GetHumans()) {
 		USymbiote* sym = Cast<USymbiote>(SymbiotePool->GetObjectFromPool());
-		sym->Init(species, human, species->GetSymbioteLifespan(), species->GetBirthRate(), species->GetHealth());
-		human->AddSymbiote(sym);
+		if (sym != nullptr) {
+			sym->Init(species, human, species->GetSymbioteLifespan(), species->GetBirthRate(), species->GetHealth());
+			human->AddSymbiote(sym);
+		}
 	}
 
 	//
@@ -249,8 +261,9 @@ void ASHLevel::Tick(float DeltaTime)
 			GameState->GameTick++;
 			// remove step length / game speed from our tick overflow
 			GameState->TickOverflow -= change;
+			// GEngine->AddOnScreenDebugMessage(-1, change, FColor::Black, "GameTick count: " + FString::FromInt(GameState->GameTick));
+
 			// Step through (hopefully) all of our logic
-			GEngine->AddOnScreenDebugMessage(-1, change, FColor::Black, "GameTick count: " + FString::FromInt(GameState->GameTick));
 			Step(change);
 
 			FlushDeadSymbiotes();
@@ -315,7 +328,26 @@ void ASHLevel::IncrementDay()
 		GoToNextSeason();
 	}
 
-	//TODO: Set the weather each day
+	// Set the weather each day
+	SetDailyTemperature();
+
+}
+
+void ASHLevel::SetDailyTemperature()
+{
+	switch (Season) {
+	case ESeason::Summer:
+		Temperature = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState)->Randomizer.FRandRange(16.0f, 25.0f);
+		break;
+	case ESeason::Fall:
+		Temperature = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState)->Randomizer.FRandRange(5.0f, 18.0f);
+		break;
+	case ESeason::Winter:
+		Temperature = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState)->Randomizer.FRandRange(-10.0f, 5.0f);
+		break;
+	default:
+		Temperature = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState)->Randomizer.FRandRange(16.0f, 25.0f);
+	}
 }
 
 void ASHLevel::SetupRegions()

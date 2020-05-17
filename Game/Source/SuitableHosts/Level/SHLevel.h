@@ -60,6 +60,8 @@ public:
 		ESeason GetSeason();
 	UFUNCTION(BlueprintCallable, Category = "Level Functions")
 		FString GetSeasonAsString();
+	UFUNCTION(BlueprintCallable, Category = "Level Functions")
+		FString GetTemperatureAsString();
 
 	void GoToNextSeason();
 
@@ -79,8 +81,10 @@ private:
 
 	void IncrementDay();
 
+	void SetDailyTemperature();
+
 	int TimeOfDay = 0;
-	int DayLength = 1800; // At a steady frame rate with 30 simulation steps per second, this is 60 seconds
+	int DayLength = 900; // At a steady frame rate with 30 simulation steps per second, this is 30 seconds
 	int DayOfMonth = 0;
 	int MonthLength = 30; // A month is 30 game days long.
 

@@ -55,7 +55,8 @@ public:
     UFUNCTION(BlueprintCallable, Category = "Level Functions")
         ASHLevel* GetActiveLevel() { return ActiveLevel; }
 
-    unsigned int GetGameTick() { return GameTick; }
+    UFUNCTION(BlueprintCallable, Category = "Level Functions")
+        int32 GetGameTick() { return GameTick; }
 
     UFUNCTION(BlueprintCallable, Category = "Level Functions")
         float GetGameTime() { return GameTime; }

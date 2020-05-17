@@ -6,7 +6,6 @@
 #include "Region.h"
 #include "SHLevel.h"
 
-
 #include "Components/StaticMeshComponent.h"
 
 // Sets default values for this component's properties

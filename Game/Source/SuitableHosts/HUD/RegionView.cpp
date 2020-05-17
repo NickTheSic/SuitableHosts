@@ -65,8 +65,8 @@ void URegionView::Infest()
 		{
 			if (CurrentRegion && TargetRegion)
 			{
-				//shpc->GetPawn<ASHPlayerPawn>()->Infest(CurrentRegion, TargetRegion);
-				GEngine->AddOnScreenDebugMessage(1, 2, FColor::Green, "NOT Infesting, commented out line");
+				shpc->GetPawn<ASHPlayerPawn>()->Infest(CurrentRegion, TargetRegion);
+				//GEngine->AddOnScreenDebugMessage(1, 2, FColor::Green, "NOT Infesting, commented out line");
 			}
 			shpc->SetSelectingAltTarget(false);
 			lastClickedFunction = 0;

@@ -129,8 +129,12 @@ TArray<USymbiote*> ARegion::GetAvailableSymbiotes(int count)
 				// if the amount of available symbiotes is now at or above (somehow) our total,
 				// we can break and do whatever other processing this event may require
 				if (available_symbiotes.Num() >= total) {
+					success = false; // okay, this technically isn't true, but it's the required boolean state
 					break;
 				}
+			}
+			else { // If we've run out of available symbiotes, we should fail
+				success = false;
 			}
 		}
 		if (success == false) {
@@ -194,6 +198,12 @@ void ARegion::Examine(USpeciesComponent* examining_species)
 	// If the effort has been made to examine this region, we instantly mark it as true.
 	bHasBeenExamined = true;
 
+	// TODO: This should obviously be more elaborate. It should notify the player that the region has no species.
+	// If there's no controlling species, we don't need to execute
+	if (ControllingSpecies == nullptr) {
+		return;
+	}
+
 	// check to see if the species has been examined by the examining species in the past
 	bool preexamined = false;
 
@@ -210,7 +220,6 @@ void ARegion::Examine(USpeciesComponent* examining_species)
 
 	// We call Examine on the target species, return examination data, and store that data inside the examining_species
 	check(examining_species && "Examining species was null");
-	check(ControllingSpecies && "Controlling species was null");
 
 	FExaminationData examinationData = ControllingSpecies->Examine(examining_species, oldData);
 

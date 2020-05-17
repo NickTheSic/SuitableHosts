@@ -256,16 +256,20 @@ void ASHPlayerPawn::PerformAssess(ARegion* region)
 
 void ASHPlayerPawn::Infest(ARegion* source_region, ARegion* target_region, int count)
 {
-	Command* command = new InfestCommand(source_region, target_region, count);
-	command->execute(this, GetController<ASHPlayerController>()->GetSHGameState()->GetGameTick());
+	if (source_region && target_region) {
+		Command* command = new InfestCommand(source_region, target_region, count);
+		command->execute(this, GetController<ASHPlayerController>()->GetSHGameState()->GetGameTick());
+	}
 }
 
 void ASHPlayerPawn::PerformInfest(ARegion* source_region, ARegion* target_region, int count)
 {
 	// TODO: check to make sure that the region is uncontrolled before infesting! Otherwise, we
 	// need to implement some sort of 'failure' command
-	target_region->Infest(source_region->GetAvailableSymbiotes(count));
-	target_region->ControllingSpecies = Species;
+	if (source_region && target_region) {
+		target_region->Infest(source_region->GetAvailableSymbiotes(count));
+		target_region->ControllingSpecies = Species;
+	}
 }
 
 void ASHPlayerPawn::Examine(ARegion* region)

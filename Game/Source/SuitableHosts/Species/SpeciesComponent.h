@@ -97,9 +97,9 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Species Properites")
 		float Health = 1.0f;
 	UPROPERTY(EditAnywhere, Category = "Species Properites")
-		float SymbioteLifespan = 4.0f;
+		float SymbioteLifespan = 20.0f;
 	UPROPERTY(EditAnywhere, Category = "Species Properites")
-		float BirthRate = 1.5f; // Dumb oversight on my part, but worth noting: this has to be at least half the Lifespan to get 2 offspring for every 1 parent.
+		float BirthRate = 15.f; // Dumb oversight on my part, but worth noting: this has to be at least half the Lifespan to get 2 offspring for every 1 parent.
 	UPROPERTY(EditAnywhere, Category = "Species Properties", meta = (ClampMin = "0.0", ClampMax = "1.0", Tooltip = "This is the minimum required for an Absorption to be successful."))
 		float CompatibilityMinimum = 0.8f;
 
