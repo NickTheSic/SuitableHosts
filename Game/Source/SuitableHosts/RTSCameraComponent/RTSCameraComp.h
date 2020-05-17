@@ -26,13 +26,13 @@ public:
 		float SpeedModifier = 50;
 
 	UPROPERTY(EditAnywhere, Category = "RTS Camera")
-		float DistanceFromTarget = 2880; //Distance from the "Center" of the look area
+		float DistanceFromTarget = 8000.0f; //Distance from the "Center" of the look area
 
 	UPROPERTY(EditAnywhere, Category = "RTS Camera")
 		float CurrentAngle = 0;
 
 	UPROPERTY(EditAnywhere, Category = "RTS Camera")
-		float HeightFromTarget = 1200; //An semi arbitrary height so we look down on the level
+		float HeightFromTarget = 3500.0f; //An semi arbitrary height so we look down on the level
 
 	UPROPERTY(EditAnywhere, Category = "RTS Camera")
 		float MaxAngle = 270.0f;

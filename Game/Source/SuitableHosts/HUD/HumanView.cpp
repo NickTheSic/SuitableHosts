@@ -49,8 +49,6 @@ void UHumanView::Show(UHuman* human)
 
 void UHumanView::Hide()
 {
-
-
 	RemoveFromViewport();
 }
 
