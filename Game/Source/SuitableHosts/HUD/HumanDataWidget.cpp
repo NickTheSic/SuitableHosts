@@ -17,7 +17,7 @@ void UHumanDataWidget::Activate(UHuman* newHuman)
 
 	FHumanAssessmentData nHAD = newHuman->GetAssessmentData();
 
-	if (nHAD.bIsAssessed)
+	if (nHAD.bIsAssessed == true)
 	{
 		if (Name != nullptr)
 			Name->SetText(FText::FromString(newHuman->GetPersonName()));
@@ -32,7 +32,7 @@ void UHumanDataWidget::Activate(UHuman* newHuman)
 			Health->SetPercent(0.0f);
 	}
 
-	if (nHAD.bJobAssessed)
+	if (nHAD.bJobAssessed == true)
 	{
 		if (Job)
 			Job->SetText(FText::FromString(newHuman->GetJobString()));
@@ -43,7 +43,7 @@ void UHumanDataWidget::Activate(UHuman* newHuman)
 		Job->SetText(FText::FromString("Unknown")); 
 	}
 
-	if (nHAD.bSuspicionAssessed)
+	if (nHAD.bSuspicionAssessed == true)
 	{
 		if (Suspicion != nullptr)
 		Suspicion->SetPercent(newHuman->GetSuspicion());
@@ -54,7 +54,7 @@ void UHumanDataWidget::Activate(UHuman* newHuman)
 		Suspicion->SetPercent(0.0f);
 	}
 
-	if (nHAD.bSusceptibilityAssessed)
+	if (nHAD.bSusceptibilityAssessed == true)
 	{
 		if (Susceptibility != nullptr)
 		Susceptibility->SetPercent(newHuman->GetSusceptibility());
@@ -72,7 +72,7 @@ void UHumanDataWidget::Deactivate()
 
 void UHumanDataWidget::DisplayHuman()
 {
-	if (CurrentHuman)
+	if (CurrentHuman != nullptr)
 	{
 		//Activate the Menu to display the human and pass in the human
 		OwningWidget->ActivateHumanView(CurrentHuman);
@@ -83,7 +83,7 @@ void UHumanDataWidget::NativeOnInitialized()
 {
 	Super::NativeOnInitialized();
 
-	if (btn_DisplayHuman)
+	if (btn_DisplayHuman != nullptr)
 	{
 		btn_DisplayHuman->OnClicked.AddDynamic(this, &UHumanDataWidget::DisplayHuman);
 	}

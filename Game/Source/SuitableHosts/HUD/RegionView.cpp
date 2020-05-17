@@ -22,17 +22,20 @@ void URegionView::ShowRegionInfo(ARegion * region)
 	// Show the outline stencil for the current region.
 	CurrentRegion->SetStencil(true);
 
+	if (RegionName != nullptr)
+	{
+		RegionName->SetText(FText::FromString(region->RegionName));
+	}
+
 	if (PopulationValue)
 	{
 		PopulationValue->SetText(FText::FromString(FString::FromInt(region->GetHumanNum())));
 	}
 
 	//The rest of the needed region info here
+	if (!IsInViewport())
+		AddToViewport();
 
-	AddToViewport();
-
-	//Remove it from viewport since it seems to show up anyway
-	PopulationViewWidget->DeactivateRegion();
 }
 
 void URegionView::ShowPopulation()

@@ -21,7 +21,8 @@ void UEnemySpeciesView::NativeOnInitialized()
 
 void UEnemySpeciesView::Hide()
 {
-	RemoveFromViewport();
+	if (IsInViewport())
+		RemoveFromViewport();
 }
 
 void UEnemySpeciesView::Show(USpeciesComponent* species)
@@ -75,17 +76,17 @@ void UEnemySpeciesView::Show(USpeciesComponent* species)
 
 	if (Mutations)
 	{
-		//UTextBlock* tb = CreateWidget<UTextBlock>(this, UTextBlock::StaticClass());
-		//tb->SetText(FText::FromString("Mutations not setup yet - Nick"));
-		//Mutations->AddChild(tb);
+		UTextBlock* tb = NewObject<UTextBlock>(this, UTextBlock::StaticClass());
+		tb->SetText(FText::FromString("Mutations not setup yet - Nick"));
+		Mutations->AddChild(tb);
 	}
 
 	if (Regions)
 	{
-		//UTextBlock* tb = CreateWidget<UTextBlock>(this, UTextBlock::StaticClass());
-		//tb->SetText(FText::FromString("Regions not setup yet - Nick"));
-		//Mutations->AddChild(tb);
+		UTextBlock* tb = NewObject<UTextBlock>(this, UTextBlock::StaticClass());
+		tb->SetText(FText::FromString("Regions not setup yet - Nick"));
+		Regions->AddChild(tb);
 	}
-
-	AddToViewport();
+	if (!IsInViewport())
+		AddToViewport();
 }

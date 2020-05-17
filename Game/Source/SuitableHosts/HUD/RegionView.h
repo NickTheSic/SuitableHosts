@@ -70,6 +70,9 @@ protected:
 
 	UPROPERTY(meta = (BindWidget))
 		class UTextBlock* PopulationValue = nullptr;
+
+	UPROPERTY(meta = (BindWidget))
+		class UTextBlock* RegionName = nullptr;
 	
 	UPROPERTY(meta = (BindWidget))
 		class UHumanPopulationView* PopulationViewWidget = nullptr;
