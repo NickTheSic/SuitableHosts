@@ -36,16 +36,16 @@ void UEnemySpeciesView::Show(USpeciesComponent* species)
 
 	if (GrowthRate)
 	{
-		FString str = "Growth(Birth) Rate: ";
-		str.Append(FString::FromInt(species->BirthRate));
+		FString str = "Growth Rate: ";
+		str.Append(FString::SanitizeFloat(species->BirthRate));
 		GrowthRate->SetText(FText::FromString(str));
 	}
 
 	if (LifeSpan)
 	{
 		FString str = "Life Span: ";
-		str.Append(FString::FromInt(species->SymbioteLifespan));
-		GrowthRate->SetText(FText::FromString(str));
+		str.Append(FString::SanitizeFloat(species->SymbioteLifespan));
+		LifeSpan->SetText(FText::FromString(str));
 	}
 
 	if (Compatibility)
@@ -56,15 +56,15 @@ void UEnemySpeciesView::Show(USpeciesComponent* species)
 	if (Aggression)
 	{
 		FString str = "Aggression: ";
-		str.Append(FString::FromInt(species->Aggression));
-		GrowthRate->SetText(FText::FromString(str));
+		str.Append(FString::SanitizeFloat(species->Aggression));
+		Aggression->SetText(FText::FromString(str));
 	}
 
 	if (Toxicity)
 	{
 		FString str = "Toxicity: ";
-		str.Append(FString::FromInt(species->Toxicity));
-		GrowthRate->SetText(FText::FromString(str));
+		str.Append(FString::SanitizeFloat(species->Toxicity));
+		Toxicity->SetText(FText::FromString(str));
 	}
 
 	if (Dormancy)
