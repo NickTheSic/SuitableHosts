@@ -212,7 +212,6 @@ void ARegion::Examine(USpeciesComponent* examining_species)
 	check(examining_species && "Examining species was null");
 	check(ControllingSpecies && "Controlling species was null");
 
-	//I Changed this ~ Nick
 	FExaminationData examinationData = ControllingSpecies->Examine(examining_species, oldData);
 
 	if (preexamined == false) {
