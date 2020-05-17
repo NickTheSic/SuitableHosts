@@ -38,13 +38,13 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Level Properties|Environmental")
 		ESeason Season = ESeason::Summer;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Level Properties|Environmental")
-		float Temperature;
+		float Temperature = 20.0f;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Level Properties|Environmental")
-		float SolarRadiation;
+		float SolarRadiation = 5.0f;
 	UPROPERTY(VisibleAnywhere, Category = "Level Properties|Environmental")
-		float BaseAirQuality;
+		float BaseAirQuality = 1.0f;
 	UPROPERTY(VisibleAnywhere, Category = "Level Properties|Environmental")
-		float BaseWaterQuality;
+		float BaseWaterQuality = 1.0f;
 	UPROPERTY(EditAnywhere, Category = "Level Properties|Level Size")
 		unsigned int LevelSizeX;
 	UPROPERTY(EditAnywhere, Category = "Level Properties|Level Size")
@@ -58,6 +58,8 @@ public:
 		TArray<ARegion*> GetRegions() { return Regions; }
 	UFUNCTION(BlueprintCallable, Category = "Level Functions")
 		ESeason GetSeason();
+	UFUNCTION(BlueprintCallable, Category = "Level Functions")
+		FString GetSeasonAsString();
 
 	void GoToNextSeason();
 
@@ -75,7 +77,11 @@ public:
 private:
 	void FlushDeadSymbiotes();
 
-	float DayLength = 60.0f; // A day is 60 seconds of real time in length
+	void IncrementDay();
+
+	int TimeOfDay = 0;
+	int DayLength = 1800; // At a steady frame rate with 30 simulation steps per second, this is 60 seconds
+	int DayOfMonth = 0;
 	int MonthLength = 30; // A month is 30 game days long.
 
 };

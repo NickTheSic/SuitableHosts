@@ -36,6 +36,22 @@ ESeason ASHLevel::GetSeason()
 	return Season;
 }
 
+FString ASHLevel::GetSeasonAsString()
+{
+	switch (Season) {
+	case ESeason::Summer:
+		return "Summer";
+	case ESeason::Fall:
+		return "Fall";
+		break;
+	case ESeason::Winter:
+		return "Winter";
+		break;
+	default:
+		return "Summer";
+	}
+}
+
 void ASHLevel::GoToNextSeason()
 {
 	//TODO: for each season, be sure to update the region's mesh accordingly
@@ -59,7 +75,12 @@ void ASHLevel::BeginPlay()
 {
 	Super::BeginPlay();
 
+
+	// Get our game state and store it in the level
 	GameState = Cast<ASHGameStateBase>(GetWorld()->GetAuthGameMode()->GameState);
+
+	// Tell the gamestate that this is the level currently running
+	GameState->ActiveLevel = this;
 
 	// This is the pool that all dead symbiotes will enter. To be flushed at the end of Step!
 	SymbioteDeathPool = NewObject<UObjectPool>();
@@ -233,7 +254,18 @@ void ASHLevel::Tick(float DeltaTime)
 			Step(change);
 
 			FlushDeadSymbiotes();
-		}
+
+			//
+			// Calculate the passage of days/seasons in our simulation
+			//
+
+			TimeOfDay++;
+
+			if (TimeOfDay >= DayLength) {
+				IncrementDay();
+			}
+
+		} // end while loop for tick overflow
 
 	}
 }
@@ -270,6 +302,20 @@ void ASHLevel::FlushDeadSymbiotes()
 		// put the dead symbiote back into the pool of extra symbiotes.
 		SymbiotePool->ReturnObjectToPool(s);
 	}
+}
+
+void ASHLevel::IncrementDay()
+{
+	TimeOfDay -= DayLength;
+	Day++;
+	DayOfMonth++;
+
+	if (DayOfMonth >= MonthLength) {
+		DayOfMonth = 0;
+		GoToNextSeason();
+	}
+
+	//TODO: Set the weather each day
 }
 
 void ASHLevel::SetupRegions()
