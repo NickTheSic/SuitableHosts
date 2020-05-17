@@ -1,0 +1,89 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+
+#include "EnemySpeciesView.h"
+#include "../Species/SpeciesComponent.h"
+#include "Components/Button.h"
+#include "Components/TextBlock.h"
+#include "Components/ScrollBox.h"
+#include "Components/ProgressBar.h"
+
+void UEnemySpeciesView::NativeOnInitialized()
+{
+	Super::NativeOnInitialized();
+
+	if (CloseButton)
+	{
+		CloseButton->OnClicked.AddDynamic(this, &UEnemySpeciesView::Hide);
+	}
+
+}
+
+void UEnemySpeciesView::Hide()
+{
+	RemoveFromViewport();
+}
+
+void UEnemySpeciesView::Show(USpeciesComponent* species)
+{
+
+	if (species == nullptr) return;
+ 
+	if (Health)
+	{
+		Health->SetPercent(species->Health);
+	}
+
+	if (GrowthRate)
+	{
+		FString str = "Growth(Birth) Rate: ";
+		str.Append(FString::FromInt(species->BirthRate));
+		GrowthRate->SetText(FText::FromString(str));
+	}
+
+	if (LifeSpan)
+	{
+		FString str = "Life Span: ";
+		str.Append(FString::FromInt(species->SymbioteLifespan));
+		GrowthRate->SetText(FText::FromString(str));
+	}
+
+	if (Compatibility)
+	{
+		Compatibility->SetPercent(species->CompatibilityMinimum);
+	}
+
+	if (Aggression)
+	{
+		FString str = "Aggression: ";
+		str.Append(FString::FromInt(species->Aggression));
+		GrowthRate->SetText(FText::FromString(str));
+	}
+
+	if (Toxicity)
+	{
+		FString str = "Toxicity: ";
+		str.Append(FString::FromInt(species->Toxicity));
+		GrowthRate->SetText(FText::FromString(str));
+	}
+
+	if (Dormancy)
+	{
+		FString str = (species->GetIsDormant()) ? "Is Dormant" : "Not Dormant";
+		Dormancy->SetText(FText::FromString(str));
+	}
+
+	if (Mutations)
+	{
+		//UTextBlock* tb = CreateWidget<UTextBlock>(this, UTextBlock::StaticClass());
+		//tb->SetText(FText::FromString("Mutations not setup yet - Nick"));
+		//Mutations->AddChild(tb);
+	}
+
+	if (Regions)
+	{
+		//UTextBlock* tb = CreateWidget<UTextBlock>(this, UTextBlock::StaticClass());
+		//tb->SetText(FText::FromString("Regions not setup yet - Nick"));
+		//Mutations->AddChild(tb);
+	}
+}

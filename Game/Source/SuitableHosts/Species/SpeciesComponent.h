@@ -39,7 +39,7 @@ struct SUITABLEHOSTS_API FExaminationData {
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Examination Data") //TODO: Convert this to a TMap with the String as the Key and the weight as the Value!
 		TArray<FString> KnownMutations;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Examination Data")
-		TArray<ARegion*> KnownRegionsControlled;
+		TArray<class ARegion*> KnownRegionsControlled;
 
 }; // end FExaminationData
 
