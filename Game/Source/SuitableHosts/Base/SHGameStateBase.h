@@ -16,6 +16,7 @@ UENUM(BlueprintType)
 enum class EPlayState : uint8 {
     Playing UMETA(DisplayName = "Playing"),
     Paused UMETA(DisplayName = "Paused"),
+    GameOver UMETA(DisplayName = "GameOver"),
 };
 
 UCLASS()

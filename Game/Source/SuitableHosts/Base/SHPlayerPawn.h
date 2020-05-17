@@ -9,6 +9,7 @@
 class USpeciesComponent;
 class UMutationComponent;
 class UMutationManagerComponent;
+class UUserWidget;
 class ARegion;
 
 UCLASS()
@@ -30,6 +31,10 @@ public:
 
 	UPROPERTY(EditAnywhere, Category = "Player Properties")
 		UMutationManagerComponent* MutationManagerComponent;
+
+	UUserWidget* MutationManagerWidget;
+
+	TSubclassOf<UUserWidget> MutationManagerWidgetClass;
 
 	UFUNCTION(BlueprintCallable, Category = "Player Functions")
 		UMutationManagerComponent* GetMutationManagerComponent() { return MutationManagerComponent; }
@@ -55,6 +60,8 @@ public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 	void SetCameraViewTarget(AActor* target);
+
+	void ToggleMutationMenu();
 
 	/////////////////////
 	// Player Commands

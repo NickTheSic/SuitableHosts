@@ -13,6 +13,7 @@
 #include "../Mutations/MutationManagerComponent.h"
 #include "../Species/SpeciesComponent.h"
 
+#include "Blueprint/UserWidget.h" 
 #include "UObject/ConstructorHelpers.h"
 
 // Commands
@@ -54,6 +55,14 @@ ASHPlayerPawn::ASHPlayerPawn()
 	UObject CreateDefaultSubobject(FName SubobjectFName, UClass* ReturnType, UClass* ClassToCreateByDefault, bool bIsRequired, bool bIsTransient); */
 	// MutationManagerComponent = CreateDefaultSubobject("Mutation Component", MutationManagerComponentClass);
 
+
+	// Get our mutation manager UI.
+	static ConstructorHelpers::FClassFinder<UUserWidget> MutationManagerWidgetBP(TEXT("/Game/UI/MutationManagerW"));
+
+	if (MutationManagerWidgetBP.Succeeded()) {
+		MutationManagerWidgetClass = MutationManagerWidgetBP.Class;
+	}
+
 }
 
 void ASHPlayerPawn::Step(float StepTime)
@@ -67,6 +76,10 @@ void ASHPlayerPawn::BeginPlay()
 	Super::BeginPlay();
 	//MutationManagerComponent = NewObject<UMutationManagerComponent>(MutationManagerComponentClass);
 	//MutationManagerComponent->RegisterComponent();
+
+	if (MutationManagerWidgetClass) {
+		MutationManagerWidget = CreateWidget<UUserWidget>(GetGameInstance(), MutationManagerWidgetClass);
+	}
 }
 
 void ASHPlayerPawn::PostInitializeComponents()
@@ -107,6 +120,7 @@ void ASHPlayerPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
 	PlayerInputComponent->BindAction("Toggle Pause Game", IE_Pressed, GetWorld()->GetGameState<ASHGameStateBase>(), &ASHGameStateBase::TogglePausePlay);
+	PlayerInputComponent->BindAction("MutationMenu", IE_Pressed, this, &ASHPlayerPawn::ToggleMutationMenu);
 
 	CameraComp->SetupPlayerInputComponent(PlayerInputComponent);
 }
@@ -114,6 +128,18 @@ void ASHPlayerPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 void ASHPlayerPawn::SetCameraViewTarget(AActor * target)
 {
 	CameraComp->SetLookOffset(target->GetActorLocation());
+}
+
+void ASHPlayerPawn::ToggleMutationMenu()
+{
+	if (MutationManagerWidget->IsInViewport() == false) {
+		MutationManagerWidget->AddToViewport();
+		GetController<ASHPlayerController>()->GetSHGameState()->PlayState = EPlayState::Paused;
+	}
+	else {
+		MutationManagerWidget->RemoveFromViewport();
+		GetController<ASHPlayerController>()->GetSHGameState()->PlayState = EPlayState::Playing;
+	}
 }
 
 void ASHPlayerPawn::Mutate(UMutationComponent* mutation, bool mutation_is_enabled)
