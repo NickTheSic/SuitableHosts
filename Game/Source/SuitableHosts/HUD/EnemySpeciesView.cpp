@@ -86,4 +86,6 @@ void UEnemySpeciesView::Show(USpeciesComponent* species)
 		//tb->SetText(FText::FromString("Regions not setup yet - Nick"));
 		//Mutations->AddChild(tb);
 	}
+
+	AddToViewport();
 }
