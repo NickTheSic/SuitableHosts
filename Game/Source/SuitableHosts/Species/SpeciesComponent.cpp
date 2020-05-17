@@ -10,6 +10,7 @@
 
 #include "UObject/ConstructorHelpers.h"
 #include "GameFramework/Actor.h"
+#include "Engine/World.h"
 
 // Sets default values for this component's properties
 USpeciesComponent::USpeciesComponent()
@@ -97,9 +98,15 @@ FExaminationData USpeciesComponent::Examine(USpeciesComponent* examining_species
 	// our output
 	FExaminationData returned_data;
 
-	// get our gamestate
-	ASHGameStateBase* gs = GetWorld()->GetGameState<ASHGameStateBase>();
+	//I was getting a null error in this function so I added some checks
 
+	ASHGameStateBase* gs = nullptr;
+	// get our gamestate
+	if (UWorld* world = GetWorld())
+		gs = world->GetGameState<ASHGameStateBase>();
+
+	if (gs == nullptr)
+		return FExaminationData(); //Hopefully never reach here
 
 	// If we have old data, dereference it and get us a copy
 	if (old_data != nullptr) {

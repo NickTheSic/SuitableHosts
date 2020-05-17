@@ -22,7 +22,9 @@ ASHPlayerController::ASHPlayerController()
 void ASHPlayerController::BeginPlay()
 {
 	if (Regiontemp)
+	{
 		RegionWidget = CreateWidget<URegionView>(GetGameInstance(), Regiontemp);
+	}
 }
 
 ASHGameStateBase* ASHPlayerController::GetSHGameState()

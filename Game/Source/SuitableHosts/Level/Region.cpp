@@ -209,6 +209,10 @@ void ARegion::Examine(USpeciesComponent* examining_species)
 	}
 
 	// We call Examine on the target species, return examination data, and store that data inside the examining_species
+	check(examining_species && "Examining species was null");
+	check(ControllingSpecies && "Controlling species was null");
+
+	//I Changed this ~ Nick
 	FExaminationData examinationData = ControllingSpecies->Examine(examining_species, oldData);
 
 	if (preexamined == false) {

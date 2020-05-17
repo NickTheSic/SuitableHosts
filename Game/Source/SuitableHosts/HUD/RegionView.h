@@ -54,6 +54,9 @@ protected:
 	UPROPERTY(meta = (BindWidget))
 		class UButton* ExamineBtn = nullptr;
 
+	UPROPERTY(meta = (BindWidget))
+		class UEnemySpeciesView* EnemyViewer = nullptr;
+
 	UFUNCTION()
 		void Assess();
 	UFUNCTION()

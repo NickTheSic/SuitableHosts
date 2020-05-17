@@ -10,6 +10,8 @@
 #include "../Base/SHPlayerPawn.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/Engine.h"
+#include "../Species/SpeciesComponent.h"
+#include "EnemySpeciesView.h"
 
 void URegionView::ShowRegionInfo(ARegion * region)
 {
@@ -95,8 +97,15 @@ void URegionView::Examine()
 	lastClickedFunction = 4;
 	if (ASHPlayerController* shpc = Cast<ASHPlayerController>(UGameplayStatics::GetPlayerController(GetGameInstance(), 0)))
 	{
-		if (CurrentRegion)
-			shpc->GetPawn<ASHPlayerPawn>()->Examine( CurrentRegion );
+		if (CurrentRegion != nullptr)
+		{
+			shpc->GetPawn<ASHPlayerPawn>()->Examine(CurrentRegion);
+
+			if (CurrentRegion->ControllingSpecies != shpc->GetPlayerSpecies())
+			{
+				EnemyViewer->Show(CurrentRegion->ControllingSpecies);
+			}
+		}
 	}
 }
 
@@ -116,6 +125,11 @@ void URegionView::Hide()
 {
 	if (PopulationViewWidget != nullptr)
 		PopulationViewWidget->DeactivateRegion();
+
+	if (EnemyViewer)
+	{
+		EnemyViewer->Hide();
+	}
 
 	// Clear the stencil for the current region.
 	if (CurrentRegion != nullptr) {
@@ -165,6 +179,13 @@ void URegionView::NativeOnInitialized()
 		PopulationViewWidget->RemoveFromParent();
 		PopulationViewWidget->RemoveFromViewport();
 	}
+
+	if (EnemyViewer)
+	{
+		EnemyViewer->RemoveFromParent();
+		EnemyViewer->RemoveFromViewport();
+	}
+
 }
 
 void URegionView::CallLastClickedFunction()
