@@ -66,10 +66,6 @@ void UHumanDataWidget::Activate(UHuman* newHuman)
 	}
 }
 
-void UHumanDataWidget::Deactivate()
-{
-}
-
 void UHumanDataWidget::DisplayHuman()
 {
 	if (CurrentHuman != nullptr)

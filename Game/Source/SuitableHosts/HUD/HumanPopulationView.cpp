@@ -41,10 +41,6 @@ void UHumanPopulationView::NativeDestruct()
 		int32 count = HumanList->GetChildrenCount();
 		for (int i = 0; i < count; i++)
 		{
-			UHumanDataWidget* hdw = Cast<UHumanDataWidget>(HumanList->GetChildAt(0));
-			if(hdw != nullptr)
-				hdw->Deactivate();
-
 			HumanList->RemoveChild(0);
 		}
 	}
@@ -73,7 +69,7 @@ void UHumanPopulationView::NativeOnInitialized()
 	if (HumanViewer)
 	{
 		HumanViewer->RemoveFromParent();
-		HumanViewer->RemoveFromViewport();
+		HumanViewer->Hide();
 	}
 
 }
