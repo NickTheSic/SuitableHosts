@@ -126,7 +126,7 @@ void USpeciesComponent::SetBirthRate(float value)
 	BirthRate = value;
 }
 
-FExaminationData USpeciesComponent::Examine(USpeciesComponent* examining_species, FExaminationData* old_data)
+FExaminationData USpeciesComponent::Examine(USpeciesComponent* examining_species, FExaminationData old_data)
 {
 	// our output
 	FExaminationData returned_data;
@@ -143,8 +143,8 @@ FExaminationData USpeciesComponent::Examine(USpeciesComponent* examining_species
 		return FExaminationData(); //Hopefully never reach here
 
 	// If we have old data, dereference it and get us a copy
-	if (old_data != nullptr) {
-		returned_data = *old_data;
+	if (old_data.SpeciesReference != nullptr) {
+		returned_data = old_data;
 	}
 	else {
 		// Otherwise, construct an empty data set.

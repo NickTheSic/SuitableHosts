@@ -207,13 +207,13 @@ void ARegion::Examine(USpeciesComponent* examining_species)
 	// check to see if the species has been examined by the examining species in the past
 	bool preexamined = false;
 
-	// check for oldData, if preexamined is TRUE. This is a pointer to the old data
-	FExaminationData* oldData = nullptr;
+	// check for oldData, if preexamined is TRUE.
+	FExaminationData oldData;
 
 	for (auto data : examining_species->ExaminationData) {
 		if (data.SpeciesReference == ControllingSpecies) {
 			preexamined = true;
-			oldData = &data;
+			oldData = data;
 			break;
 		}
 	}
@@ -227,8 +227,10 @@ void ARegion::Examine(USpeciesComponent* examining_species)
 		examining_species->ExaminationData.Add(examinationData);
 	}
 	else {
-		// dereference the data so we can change it???
-		*oldData = examinationData;
+		// if this species has examined before, we just get the old data
+		oldData = examinationData;
+		//TODO: update data where applicable
+
 	}
 
 }

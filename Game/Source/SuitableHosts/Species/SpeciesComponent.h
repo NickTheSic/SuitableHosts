@@ -10,7 +10,7 @@ USTRUCT(BlueprintType)
 struct SUITABLEHOSTS_API FExaminationData {
 	GENERATED_BODY()
 
-	FExaminationData() {};
+		FExaminationData() { SpeciesReference = nullptr; };
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Examination Data")
 		USpeciesComponent* SpeciesReference;
@@ -148,7 +148,7 @@ public:
 
 	// Examine might be more appropriately named BeExamined; the Species performing this method is actually the subject of examination.
 	// Which is weird, I guess, but not entirely outlandish.
-	FExaminationData Examine(USpeciesComponent* examining_species, FExaminationData* old_data);
+	FExaminationData Examine(USpeciesComponent* examining_species, FExaminationData old_data);
 
 	void AddSymbioteToPopulation(USymbiote* symbiote) { SymbiotePopulation.Add(symbiote); }
 	void RemoveSymbioteFromPopulation(USymbiote* symbiote) { SymbiotePopulation.Remove(symbiote); }
