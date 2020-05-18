@@ -69,7 +69,7 @@ void UHumanPopulationView::NativeOnInitialized()
 	if (HumanViewer)
 	{
 		HumanViewer->RemoveFromParent();
-		HumanViewer->RemoveFromViewport();
+		HumanViewer->Hide();
 	}
 
 }

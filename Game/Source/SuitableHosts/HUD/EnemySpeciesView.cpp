@@ -27,7 +27,6 @@ void UEnemySpeciesView::Hide()
 
 void UEnemySpeciesView::Show(USpeciesComponent* species)
 {
-
 	if (species == nullptr) return;
  
 	if (Health)
