@@ -80,9 +80,13 @@ void USymbiote::Step(float StepTime)
 //TODO: consider moving all the logic using this into here, because why not?
 USymbiote* USymbiote::Spawn()
 {
+    USymbiote* sym = nullptr;
+
 
     // get a symbiote from the pool
-    USymbiote* sym = Cast<USymbiote>(SourcePool->GetObjectFromPool());
+    if (SourcePool != nullptr) {
+        sym = Cast<USymbiote>(SourcePool->GetObjectFromPool());
+    }
 
     // return the initialized symbiote
     return sym;
