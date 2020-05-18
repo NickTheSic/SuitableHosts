@@ -43,13 +43,15 @@ void UHumanView::Show(UHuman* human)
 			Image->SetBrushFromTexture(port);
 	}
 
-	AddToViewport();
+	if (!IsInViewport())
+		AddToViewport();
 }
 
 
 void UHumanView::Hide()
 {
-	RemoveFromViewport();
+	if (IsInViewport())
+		RemoveFromViewport();
 }
 
 void UHumanView::NativeOnInitialized()

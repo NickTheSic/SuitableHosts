@@ -17,11 +17,9 @@ class SUITABLEHOSTS_API UHumanDataWidget : public UUserWidget
 public:
 
 	void Activate(class UHuman* newHuman);
-	void Deactivate();
 
 	UFUNCTION()
 		void DisplayHuman();
-
 
 	class UHumanPopulationView* OwningWidget = nullptr;
 
