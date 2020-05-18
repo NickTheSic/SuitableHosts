@@ -7,7 +7,7 @@
 
 
 ATitleMenuHUD::ATitleMenuHUD() {
-	static ConstructorHelpers::FClassFinder<UUserWidget> MasterWidget(TEXT("/Game/UI/MenuMasterWidget"));
+	static ConstructorHelpers::FClassFinder<UUserWidget> MasterWidget(TEXT("/Game/UI/TitleScreen/MenuMasterWidget"));
 
 	if (MasterWidget.Succeeded()) {
 		MainWidgetClass = MasterWidget.Class;
