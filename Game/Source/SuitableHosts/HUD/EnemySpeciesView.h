@@ -24,6 +24,7 @@ public:
 
 protected:
 
+
 	UPROPERTY(meta = (BindWidget))
 		class UButton* CloseButton = nullptr;
 

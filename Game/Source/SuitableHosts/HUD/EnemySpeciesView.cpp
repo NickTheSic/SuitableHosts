@@ -74,17 +74,19 @@ void UEnemySpeciesView::Show(USpeciesComponent* species)
 		Dormancy->SetText(FText::FromString(str));
 	}
 
-	if (Mutations)
+	if (Mutations && Mutations->GetChildrenCount() < 1)
 	{
+		//for (int i = Mutations->GetChildrenCount(); i < spec; i++)
 		UTextBlock* tb = NewObject<UTextBlock>(this, UTextBlock::StaticClass());
-		tb->SetText(FText::FromString("Mutations not setup yet - Nick"));
+		tb->SetText(FText::FromString("No known Mutations"));
 		Mutations->AddChild(tb);
 	}
 
-	if (Regions)
+	if (Regions && Regions->GetChildrenCount() < 1)
 	{
+		//for (int i = Regions->GetChildrenCount(); i < species regions; i++)
 		UTextBlock* tb = NewObject<UTextBlock>(this, UTextBlock::StaticClass());
-		tb->SetText(FText::FromString("Regions not setup yet - Nick"));
+		tb->SetText(FText::FromString("Unknown Regions"));
 		Regions->AddChild(tb);
 	}
 	if (!IsInViewport())
