@@ -20,12 +20,15 @@ void UHumanPopulationView::NativeConstruct()
 
 	for (int i = 0; i < ActiveRegion->GetHumanNum(); i++)
 	{
-		UHumanDataWidget* hdw = HumanDataWidgets[i]; 
-		if (hdw)
-		{
-			hdw->Activate(ActiveRegion->GetHumanAtIndex(i));
-			if (HumanList)
-				HumanList->AddChild(hdw);
+		//TODO: This is accessing out of bounds memory and shitting the bed.
+		if (HumanDataWidgets.IsValidIndex(i) == true) {
+			UHumanDataWidget* hdw = HumanDataWidgets[i];
+				if (hdw != nullptr)
+				{
+					hdw->Activate(ActiveRegion->GetHumanAtIndex(i));
+						if (HumanList)
+							HumanList->AddChild(hdw);
+				}
 		}
 	}
 }

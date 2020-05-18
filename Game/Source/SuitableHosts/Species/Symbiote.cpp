@@ -29,6 +29,12 @@ void USymbiote::Step(float StepTime)
     // Hell, this function shouldn't even be getting called!
     if (bIsDead == false) {
 
+        // if for some reason we wind up here with this being the case, die
+        if (ControllingSpecies == nullptr) {
+            Die();
+            return;
+        }
+
         // If we're Dormant, we die at a quarter of the speed
         RemainingLifespan -= (ControllingSpecies->GetIsDormant() == false ? StepTime / Health : StepTime * 0.25f / Health);
 
